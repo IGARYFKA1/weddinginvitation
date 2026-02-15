@@ -1,0 +1,10 @@
+name = "my-site"
+compatibility_date = "2026-02-15"
+
+# Статический сайт
+[site]
+bucket = "./public"
+
+# Worker функции
+[functions]
+send = "./functions/send.js"
