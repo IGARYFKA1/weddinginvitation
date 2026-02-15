@@ -1,0 +1,29 @@
+<form id="rsvp-form">
+  <input type="text" name="name" placeholder="Ваше имя" required>
+  <input type="tel" name="phone" placeholder="Телефон" required>
+  <textarea name="message" placeholder="Сообщение" required></textarea>
+  <button type="submit">Отправить</button>
+</form>
+
+<script>
+document.getElementById("rsvp-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+
+  const data = {
+    name: formData.get("name"),
+    phone: formData.get("phone"),
+    message: formData.get("message")
+  };
+
+  await fetch("/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  alert("Спасибо! Мы получили ваш ответ 💕");
+  this.reset();
+});
+</script>
