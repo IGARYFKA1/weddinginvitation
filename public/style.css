@@ -1,293 +1,354 @@
+/* =====================
+   RESET
+===================== */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    background: #f9f7f4;
-    color: #333;
-    line-height: 1.6;
-    margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #f9f7f4;
+  color: #333;
+  line-height: 1.6;
 }
 
 section {
-    padding: 80px 20px;
+  padding: 100px 20px;
 }
 
 .container {
-    max-width: 1100px;
-    margin: 0 auto;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 h1, h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 600;
-    text-align: center;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
 }
 
 h1 {
-    font-size: 48px;
-    margin-bottom: 20px;
+  font-size: 52px;
+  margin-bottom: 20px;
 }
 
 h2 {
-    font-size: 32px;
-    margin-bottom: 40px;
+  font-size: 34px;
+  margin-bottom: 60px;
 }
 
-p {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 20px;
-}
+/* =====================
+   HERO
+===================== */
 
 .hero {
-    text-align: center;
-    padding: 120px 20px;
-    background: white;
+  background: white;
+  text-align: center;
+  padding: 140px 20px;
+}
+
+.hero-text {
+  max-width: 600px;
+  margin: 20px auto;
+  font-size: 18px;
 }
 
 .hero-date {
-    font-size: 20px;
-    margin-top: 20px;
-    letter-spacing: 2px;
+  margin-top: 30px;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #c6a56b;
 }
 
-.image-placeholder {
-    width: 100%;
-    height: 400px;
-    background: #e5e5e5;
-    border-radius: 12px;
-    margin: 30px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
-    font-size: 18px;
+/* =====================
+   LOCATION
+===================== */
+
+.location {
+  background: #fff;
 }
 
-.details-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    text-align: center;
+.location-address {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 18px;
 }
 
-.detail-card {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
+.map-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
-.form-section {
-    background: white;
-}
-
-form {
-    max-width: 500px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-input, textarea {
-    padding: 12px 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-family: inherit;
-}
-
-button {
-    padding: 14px;
-    background: #c6a56b;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #b39157;
-}
-
-footer {
-    text-align: center;
-    padding: 40px 20px;
-    font-size: 14px;
-    color: #777;
-}
-
-
-/* Таймлайн */
+/* =====================
+   TIMELINE (ЗМЕЙКА)
+===================== */
 
 .timeline {
-    position: relative;
-    margin-top: 80px;
-    padding: 40px 0;
+  position: relative;
+  margin-top: 60px;
+  padding: 40px 0;
 }
 
 /* Центральная линия */
 .timeline::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    width: 4px;
-    height: 100%;
-    background: #c6a56b;
-    transform: translateX(-50%);
-    border-radius: 2px;
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: #c6a56b;
+  transform: translateX(-50%);
+  border-radius: 3px;
 }
 
 .timeline-item {
-    position: relative;
-    width: 50%;
-    padding: 40px 60px;
-    box-sizing: border-box;
+  position: relative;
+  width: 50%;
+  padding: 50px 60px;
 }
 
-/* Левые элементы */
+/* Левые */
 .timeline-item:nth-child(odd) {
-    left: 0;
-    text-align: right;
+  left: 0;
+  text-align: right;
 }
 
-/* Правые элементы */
+/* Правые */
 .timeline-item:nth-child(even) {
-    left: 50%;
-    text-align: left;
+  left: 50%;
+  text-align: left;
 }
 
-/* Соединительные точки */
+/* Точка на линии */
 .timeline-item::after {
-    content: "";
-    position: absolute;
-    top: 60px;
-    width: 20px;
-    height: 20px;
-    background: #c6a56b;
-    border-radius: 50%;
-    z-index: 2;
+  content: "";
+  position: absolute;
+  top: 70px;
+  width: 20px;
+  height: 20px;
+  background: #c6a56b;
+  border-radius: 50%;
+  z-index: 3;
 }
 
 .timeline-item:nth-child(odd)::after {
-    right: -10px;
+  right: -10px;
 }
 
 .timeline-item:nth-child(even)::after {
-    left: -10px;
+  left: -10px;
 }
 
-/* Кривая дорожка */
+/* Кривая соединения */
 .timeline-item::before {
-    content: "";
-    position: absolute;
-    top: 70px;
-    width: 60px;
-    height: 60px;
-    border: 4px solid #c6a56b;
-    border-radius: 50%;
-    border-color: #c6a56b transparent transparent transparent;
+  content: "";
+  position: absolute;
+  top: 80px;
+  width: 80px;
+  height: 80px;
+  border: 4px solid #c6a56b;
+  border-radius: 50%;
+  border-color: #c6a56b transparent transparent transparent;
 }
 
 .timeline-item:nth-child(odd)::before {
-    right: -60px;
-    transform: rotate(45deg);
+  right: -80px;
+  transform: rotate(45deg);
 }
 
 .timeline-item:nth-child(even)::before {
-    left: -60px;
-    transform: rotate(225deg);
+  left: -80px;
+  transform: rotate(225deg);
 }
 
+/* Контент */
 .timeline-inner {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .timeline-item:nth-child(odd) .timeline-inner {
-    flex-direction: row-reverse;
+  flex-direction: row-reverse;
 }
 
 .timeline-circle {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: #e5e5e5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #777;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.timeline-time {
-    font-weight: 500;
-    color: #c6a56b;
-    display: block;
-    margin-bottom: 6px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #777;
+  flex-shrink: 0;
 }
 
 .timeline-text h3 {
-    margin: 0;
+  margin-bottom: 6px;
 }
 
 .timeline-text p {
-    margin: 5px 0 0 0;
+  font-size: 15px;
+  color: #666;
 }
 
-/* Адаптив */
-
-@media (max-width: 900px) {
-    .details-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+.timeline-time {
+  font-weight: 600;
+  color: #c6a56b;
+  display: block;
+  margin-bottom: 8px;
 }
 
-/* 📱 Мобильная версия */
+/* =====================
+   FORM
+===================== */
+
+.form-section {
+  background: white;
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+input, textarea {
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #c6a56b;
+}
+
+button {
+  padding: 15px;
+  background: #c6a56b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #b39157;
+}
+
+.radio-group {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.guest-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.drinks {
+  text-align: center;
+}
+
+.drinks label {
+  display: block;
+  margin: 6px 0;
+}
+
+.hidden {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+#guestBlock:not(.hidden) {
+  max-height: 500px;
+  opacity: 1;
+}
+
+#formStatus {
+  text-align: center;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: #888;
+  font-size: 14px;
+}
+
+/* =====================
+   MOBILE
+===================== */
+
 @media (max-width: 768px) {
-    .timeline::before {
-        left: 20px;
-    }
-    .timeline-item {
-        width: 100%;
-        left: 0 !important;
-        padding: 30px 20px 30px 60px;
-        text-align: left !important;
-    }
-    .timeline-item::after {
-        left: 12px !important;
-    }
-    .timeline-item::before {
-        display: none;
-    }
-    .timeline-inner {
-        flex-direction: row !important;
-    }
-}
 
-@media (max-width: 600px) {
-    h1 {
-        font-size: 34px;
-    }
-    h2 {
-        font-size: 24px;
-    }
-    section {
-        padding: 60px 15px;
-    }
-    .details-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    .image-placeholder {
-        height: 250px;
-    }
+  section {
+    padding: 70px 15px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  .hero {
+    padding: 100px 20px;
+  }
+
+  /* Таймлайн становится вертикальным */
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding: 40px 20px 40px 60px;
+    text-align: left !important;
+  }
+
+  .timeline-item::after {
+    left: 12px !important;
+  }
+
+  .timeline-item::before {
+    display: none;
+  }
+
+  .timeline-inner {
+    flex-direction: row !important;
+  }
+
+  .timeline-circle {
+    width: 80px;
+    height: 80px;
+  }
 }
