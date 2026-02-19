@@ -4,16 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Максим & Мария — Свадьба</title>
-
   <link rel="stylesheet" href="/style.css">
-
-  <!-- Шрифты -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 <section class="hero">
   <div class="container">
     <h1>Максим & Мария</h1>
@@ -22,187 +18,298 @@
   </div>
 </section>
 
-
-<!-- ================= МЕСТО ПРОВЕДЕНИЯ ================= -->
+<!-- МЕСТО ПРОВЕДЕНИЯ -->
 <section class="location">
   <div class="container">
     <h2>Место проведения</h2>
-
     <p class="location-address">
       Ресторан «Лесной берег»<br>
       г. Москва, ул. Примерная, 15
     </p>
-
-    <!-- Яндекс карта -->
     <div class="map-wrapper">
       <iframe
         src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&amp;source=constructor"
-        width="100%"
-        height="400"
-        frameborder="0">
+        width="100%" height="400" frameborder="0">
       </iframe>
     </div>
   </div>
 </section>
 
-
-<!-- ================= ПЛАН ДНЯ ================= -->
+<!-- ПЛАН ДНЯ -->
 <section class="timeline-section">
   <div class="container">
     <h2>План свадебного дня</h2>
 
-<div class="timeline">
+    <div class="timeline" id="timeline">
+      <!-- SVG кривая рисуется через JS -->
+      <svg class="timeline-svg" id="timelineSvg" aria-hidden="true">
+        <path class="timeline-path" id="timelinePath"></path>
+      </svg>
 
-  <div class="timeline-item">
-    <div class="timeline-inner">
-      <div class="timeline-circle">Фото</div>
-      <div class="timeline-text">
-        <span class="timeline-time">14:30</span>
-        <h3>Сбор гостей</h3>
-        <p>Встреча гостей и приветственный фуршет</p>
+      <div class="timeline-item">
+        <div class="timeline-inner">
+          <div class="timeline-circle">Фото</div>
+          <div class="timeline-text">
+            <span class="timeline-time">14:30</span>
+            <h3>Сбор гостей</h3>
+            <p>Встреча гостей и приветственный фуршет</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-inner">
+          <div class="timeline-circle">Фото</div>
+          <div class="timeline-text">
+            <span class="timeline-time">15:00</span>
+            <h3>Церемония</h3>
+            <p>Торжественная регистрация брака</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-inner">
+          <div class="timeline-circle">Фото</div>
+          <div class="timeline-text">
+            <span class="timeline-time">17:00</span>
+            <h3>Банкет</h3>
+            <p>Ужин и поздравления</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-inner">
+          <div class="timeline-circle">Фото</div>
+          <div class="timeline-text">
+            <span class="timeline-time">20:00</span>
+            <h3>Танцы</h3>
+            <p>Музыка и вечерняя программа</p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="timeline-inner">
-      <div class="timeline-circle">Фото</div>
-      <div class="timeline-text">
-        <span class="timeline-time">15:00</span>
-        <h3>Церемония</h3>
-        <p>Торжественная регистрация брака</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="timeline-inner">
-      <div class="timeline-circle">Фото</div>
-      <div class="timeline-text">
-        <span class="timeline-time">17:00</span>
-        <h3>Банкет</h3>
-        <p>Ужин и поздравления</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="timeline-item">
-    <div class="timeline-inner">
-      <div class="timeline-circle">Фото</div>
-      <div class="timeline-text">
-        <span class="timeline-time">20:00</span>
-        <h3>Танцы</h3>
-        <p>Музыка и вечерняя программа</p>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-    
   </div>
 </section>
 
-
-<!-- ================= ФОРМА ================= -->
+<!-- ФОРМА -->
 <section class="form-section">
   <div class="container">
     <h2>Подтвердите присутствие</h2>
 
     <form id="rsvpForm">
 
-      <input type="text" name="fullname" placeholder="ФИО" required>
+      <!-- Блок: имя + выбор посещаемости -->
+      <div class="attendance-block">
+        <input type="text" name="fullname" placeholder="ФИО" required>
 
-      <div class="radio-group">
-        <label>
-          <input type="radio" name="attendance" value="yes" required>
-          Приду
-        </label>
-
-        <label>
-          <input type="radio" name="attendance" value="no">
-          Не приду
-        </label>
-      </div>
-
-      <div id="guestBlock" class="hidden">
-
-        <div class="guest-count">
-          <label>Со мной будет:</label>
-          <input type="number" name="guests" min="1" placeholder="1">
-          <span>человек</span>
+        <div class="radio-group">
+          <label id="label-yes">
+            <input type="radio" name="attendance" value="yes" required>
+            Приду
+          </label>
+          <label id="label-no">
+            <input type="radio" name="attendance" value="no">
+            Не смогу прийти
+          </label>
         </div>
 
-        <div class="drinks">
-          <p>Предпочтения по напиткам:</p>
-          <label><input type="checkbox" name="drinks" value="Вино"> Вино</label>
-          <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
-          <label><input type="checkbox" name="drinks" value="Виски"> Виски</label>
-          <label><input type="checkbox" name="drinks" value="Без алкоголя"> Без алкоголя</label>
+        <!-- Дополнительные поля — выезжают из блока при выборе "Приду" -->
+        <div class="extra-fields" id="extraFields">
+          <div class="extra-fields-inner">
+            <div class="guest-count">
+              <label>Со мной будет:</label>
+              <input type="number" name="guests" min="1" placeholder="1" style="width:80px">
+              <span>человек</span>
+            </div>
+            <div class="drinks">
+              <p>Предпочтения по напиткам:</p>
+              <label><input type="checkbox" name="drinks" value="Вино"> Вино</label>
+              <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
+              <label><input type="checkbox" name="drinks" value="Виски"> Виски</label>
+              <label><input type="checkbox" name="drinks" value="Без алкоголя"> Без алкоголя</label>
+            </div>
+          </div>
         </div>
-
       </div>
 
-      <textarea name="wishes" rows="4" placeholder="Дополнительные пожелания"></textarea>
+      <!-- Нижние поля — скрываются при "не смогу прийти" -->
+      <div class="bottom-fields" id="bottomFields">
+        <textarea name="wishes" rows="4" placeholder="Дополнительные пожелания"></textarea>
+        <button type="submit">Отправить</button>
+        <p id="formStatus"></p>
+      </div>
 
-      <button type="submit">Отправить</button>
-      <p id="formStatus"></p>
+      <!-- При "не смогу" — упрощённая кнопка -->
+      <div id="noBtn" style="display:none;">
+        <button type="submit">Отправить</button>
+        <p id="formStatusNo"></p>
+      </div>
 
     </form>
   </div>
 </section>
 
-
-<!-- ================= JS ================= -->
 <script>
-const form = document.getElementById("rsvpForm");
-const guestBlock = document.getElementById("guestBlock");
-const radios = document.querySelectorAll('input[name="attendance"]');
-const status = document.getElementById("formStatus");
+/* =========================================
+   TIMELINE: scroll-анимация + SVG кривая
+========================================= */
+(function() {
+  const items = document.querySelectorAll('.timeline-item');
+  const path  = document.getElementById('timelinePath');
+  const timeline = document.getElementById('timeline');
 
-radios.forEach(radio => {
-  radio.addEventListener("change", () => {
-    if (radio.value === "yes" && radio.checked) {
-      guestBlock.classList.remove("hidden");
+  /* --- Scroll observer для пунктов --- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  items.forEach(item => observer.observe(item));
+
+  /* --- SVG змейка между точками --- */
+  function buildPath() {
+    if (window.innerWidth <= 768) return; // на мобильном не нужно
+
+    const tl = timeline.getBoundingClientRect();
+    const points = [];
+
+    items.forEach(item => {
+      const r = item.getBoundingClientRect();
+      const isOdd = [...items].indexOf(item) % 2 === 0; // 0-based
+      const x = isOdd
+        ? r.right - tl.left - 9          // правый край нечётного (odd в CSS = 1,3...)
+        : r.left  - tl.left + 9;         // левый край чётного
+      const y = r.top - tl.top + 70 + 9; // центр точки
+      points.push({ x, y });
+    });
+
+    if (points.length < 2) return;
+
+    let d = `M ${points[0].x} ${points[0].y}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i];
+      const b = points[i + 1];
+      const midY = (a.y + b.y) / 2;
+      // кубическая кривая Безье: выгибается к центру
+      const cx = (a.x + b.x) / 2;
+      d += ` C ${cx} ${a.y}, ${cx} ${b.y}, ${b.x} ${b.y}`;
     }
-    if (radio.value === "no" && radio.checked) {
-      guestBlock.classList.add("hidden");
-    }
-  });
-});
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+    path.setAttribute('d', d);
 
-  const formData = new FormData(form);
-
-  const data = {
-    fullname: formData.get("fullname"),
-    attendance: formData.get("attendance"),
-    guests: formData.get("guests"),
-    drinks: formData.getAll("drinks"),
-    wishes: formData.get("wishes")
-  };
-
-  status.innerText = "Отправка...";
-
-  const response = await fetch("/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data)
-  });
-
-  if (response.ok) {
-    status.innerText = "Спасибо! Ответ отправлен 💍";
-    form.reset();
-    guestBlock.classList.add("hidden");
-  } else {
-    status.innerText = "Ошибка отправки 😔";
+    // Пересчитываем длину для анимации
+    const len = path.getTotalLength();
+    path.style.strokeDasharray  = len;
+    path.style.strokeDashoffset = len;
+    path.style.transition = 'none';
   }
-});
+
+  function animatePath() {
+    if (window.innerWidth <= 768) return;
+    buildPath();
+    // небольшая задержка, чтобы сработал reflow
+    requestAnimationFrame(() => {
+      path.style.transition = 'stroke-dashoffset 2s ease';
+      path.classList.add('drawn');
+    });
+  }
+
+  // Запускаем анимацию кривой когда секция попадает в viewport
+  const tlObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animatePath();
+      tlObserver.disconnect();
+    }
+  }, { threshold: 0.1 });
+
+  tlObserver.observe(timeline);
+  window.addEventListener('resize', () => { buildPath(); });
+})();
+
+/* =========================================
+   ФОРМА: логика видимости
+========================================= */
+(function() {
+  const form        = document.getElementById('rsvpForm');
+  const radios      = document.querySelectorAll('input[name="attendance"]');
+  const extraFields = document.getElementById('extraFields');
+  const bottomFields= document.getElementById('bottomFields');
+  const noBtnBlock  = document.getElementById('noBtn');
+  const labelYes    = document.getElementById('label-yes');
+  const labelNo     = document.getElementById('label-no');
+  const statusEl    = document.getElementById('formStatus');
+  const statusNoEl  = document.getElementById('formStatusNo');
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const val = radio.value;
+
+      // Подсветка выбранного лейбла
+      labelYes.classList.toggle('active', val === 'yes');
+      labelNo.classList.toggle('active',  val === 'no');
+
+      if (val === 'yes') {
+        extraFields.classList.add('open');
+        bottomFields.classList.remove('collapsed');
+        noBtnBlock.style.display = 'none';
+      } else {
+        extraFields.classList.remove('open');
+        bottomFields.classList.add('collapsed');
+        noBtnBlock.style.display = 'block';
+      }
+    });
+  });
+
+  /* --- Отправка формы --- */
+  async function submitForm(status) {
+    const formData = new FormData(form);
+    const data = {
+      fullname:   formData.get('fullname'),
+      attendance: formData.get('attendance'),
+      guests:     formData.get('guests'),
+      drinks:     formData.getAll('drinks'),
+      wishes:     formData.get('wishes')
+    };
+
+    status.innerText = 'Отправка...';
+
+    try {
+      const response = await fetch('/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        status.innerText = 'Спасибо! Ответ отправлен 💍';
+        form.reset();
+        extraFields.classList.remove('open');
+        bottomFields.classList.remove('collapsed');
+        noBtnBlock.style.display = 'none';
+        labelYes.classList.remove('active');
+        labelNo.classList.remove('active');
+      } else {
+        status.innerText = 'Ошибка отправки 😔';
+      }
+    } catch(e) {
+      status.innerText = 'Ошибка отправки 😔';
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const attendance = form.querySelector('input[name="attendance"]:checked')?.value;
+    const status = attendance === 'no' ? statusNoEl : statusEl;
+    await submitForm(status);
+  });
+})();
 </script>
 
 </body>
 </html>
-
-
