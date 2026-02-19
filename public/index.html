@@ -9,24 +9,50 @@
 </head>
 <body>
 
-<!-- HERO -->
-<section class="hero">
+<!-- ① HERO -->
+<section class="hero" id="sec-hero">
   <div class="container">
     <h1>Максим &amp; Мария</h1>
     <p class="hero-text">С радостью приглашаем вас разделить с нами самый важный день нашей жизни</p>
     <div class="hero-date">12 июня 2026</div>
-    <div class="hero-scroll">↓</div>
   </div>
+  <button class="hero-scroll" aria-label="Следующий блок">↓</button>
 </section>
 
-<!-- МЕСТО -->
-<section class="location">
+<!-- ② МЕСТО ПРОВЕДЕНИЯ -->
+<section class="location clip-top" id="sec-location">
   <div class="container">
     <h2>Место проведения</h2>
     <p class="location-address">
       Ресторан «Лесной берег»<br>
       г. Москва, ул. Примерная, 15
     </p>
+
+    <!-- Галерея -->
+    <div class="gallery-wrap">
+      <button class="gallery-btn gallery-btn--prev" aria-label="Назад">&#8592;</button>
+      <div class="gallery-viewport">
+        <div class="gallery-track" id="galleryTrack">
+          <!-- Заглушки — замените src на реальные изображения -->
+          <div class="gallery-slide"><div class="gallery-placeholder">Фото 1</div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder">Фото 2</div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder">Фото 3</div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder">Фото 4</div></div>
+          <div class="gallery-slide"><div class="gallery-placeholder">Фото 5</div></div>
+        </div>
+      </div>
+      <button class="gallery-btn gallery-btn--next" aria-label="Вперёд">&#8594;</button>
+    </div>
+
+    <!-- Лайтбокс -->
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-bg"></div>
+      <button class="lightbox-close" aria-label="Закрыть">✕</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Назад">&#8592;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <button class="lightbox-nav lightbox-next" aria-label="Вперёд">&#8594;</button>
+    </div>
+
     <div class="map-wrapper">
       <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&source=constructor"
         width="100%" height="400" frameborder="0"></iframe>
@@ -34,13 +60,13 @@
   </div>
 </section>
 
-<!-- ТАЙМЛАЙН -->
-<section class="timeline-section">
+<!-- ③ ТАЙМЛАЙН -->
+<section class="timeline-section clip-both" id="sec-timeline">
   <div class="container">
     <h2>План свадебного дня</h2>
     <div class="timeline" id="timeline">
 
-      <div class="timeline-item">
+      <div class="timeline-item" data-idx="0">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
@@ -52,7 +78,7 @@
         </div>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item" data-idx="1">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
@@ -64,7 +90,7 @@
         </div>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item" data-idx="2">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
@@ -76,7 +102,7 @@
         </div>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item" data-idx="3">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
@@ -92,8 +118,22 @@
   </div>
 </section>
 
-<!-- ФОРМА -->
-<section class="form-section">
+<!-- ④ НИКАКИХ ЦВЕТОВ -->
+<section class="no-flowers clip-both" id="sec-flowers">
+  <div class="container">
+    <p class="no-flowers-big">НИКАКИХ ЦВЕТОВ</p>
+
+    <div class="flowers-img-placeholder">
+      <!-- Вставьте сюда <img src="ваше-изображение.jpg" alt=""> -->
+      <span>[ Изображение ]</span>
+    </div>
+
+    <p class="no-flowers-small">ТОЧНО НИКАКИХ ЦВЕТОВ</p>
+  </div>
+</section>
+
+<!-- ⑤ АНКЕТА -->
+<section class="form-section clip-top" id="sec-form">
   <div class="container">
     <h2>Анкета гостя</h2>
     <form id="rsvpForm">
@@ -102,14 +142,8 @@
         <input type="text" name="fullname" id="fullnameInput" placeholder="ФИО" autocomplete="name">
 
         <div class="radio-group">
-          <label id="label-yes">
-            <input type="radio" name="attendance" value="yes">
-            Приду
-          </label>
-          <label id="label-no">
-            <input type="radio" name="attendance" value="no">
-            Не смогу прийти
-          </label>
+          <label id="label-yes"><input type="radio" name="attendance" value="yes"> Приду</label>
+          <label id="label-no"><input type="radio" name="attendance" value="no"> Не смогу прийти</label>
         </div>
 
         <div class="extra-fields" id="extraFields">
@@ -145,108 +179,227 @@
 </section>
 
 <script>
-/* ── Плавный скролл наверх при загрузке ── */
+/* ════════════════════════════════════════
+   SCROLL TO TOP + HERO ARROW
+════════════════════════════════════════ */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('load', function() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-/* ══════════════════════════════════════════
-   TIMELINE — SVG кривая
-   Координаты считаем через offsetTop/Left
-   относительно #timeline (не BoundingRect!)
-══════════════════════════════════════════ */
+// Стрелка вниз — прокрутка к следующей секции
+(function() {
+  var btn = document.querySelector('.hero-scroll');
+  var next = document.getElementById('sec-location');
+  btn.addEventListener('click', function() {
+    next.scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+
+/* ════════════════════════════════════════
+   ГАЛЕРЕЯ + ЛАЙТБОКС
+════════════════════════════════════════ */
+(function() {
+  var track    = document.getElementById('galleryTrack');
+  var slides   = Array.from(track.querySelectorAll('.gallery-slide'));
+  var btnPrev  = document.querySelector('.gallery-btn--prev');
+  var btnNext  = document.querySelector('.gallery-btn--next');
+  var lightbox = document.getElementById('lightbox');
+  var lbImg    = document.getElementById('lightboxImg');
+  var lbBg     = lightbox.querySelector('.lightbox-bg');
+  var lbClose  = lightbox.querySelector('.lightbox-close');
+  var lbPrev   = lightbox.querySelector('.lightbox-prev');
+  var lbNext   = lightbox.querySelector('.lightbox-next');
+  var current  = 0;
+  var lbCurrent = 0;
+
+  // Список src для лайтбокса (берём из img внутри слайда, или placeholder)
+  function getImgSrc(slide) {
+    var img = slide.querySelector('img');
+    return img ? img.src : null;
+  }
+
+  function updateTrack() {
+    track.style.transform = 'translateX(' + (-current * (100/3)) + '%)';
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current >= slides.length - 3;
+  }
+
+  btnPrev.addEventListener('click', function() { if (current > 0) { current--; updateTrack(); } });
+  btnNext.addEventListener('click', function() { if (current < slides.length - 3) { current++; updateTrack(); } });
+
+  // Лайтбокс — открыть
+  slides.forEach(function(slide, i) {
+    slide.addEventListener('click', function() {
+      var src = getImgSrc(slide);
+      if (!src) return; // нет картинки — не открываем
+      lbCurrent = i;
+      lbImg.src = src;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function lbShow(i) {
+    var src = getImgSrc(slides[i]);
+    if (!src) return;
+    lbCurrent = i;
+    lbImg.style.opacity = '0';
+    setTimeout(function() { lbImg.src = src; lbImg.style.opacity = '1'; }, 150);
+  }
+
+  function closeLb() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  lbClose.addEventListener('click', closeLb);
+  lbBg.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function() { lbShow((lbCurrent - 1 + slides.length) % slides.length); });
+  lbNext.addEventListener('click', function() { lbShow((lbCurrent + 1) % slides.length); });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft')  lbPrev.click();
+    if (e.key === 'ArrowRight') lbNext.click();
+  });
+
+  updateTrack();
+})();
+
+/* ════════════════════════════════════════
+   TIMELINE — пошаговая анимация
+   1. Пункт N появляется (fade+slide)
+   2. Одновременно появляется точка N
+   3. От точки N рисуется линия до точки N+1
+   4. Появляется точка N+1, вместе с ней пункт N+1
+   5. И т.д.
+════════════════════════════════════════ */
 (function() {
   var tlWrap = document.getElementById('timeline');
   var items  = Array.from(tlWrap.querySelectorAll('.timeline-item'));
+  if (window.innerWidth <= 768) {
+    // На мобильном — простое появление по скроллу
+    var mObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); mObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(function(it) { mObs.observe(it); });
+    return;
+  }
+
+  // Скрываем точки изначально через JS (не CSS, чтоб не мешать мобильному)
+  items.forEach(function(it) {
+    it.querySelector('.timeline-dot').style.transform = 'scale(0)';
+    it.querySelector('.timeline-dot').style.transition = 'transform 0.35s ease';
+  });
+
   var svgEl  = null;
-  var pathEl = null;
-  var animOb = null;
+  var segments = []; // массив path-элементов, по одному на каждый отрезок
 
-  /* Появление пунктов */
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.2 });
-  items.forEach(function(it) { io.observe(it); });
-
-  /* Офсет элемента относительно ancestor (не зависит от скролла) */
+  // Офсет относительно #timeline
   function offsetFrom(el, ancestor) {
     var top = 0, left = 0, cur = el;
-    while (cur && cur !== ancestor) {
-      top  += cur.offsetTop;
-      left += cur.offsetLeft;
-      cur   = cur.offsetParent;
-    }
+    while (cur && cur !== ancestor) { top += cur.offsetTop; left += cur.offsetLeft; cur = cur.offsetParent; }
     return { top: top, left: left };
   }
 
-  function build() {
-    if (svgEl)  { svgEl.remove(); svgEl = null; pathEl = null; }
-    if (animOb) { animOb.disconnect(); animOb = null; }
-    if (window.innerWidth <= 768) return;
-
-    svgEl = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svgEl.setAttribute('aria-hidden','true');
-    svgEl.style.cssText = [
-      'position:absolute','top:0','left:0',
-      'width:100%','height:100%',
-      'pointer-events:none','overflow:visible','z-index:0'
-    ].join(';');
-
-    pathEl = document.createElementNS('http://www.w3.org/2000/svg','path');
-    pathEl.setAttribute('fill','none');
-    pathEl.setAttribute('stroke','#c6a56b');
-    pathEl.setAttribute('stroke-width','3');
-    pathEl.setAttribute('stroke-linecap','round');
-    svgEl.appendChild(pathEl);
-    tlWrap.appendChild(svgEl);
-
-    /* Точки — центр каждого .timeline-dot относительно #timeline */
-    var pts = items.map(function(item) {
-      var dot = item.querySelector('.timeline-dot');
-      var pos = offsetFrom(dot, tlWrap);
-      return {
-        x: pos.left + dot.offsetWidth  / 2,
-        y: pos.top  + dot.offsetHeight / 2
-      };
-    });
-
-    /* Кривая Безье: от точки к точке, изгиб к центру по X */
-    var d = 'M ' + pts[0].x + ',' + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var a = pts[i], b = pts[i+1];
-      var midX = (a.x + b.x) / 2;
-      d += ' C ' + midX + ',' + a.y + ' ' + midX + ',' + b.y + ' ' + b.x + ',' + b.y;
-    }
-    pathEl.setAttribute('d', d);
-
-    var len = pathEl.getTotalLength();
-    pathEl.style.strokeDasharray  = len;
-    pathEl.style.strokeDashoffset = len;
-    pathEl.style.transition = 'none';
-
-    /* Анимация при попадании в viewport */
-    animOb = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        requestAnimationFrame(function() {
-          pathEl.style.transition = 'stroke-dashoffset 2s ease';
-          pathEl.style.strokeDashoffset = '0';
-        });
-        animOb.disconnect();
-      }
-    }, { threshold: 0.1 });
-    animOb.observe(tlWrap);
+  function getDotCenter(item) {
+    var dot = item.querySelector('.timeline-dot');
+    var pos = offsetFrom(dot, tlWrap);
+    return { x: pos.left + dot.offsetWidth/2, y: pos.top + dot.offsetHeight/2 };
   }
 
-  window.addEventListener('load',   build);
-  window.addEventListener('resize', build);
+  function buildSVG() {
+    if (svgEl) svgEl.remove();
+    svgEl = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svgEl.setAttribute('aria-hidden','true');
+    svgEl.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0;';
+    tlWrap.appendChild(svgEl);
+    segments = [];
+
+    // Создаём по одному path на каждый отрезок между точками
+    for (var i = 0; i < items.length - 1; i++) {
+      var seg = document.createElementNS('http://www.w3.org/2000/svg','path');
+      seg.setAttribute('fill','none');
+      seg.setAttribute('stroke','#c6a56b');
+      seg.setAttribute('stroke-width','3');
+      seg.setAttribute('stroke-linecap','round');
+      svgEl.appendChild(seg);
+      segments.push(seg);
+    }
+  }
+
+  // Обновляем геометрию сегмента i (от точки i до точки i+1)
+  function updateSegment(i) {
+    var a = getDotCenter(items[i]);
+    var b = getDotCenter(items[i+1]);
+    var midX = (a.x + b.x) / 2;
+    var d = 'M '+a.x+','+a.y+' C '+midX+','+a.y+' '+midX+','+b.y+' '+b.x+','+b.y;
+    segments[i].setAttribute('d', d);
+    var len = segments[i].getTotalLength();
+    segments[i].style.strokeDasharray  = len;
+    segments[i].style.strokeDashoffset = len;
+    segments[i].style.transition = 'none';
+    return len;
+  }
+
+  // Анимируем сегмент i: рисуем линию от точки i к точке i+1
+  function animateSegment(i, duration, cb) {
+    var len = updateSegment(i);
+    // force reflow
+    segments[i].getBoundingClientRect();
+    segments[i].style.transition = 'stroke-dashoffset ' + duration + 'ms ease';
+    segments[i].style.strokeDashoffset = '0';
+    setTimeout(cb, duration);
+  }
+
+  // Показываем пункт + точку
+  function showItem(i, cb) {
+    var item = items[i];
+    item.classList.add('visible');
+    var dot = item.querySelector('.timeline-dot');
+    dot.style.transform = 'scale(1)';
+    // Ждём окончания анимации появления
+    setTimeout(cb || function(){}, 600);
+  }
+
+  // Главная цепочка
+  function runChain() {
+    buildSVG();
+    // Шаг 0: показываем первый пункт
+    showItem(0, function step(i) {
+      if (i >= items.length - 1) return; // всё готово
+      // Рисуем линию от i до i+1
+      animateSegment(i, 700, function() {
+        // Появляется следующий пункт
+        showItem(i+1, function() {
+          step(i+1);
+        });
+      });
+    }.bind(null, 0));
+  }
+
+  // Запускаем когда таймлайн попадает в viewport
+  var triggered = false;
+  var startObs = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting && !triggered) {
+      triggered = true;
+      runChain();
+      startObs.disconnect();
+    }
+  }, { threshold: 0.1 });
+  startObs.observe(tlWrap);
+
+  window.addEventListener('load', function() { buildSVG(); });
+  window.addEventListener('resize', function() { if (triggered) buildSVG(); });
 })();
 
-/* ══════════════════════════════════════════
+/* ════════════════════════════════════════
    ФОРМА
-══════════════════════════════════════════ */
+════════════════════════════════════════ */
 (function() {
   var form        = document.getElementById('rsvpForm');
   var fullname    = document.getElementById('fullnameInput');
@@ -261,73 +414,53 @@ window.addEventListener('load', function() {
 
   function pluralPerson(n) {
     n = parseInt(n) || 0;
-    var m10 = n % 10, m100 = n % 100;
-    if (m100 >= 11 && m100 <= 14) return 'человек';
-    if (m10 === 1) return 'человека';
-    if (m10 >= 2 && m10 <= 4) return 'человека';
+    var m10 = n%10, m100 = n%100;
+    if (m100>=11&&m100<=14) return 'человек';
+    if (m10===1) return 'человека';
+    if (m10>=2&&m10<=4) return 'человека';
     return 'человек';
   }
-
-  guestsInput.addEventListener('input', function() {
-    personLabel.textContent = pluralPerson(guestsInput.value);
-  });
-
-  fullname.addEventListener('input', function() {
-    submitBtn.disabled = fullname.value.trim() === '';
-  });
+  guestsInput.addEventListener('input', function() { personLabel.textContent = pluralPerson(guestsInput.value); });
+  fullname.addEventListener('input', function() { submitBtn.disabled = fullname.value.trim()===''; });
 
   radios.forEach(function(r) {
     r.addEventListener('change', function() {
-      var isYes = r.value === 'yes';
+      var isYes = r.value==='yes';
       labelYes.classList.toggle('active', isYes);
-      labelNo.classList.toggle('active',  !isYes);
+      labelNo.classList.toggle('active', !isYes);
       extraFields.classList.toggle('open', isYes);
     });
   });
 
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
-    var name       = fullname.value.trim();
-    var attendance = (form.querySelector('input[name="attendance"]:checked') || {}).value;
-    if (!name || !attendance) return;
+    var name = fullname.value.trim();
+    var attendance = (form.querySelector('input[name="attendance"]:checked')||{}).value;
+    if (!name||!attendance) return;
 
-    var data = attendance === 'no'
-      ? { fullname: name, attendance: 'no' }
+    var data = attendance==='no'
+      ? { fullname:name, attendance:'no' }
       : {
-          fullname:   name,
-          attendance: 'yes',
-          guests:     guestsInput.value,
-          drinks:     Array.from(form.querySelectorAll('input[name="drinks"]:checked')).map(function(c){ return c.value; }),
-          wishes:     form.querySelector('[name="wishes"]').value
+          fullname:name, attendance:'yes',
+          guests: guestsInput.value,
+          drinks: Array.from(form.querySelectorAll('input[name="drinks"]:checked')).map(function(c){return c.value;}),
+          wishes: form.querySelector('[name="wishes"]').value
         };
 
-    statusEl.textContent = 'Отправка...';
-    submitBtn.disabled = true;
-
+    statusEl.textContent='Отправка...';
+    submitBtn.disabled=true;
     try {
-      var res = await fetch('/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (res.ok) {
-        statusEl.textContent = attendance === 'no'
-          ? name + ', жаль, что не сможете прийти 😢'
-          : 'Спасибо! Ответ отправлен 💍';
+      var res = await fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(res.ok){
+        statusEl.textContent = attendance==='no' ? name+', жаль, что не сможете прийти 😢' : 'Спасибо! Ответ отправлен 💍';
         form.reset();
         extraFields.classList.remove('open');
         labelYes.classList.remove('active');
         labelNo.classList.remove('active');
-        personLabel.textContent = 'человек';
-        submitBtn.disabled = true;
-      } else {
-        statusEl.textContent = 'Ошибка отправки 😔';
-        submitBtn.disabled = false;
-      }
-    } catch(err) {
-      statusEl.textContent = 'Ошибка отправки 😔';
-      submitBtn.disabled = false;
-    }
+        personLabel.textContent='человек';
+        submitBtn.disabled=true;
+      } else { statusEl.textContent='Ошибка отправки 😔'; submitBtn.disabled=false; }
+    } catch(err) { statusEl.textContent='Ошибка отправки 😔'; submitBtn.disabled=false; }
   });
 })();
 </script>
