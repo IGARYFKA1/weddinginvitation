@@ -68,7 +68,7 @@ h2 { font-size: 34px; margin-bottom: 50px; }
 ════════════════════════════════ */
 .hero {
   min-height: 100vh;
-  background: white;
+  background: url('/img/dogs.jpg') center center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,15 +76,40 @@ h2 { font-size: 34px; margin-bottom: 50px; }
   padding: 40px 20px 100px;
   position: relative;
   z-index: 5;
+  isolation: isolate;
 }
-.hero-text { max-width: 600px; margin: 20px auto; font-size: 18px; color: #444; }
-.hero-date { margin-top: 30px; font-size: 22px; letter-spacing: 3px; color: var(--em); }
+
+/* Размытый псевдоэлемент поверх фото, чтобы не размывать текст */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(6px);
+  transform: scale(1.05); /* убирает белые края от blur */
+  z-index: -2;
+}
+
+/* Тёмный оверлей для читаемости текста */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+
+.hero .container { position: relative; z-index: 1; }
+
+.hero h1 { color: white; text-shadow: 0 2px 16px rgba(0,0,0,0.4); }
+.hero-text { max-width: 600px; margin: 20px auto; font-size: 18px; color: rgba(255,255,255,0.9); }
+.hero-date { margin-top: 30px; font-size: 22px; letter-spacing: 3px; color: #a8e0c4; }
 
 .hero-scroll {
   position: absolute;
   bottom: 36px; left: 50%;
   transform: translateX(-50%);
-  font-size: 26px; color: var(--em);
+  font-size: 26px; color: white;
   background: none; border: none; cursor: pointer;
   animation: bounce 1.8s ease-in-out infinite;
   padding: 8px 14px; line-height: 1;
@@ -98,12 +123,14 @@ h2 { font-size: 34px; margin-bottom: 50px; }
    LOCATION
 ════════════════════════════════ */
 .location {
-  background: #fff;
+  background: #1f5e42;
   padding: 100px 20px;
   position: relative;
   z-index: 4;
+  color: #e8f4ef;
 }
-.location-address { text-align: center; margin-bottom: 40px; font-size: 18px; }
+.location h2 { color: white; }
+.location-address { text-align: center; margin-bottom: 40px; font-size: 18px; color: #b8dccb; }
 
 /* ── Галерея ── */
 .gallery-wrap {
@@ -132,9 +159,9 @@ h2 { font-size: 34px; margin-bottom: 50px; }
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .gallery-placeholder {
-  background: #d4e9df;
+  background: rgba(255,255,255,0.12);
   display: flex; align-items: center; justify-content: center;
-  font-size: 14px; color: #6a9e88; border-radius: 10px;
+  font-size: 14px; color: rgba(255,255,255,0.5); border-radius: 10px;
 }
 .gallery-slide:hover img,
 .gallery-slide:hover .gallery-placeholder {
@@ -144,13 +171,13 @@ h2 { font-size: 34px; margin-bottom: 50px; }
 .gallery-btn {
   flex-shrink: 0;
   width: 42px; height: 42px; border-radius: 50%;
-  border: 2px solid var(--em-b);
-  background: white; font-size: 18px; color: var(--em);
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.15); font-size: 18px; color: white;
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
   display: flex; align-items: center; justify-content: center;
 }
-.gallery-btn:hover:not(:disabled) { background: var(--em); color: white; border-color: var(--em); }
+.gallery-btn:hover:not(:disabled) { background: rgba(255,255,255,0.3); color: white; border-color: rgba(255,255,255,0.7); }
 .gallery-btn:disabled { opacity: 0.3; cursor: default; }
 
 /* ── Лайтбокс ── */
