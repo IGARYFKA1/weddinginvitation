@@ -1,12 +1,4 @@
-/* =====================
-   RESET
-===================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: 'Montserrat', sans-serif;
@@ -15,40 +7,26 @@ body {
   line-height: 1.6;
 }
 
-section {
-  padding: 100px 20px;
-}
+section { padding: 100px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
 
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-h1, h2 {
-  font-family: 'Playfair Display', serif;
-  text-align: center;
-}
-
+h1, h2 { font-family: 'Playfair Display', serif; text-align: center; }
 h1 { font-size: 52px; margin-bottom: 20px; }
 h2 { font-size: 34px; margin-bottom: 60px; }
 
-/* HERO */
-.hero {
-  background: white;
-  text-align: center;
-  padding: 140px 20px;
-}
+/* ── HERO ── */
+.hero { background: white; text-align: center; padding: 140px 20px; }
 .hero-text { max-width: 600px; margin: 20px auto; font-size: 18px; }
 .hero-date { margin-top: 30px; font-size: 22px; letter-spacing: 3px; color: #c6a56b; }
 
-/* LOCATION */
+/* ── LOCATION ── */
 .location { background: #fff; }
 .location-address { text-align: center; margin-bottom: 40px; font-size: 18px; }
-.map-wrapper { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.map-wrapper { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
 
-/* =====================
+/* ══════════════════════════════
    TIMELINE
-===================== */
+══════════════════════════════ */
 .timeline-section { background: #f9f7f4; }
 
 .timeline {
@@ -56,12 +34,14 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   padding: 20px 0 40px;
 }
 
+/* SVG рисуется через JS */
 .timeline-svg {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
   pointer-events: none;
   overflow: visible;
+  z-index: 0;
 }
 
 .timeline-path {
@@ -69,23 +49,23 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   stroke: #c6a56b;
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-dasharray: 3000;
-  stroke-dashoffset: 3000;
-  transition: stroke-dashoffset 2s ease;
+  stroke-linejoin: round;
+  /* dasharray и dashoffset выставляются через JS */
 }
-.timeline-path.drawn { stroke-dashoffset: 0; }
 
+/* Пункты */
 .timeline-item {
   position: relative;
   width: 50%;
   padding: 50px 60px;
+  z-index: 1;
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(36px);
+  transition: opacity .6s ease, transform .6s ease;
 }
 .timeline-item.visible { opacity: 1; transform: translateY(0); }
 
-.timeline-item:nth-child(odd)  { left: 0; text-align: right; }
+.timeline-item:nth-child(odd)  { left: 0;   text-align: right; }
 .timeline-item:nth-child(even) { left: 50%; text-align: left; }
 
 /* Точка */
@@ -98,13 +78,13 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   border: 3px solid #f9f7f4;
   box-shadow: 0 0 0 3px #c6a56b;
   border-radius: 50%;
-  z-index: 3;
+  z-index: 4;
   transform: scale(0);
-  transition: transform 0.4s ease 0.4s;
+  transition: transform .4s ease .35s;
 }
 .timeline-item.visible::after { transform: scale(1); }
 .timeline-item:nth-child(odd)::after  { right: -9px; }
-.timeline-item:nth-child(even)::after { left: -9px; }
+.timeline-item:nth-child(even)::after { left: -9px;  }
 
 .timeline-inner { display: flex; align-items: center; gap: 20px; }
 .timeline-item:nth-child(odd) .timeline-inner { flex-direction: row-reverse; }
@@ -116,13 +96,14 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; color: #777; flex-shrink: 0;
 }
-.timeline-text h3 { margin-bottom: 6px; }
-.timeline-text p { font-size: 15px; color: #666; }
-.timeline-time { font-weight: 600; color: #c6a56b; display: block; margin-bottom: 8px; }
 
-/* =====================
-   FORM
-===================== */
+.timeline-text h3 { margin-bottom: 6px; }
+.timeline-text p  { font-size: 15px; color: #666; }
+.timeline-time    { font-weight: 600; color: #c6a56b; display: block; margin-bottom: 8px; }
+
+/* ══════════════════════════════
+   ФОРМА
+══════════════════════════════ */
 .form-section { background: white; }
 
 form {
@@ -141,9 +122,11 @@ textarea {
   border-radius: 10px;
   font-family: inherit;
   font-size: 15px;
-  transition: 0.3s;
+  transition: border-color .3s;
   width: 100%;
 }
+textarea { resize: none; }
+
 input:focus, textarea:focus { outline: none; border-color: #c6a56b; }
 
 button {
@@ -154,11 +137,11 @@ button {
   border-radius: 10px;
   font-size: 16px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background .3s;
 }
 button:hover { background: #b39157; }
 
-/* Блок — имя + выбор посещаемости */
+/* Блок ФИО + чекбоксы посещения */
 .attendance-block {
   background: #fdf8f0;
   border: 1px solid #e8d9be;
@@ -168,8 +151,9 @@ button:hover { background: #b39157; }
   flex-direction: column;
   gap: 16px;
 }
-.attendance-block input[type="text"] { border-color: #d9c49a; }
+.attendance-block > input[type="text"] { border-color: #d9c49a; }
 
+/* Радио-кнопки как таблетки */
 .radio-group {
   display: flex;
   justify-content: center;
@@ -179,14 +163,14 @@ button:hover { background: #b39157; }
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 22px;
+  padding: 10px 24px;
   border: 2px solid #e0cca5;
   border-radius: 40px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 500;
-  transition: all 0.3s;
   background: white;
+  transition: border-color .25s, background .25s, color .25s;
   user-select: none;
 }
 .radio-group label:hover { border-color: #c6a56b; }
@@ -197,59 +181,87 @@ button:hover { background: #b39157; }
   color: white;
 }
 
-/* Блок дополнительных полей — выезжает вниз из attendance-block */
+/* Выезжающий блок */
 .extra-fields {
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.4s ease;
+  transition: max-height .55s cubic-bezier(.4,0,.2,1),
+              opacity .4s ease;
 }
 .extra-fields.open {
-  max-height: 700px;
+  max-height: 800px;
   opacity: 1;
 }
 .extra-fields-inner {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   padding-top: 4px;
 }
 
-/* Нижние поля — скрываются при "не смогу" */
-.bottom-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  overflow: hidden;
-  max-height: 500px;
-  opacity: 1;
-  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.35s ease;
-}
-.bottom-fields.collapsed {
-  max-height: 0;
-  opacity: 0;
-}
-
+/* Количество гостей */
 .guest-count {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  font-size: 15px;
 }
-.drinks { text-align: center; }
-.drinks p { margin-bottom: 8px; font-weight: 500; }
-.drinks label { display: block; margin: 6px 0; }
+.guest-count input { width: 70px !important; text-align: center; padding: 10px; }
+
+/* Блок напитков */
+.drinks-block {
+  border: 1px solid #e0cca5;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: white;
+}
+.drinks-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.drinks-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.drink-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1.5px solid #e0cca5;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #fdf8f0;
+  transition: border-color .2s, background .2s;
+  user-select: none;
+}
+.drink-chip:hover { border-color: #c6a56b; }
+.drink-chip input[type="checkbox"] { accent-color: #c6a56b; width: auto; }
+.drink-chip:has(input:checked) {
+  border-color: #c6a56b;
+  background: #c6a56b;
+  color: white;
+}
+.drink-chip:has(input:checked) input { accent-color: white; }
 
 #formStatus { text-align: center; margin-top: 10px; min-height: 20px; }
 
-/* FOOTER */
+/* ── FOOTER ── */
 footer { text-align: center; padding: 40px 20px; color: #888; font-size: 14px; }
 
-/* =====================
+/* ══════════════════════════════
    MOBILE
-===================== */
+══════════════════════════════ */
 @media (max-width: 768px) {
   section { padding: 70px 15px; }
   h1 { font-size: 36px; }
@@ -257,7 +269,7 @@ footer { text-align: center; padding: 40px 20px; color: #888; font-size: 14px; }
   .hero { padding: 100px 20px; }
 
   .timeline-item {
-    width: 100%;
+    width: 100% !important;
     left: 0 !important;
     padding: 30px 20px 30px 50px;
     text-align: left !important;
@@ -269,4 +281,5 @@ footer { text-align: center; padding: 40px 20px; color: #888; font-size: 14px; }
 
   .radio-group { flex-direction: column; align-items: stretch; }
   .radio-group label { justify-content: center; }
+  .drinks-grid { gap: 8px; }
 }

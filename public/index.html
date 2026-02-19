@@ -18,7 +18,7 @@
   </div>
 </section>
 
-<!-- МЕСТО ПРОВЕДЕНИЯ -->
+<!-- МЕСТО -->
 <section class="location">
   <div class="container">
     <h2>Место проведения</h2>
@@ -27,26 +27,18 @@
       г. Москва, ул. Примерная, 15
     </p>
     <div class="map-wrapper">
-      <iframe
-        src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&amp;source=constructor"
-        width="100%" height="400" frameborder="0">
-      </iframe>
+      <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&source=constructor"
+        width="100%" height="400" frameborder="0"></iframe>
     </div>
   </div>
 </section>
 
-<!-- ПЛАН ДНЯ -->
+<!-- ТАЙМЛАЙН -->
 <section class="timeline-section">
   <div class="container">
     <h2>План свадебного дня</h2>
-
     <div class="timeline" id="timeline">
-      <!-- SVG кривая рисуется через JS -->
-      <svg class="timeline-svg" id="timelineSvg" aria-hidden="true">
-        <path class="timeline-path" id="timelinePath"></path>
-      </svg>
-
-      <div class="timeline-item">
+      <div class="timeline-item" data-index="0">
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
@@ -56,8 +48,7 @@
           </div>
         </div>
       </div>
-
-      <div class="timeline-item">
+      <div class="timeline-item" data-index="1">
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
@@ -67,8 +58,7 @@
           </div>
         </div>
       </div>
-
-      <div class="timeline-item">
+      <div class="timeline-item" data-index="2">
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
@@ -78,8 +68,7 @@
           </div>
         </div>
       </div>
-
-      <div class="timeline-item">
+      <div class="timeline-item" data-index="3">
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
@@ -96,14 +85,12 @@
 <!-- ФОРМА -->
 <section class="form-section">
   <div class="container">
-    <h2>Подтвердите присутствие</h2>
-
+    <h2>Анкета гостя</h2>
     <form id="rsvpForm">
 
-      <!-- Блок: имя + выбор посещаемости -->
+      <!-- Фиксированный блок: ФИО + выбор -->
       <div class="attendance-block">
         <input type="text" name="fullname" placeholder="ФИО" required>
-
         <div class="radio-group">
           <label id="label-yes">
             <input type="radio" name="attendance" value="yes" required>
@@ -115,201 +102,190 @@
           </label>
         </div>
 
-        <!-- Дополнительные поля — выезжают из блока при выборе "Приду" -->
+        <!-- Выезжающие поля внутри блока -->
         <div class="extra-fields" id="extraFields">
           <div class="extra-fields-inner">
+
             <div class="guest-count">
               <label>Со мной будет:</label>
-              <input type="number" name="guests" min="1" placeholder="1" style="width:80px">
-              <span>человек</span>
+              <input type="number" name="guests" id="guestsInput" min="0" value="0" style="width:70px">
+              <span id="personLabel">человек</span>
             </div>
-            <div class="drinks">
-              <p>Предпочтения по напиткам:</p>
-              <label><input type="checkbox" name="drinks" value="Вино"> Вино</label>
-              <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
-              <label><input type="checkbox" name="drinks" value="Виски"> Виски</label>
-              <label><input type="checkbox" name="drinks" value="Без алкоголя"> Без алкоголя</label>
+
+            <div class="drinks-block">
+              <p class="drinks-title">Предпочтения по напиткам:</p>
+              <div class="drinks-grid">
+                <label class="drink-chip"><input type="checkbox" name="drinks" value="Вино"> Вино</label>
+                <label class="drink-chip"><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
+                <label class="drink-chip"><input type="checkbox" name="drinks" value="Виски"> Виски</label>
+                <label class="drink-chip"><input type="checkbox" name="drinks" value="Без алкоголя"> Без алкоголя</label>
+              </div>
             </div>
+
+            <textarea name="wishes" rows="4" placeholder="Дополнительные пожелания"></textarea>
+
           </div>
         </div>
       </div>
 
-      <!-- Нижние поля — скрываются при "не смогу прийти" -->
-      <div class="bottom-fields" id="bottomFields">
-        <textarea name="wishes" rows="4" placeholder="Дополнительные пожелания"></textarea>
-        <button type="submit">Отправить</button>
-        <p id="formStatus"></p>
-      </div>
-
-      <!-- При "не смогу" — упрощённая кнопка -->
-      <div id="noBtn" style="display:none;">
-        <button type="submit">Отправить</button>
-        <p id="formStatusNo"></p>
-      </div>
+      <!-- Кнопка всегда видна -->
+      <button type="submit">Отправить</button>
+      <p id="formStatus"></p>
 
     </form>
   </div>
 </section>
 
 <script>
-/* =========================================
-   TIMELINE: scroll-анимация + SVG кривая
-========================================= */
+/* ============ TIMELINE ============ */
 (function() {
-  const items = document.querySelectorAll('.timeline-item');
-  const path  = document.getElementById('timelinePath');
-  const timeline = document.getElementById('timeline');
+  const tl    = document.getElementById('timeline');
+  const items = tl.querySelectorAll('.timeline-item');
 
-  /* --- Scroll observer для пунктов --- */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+  /* --- Появление пунктов при скролле --- */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
       }
     });
   }, { threshold: 0.25 });
+  items.forEach(it => obs.observe(it));
 
-  items.forEach(item => observer.observe(item));
+  /* --- SVG-кривая змейка --- */
+  function buildCurve() {
+    // удаляем старый svg если есть
+    const old = tl.querySelector('.timeline-svg');
+    if (old) old.remove();
 
-  /* --- SVG змейка между точками --- */
-  function buildPath() {
-    if (window.innerWidth <= 768) return; // на мобильном не нужно
-
-    const tl = timeline.getBoundingClientRect();
-    const points = [];
-
-    items.forEach(item => {
-      const r = item.getBoundingClientRect();
-      const isOdd = [...items].indexOf(item) % 2 === 0; // 0-based
-      const x = isOdd
-        ? r.right - tl.left - 9          // правый край нечётного (odd в CSS = 1,3...)
-        : r.left  - tl.left + 9;         // левый край чётного
-      const y = r.top - tl.top + 70 + 9; // центр точки
-      points.push({ x, y });
-    });
-
-    if (points.length < 2) return;
-
-    let d = `M ${points[0].x} ${points[0].y}`;
-    for (let i = 0; i < points.length - 1; i++) {
-      const a = points[i];
-      const b = points[i + 1];
-      const midY = (a.y + b.y) / 2;
-      // кубическая кривая Безье: выгибается к центру
-      const cx = (a.x + b.x) / 2;
-      d += ` C ${cx} ${a.y}, ${cx} ${b.y}, ${b.x} ${b.y}`;
-    }
-
-    path.setAttribute('d', d);
-
-    // Пересчитываем длину для анимации
-    const len = path.getTotalLength();
-    path.style.strokeDasharray  = len;
-    path.style.strokeDashoffset = len;
-    path.style.transition = 'none';
-  }
-
-  function animatePath() {
     if (window.innerWidth <= 768) return;
-    buildPath();
-    // небольшая задержка, чтобы сработал reflow
-    requestAnimationFrame(() => {
-      path.style.transition = 'stroke-dashoffset 2s ease';
-      path.classList.add('drawn');
-    });
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.classList.add('timeline-svg');
+    svg.setAttribute('aria-hidden','true');
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.classList.add('timeline-path');
+    svg.appendChild(path);
+    tl.insertBefore(svg, tl.firstChild);
+
+    function draw() {
+      const tlRect = tl.getBoundingClientRect();
+
+      // Координаты точек (центр ::after каждого пункта)
+      const pts = Array.from(items).map((item, i) => {
+        const r = item.getBoundingClientRect();
+        const isLeft = i % 2 === 0; // нечётные в CSS (1,3) = чётные в JS (0,2)
+        const dotSize = 18;
+        const x = isLeft
+          ? r.right - tlRect.left - dotSize/2   // правый край пункта
+          : r.left  - tlRect.left + dotSize/2;   // левый край пункта
+        const y = r.top - tlRect.top + 70 + dotSize/2;
+        return { x, y };
+      });
+
+      // Путь: плавные кривые через midpoint
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i+1];
+        // Контрольные точки — к центру оси X
+        const cx = (a.x + b.x) / 2;
+        d += ` C ${cx},${a.y} ${cx},${b.y} ${b.x},${b.y}`;
+      }
+      path.setAttribute('d', d);
+
+      const len = path.getTotalLength();
+      path.style.strokeDasharray  = len;
+      path.style.strokeDashoffset = len;
+    }
+
+    draw();
+
+    // Анимируем когда секция видна
+    const svgObs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        requestAnimationFrame(() => {
+          path.style.transition = 'stroke-dashoffset 2.2s ease';
+          path.style.strokeDashoffset = '0';
+        });
+        svgObs.disconnect();
+      }
+    }, { threshold: 0.15 });
+    svgObs.observe(tl);
+
+    window.addEventListener('resize', draw);
   }
 
-  // Запускаем анимацию кривой когда секция попадает в viewport
-  const tlObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      animatePath();
-      tlObserver.disconnect();
-    }
-  }, { threshold: 0.1 });
-
-  tlObserver.observe(timeline);
-  window.addEventListener('resize', () => { buildPath(); });
+  // Запускаем после полной загрузки (нужны реальные размеры)
+  if (document.readyState === 'complete') buildCurve();
+  else window.addEventListener('load', buildCurve);
 })();
 
-/* =========================================
-   ФОРМА: логика видимости
-========================================= */
+/* ============ ФОРМА ============ */
 (function() {
   const form        = document.getElementById('rsvpForm');
-  const radios      = document.querySelectorAll('input[name="attendance"]');
+  const radios      = form.querySelectorAll('input[name="attendance"]');
   const extraFields = document.getElementById('extraFields');
-  const bottomFields= document.getElementById('bottomFields');
-  const noBtnBlock  = document.getElementById('noBtn');
   const labelYes    = document.getElementById('label-yes');
   const labelNo     = document.getElementById('label-no');
   const statusEl    = document.getElementById('formStatus');
-  const statusNoEl  = document.getElementById('formStatusNo');
+  const guestsInput = document.getElementById('guestsInput');
+  const personLabel = document.getElementById('personLabel');
 
-  radios.forEach(radio => {
-    radio.addEventListener('change', () => {
-      const val = radio.value;
+  // Склонение
+  function decline(n) {
+    n = parseInt(n) || 0;
+    const mod10 = n % 10, mod100 = n % 100;
+    if (mod100 >= 11 && mod100 <= 14) return 'человек';
+    if (mod10 === 1) return 'человека';
+    if (mod10 >= 2 && mod10 <= 4) return 'человека';
+    return 'человек';
+  }
 
-      // Подсветка выбранного лейбла
-      labelYes.classList.toggle('active', val === 'yes');
-      labelNo.classList.toggle('active',  val === 'no');
+  guestsInput.addEventListener('input', () => {
+    personLabel.textContent = decline(guestsInput.value);
+  });
 
-      if (val === 'yes') {
-        extraFields.classList.add('open');
-        bottomFields.classList.remove('collapsed');
-        noBtnBlock.style.display = 'none';
-      } else {
-        extraFields.classList.remove('open');
-        bottomFields.classList.add('collapsed');
-        noBtnBlock.style.display = 'block';
-      }
+  radios.forEach(r => {
+    r.addEventListener('change', () => {
+      const isYes = r.value === 'yes';
+      labelYes.classList.toggle('active', isYes);
+      labelNo.classList.toggle('active', !isYes);
+      extraFields.classList.toggle('open', isYes);
     });
   });
 
-  /* --- Отправка формы --- */
-  async function submitForm(status) {
-    const formData = new FormData(form);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(form);
     const data = {
-      fullname:   formData.get('fullname'),
-      attendance: formData.get('attendance'),
-      guests:     formData.get('guests'),
-      drinks:     formData.getAll('drinks'),
-      wishes:     formData.get('wishes')
+      fullname:   fd.get('fullname'),
+      attendance: fd.get('attendance'),
+      guests:     fd.get('guests'),
+      drinks:     fd.getAll('drinks'),
+      wishes:     fd.get('wishes')
     };
-
-    status.innerText = 'Отправка...';
-
+    statusEl.textContent = 'Отправка...';
     try {
-      const response = await fetch('/send', {
+      const res = await fetch('/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-
-      if (response.ok) {
-        status.innerText = 'Спасибо! Ответ отправлен 💍';
+      if (res.ok) {
+        statusEl.textContent = 'Спасибо! Ответ отправлен 💍';
         form.reset();
         extraFields.classList.remove('open');
-        bottomFields.classList.remove('collapsed');
-        noBtnBlock.style.display = 'none';
         labelYes.classList.remove('active');
         labelNo.classList.remove('active');
+        personLabel.textContent = 'человек';
       } else {
-        status.innerText = 'Ошибка отправки 😔';
+        statusEl.textContent = 'Ошибка отправки 😔';
       }
-    } catch(e) {
-      status.innerText = 'Ошибка отправки 😔';
-    }
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const attendance = form.querySelector('input[name="attendance"]:checked')?.value;
-    const status = attendance === 'no' ? statusNoEl : statusEl;
-    await submitForm(status);
+    } catch { statusEl.textContent = 'Ошибка отправки 😔'; }
   });
 })();
 </script>
-
 </body>
 </html>
