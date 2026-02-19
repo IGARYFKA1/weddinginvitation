@@ -295,9 +295,7 @@ h2 { font-size: 34px; margin-bottom: 40px; }
 }
 .flowers-img-placeholder {
   width: 100%; max-width: 640px;
-  margin: 0 auto 50px;
   aspect-ratio: 16/9;
-  background: #1e2e25;
   border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   color: #4a7a5e; font-size: 16px; overflow: hidden;
