@@ -91,15 +91,17 @@ h2 { font-size: 34px; margin-bottom: 50px; }
 }
 
 /* Тёмный оверлей для читаемости текста */
-/*
+
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
+  filter: blur(6px);
+  transform: scale(1.05); /* убирает белые края от blur */
   background: rgba(0, 0, 0, 0.35);
   z-index: -1;
 }
-*/
+
 
 .hero .container { position: relative; z-index: 1; }
 
