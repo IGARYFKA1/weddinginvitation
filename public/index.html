@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<!-- HERO — 100vh -->
+<!-- HERO -->
 <section class="hero">
   <div class="container">
     <h1>Максим &amp; Мария</h1>
@@ -88,7 +88,6 @@
         </div>
       </div>
 
-      <!-- SVG добавляется через JS -->
     </div>
   </div>
 </section>
@@ -117,7 +116,7 @@
           <div class="extra-fields-inner">
 
             <div class="guest-count">
-              <span>Со мной будет:</span>
+              <span class="guest-label">Со мной будет:</span>
               <input type="number" name="guests" id="guestsInput" min="0" value="0">
               <span id="personLabel">человек</span>
             </div>
@@ -138,7 +137,6 @@
         </div>
       </div>
 
-      <!-- Кнопка всегда полной ширины формы, вне attendance-block -->
       <button type="submit" id="submitBtn" disabled>Отправить</button>
       <p id="formStatus"></p>
 
@@ -147,189 +145,174 @@
 </section>
 
 <script>
-/* ═══════════════════════════════════════
-   TIMELINE — SVG кривая через offsetTop
-═══════════════════════════════════════ */
-(function () {
-  const tlWrap = document.getElementById('timeline');
-  const items  = Array.from(tlWrap.querySelectorAll('.timeline-item'));
+/* ── Плавный скролл наверх при загрузке ── */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('load', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
-  /* Появление пунктов при скролле */
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
+/* ══════════════════════════════════════════
+   TIMELINE — SVG кривая
+   Координаты считаем через offsetTop/Left
+   относительно #timeline (не BoundingRect!)
+══════════════════════════════════════════ */
+(function() {
+  var tlWrap = document.getElementById('timeline');
+  var items  = Array.from(tlWrap.querySelectorAll('.timeline-item'));
+  var svgEl  = null;
+  var pathEl = null;
+  var animOb = null;
+
+  /* Появление пунктов */
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
     });
   }, { threshold: 0.2 });
-  items.forEach(it => observer.observe(it));
+  items.forEach(function(it) { io.observe(it); });
 
-  /* Строим SVG-кривую */
-  let svg, path;
-
-  function buildSVG() {
-    if (svg) svg.remove();
-    if (window.innerWidth <= 768) return;
-
-    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.style.cssText = 'position:absolute;top:0;left:0;width:100%;pointer-events:none;overflow:visible;z-index:0';
-
-    path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', '#c6a56b');
-    path.setAttribute('stroke-width', '3');
-    path.setAttribute('stroke-linecap', 'round');
-    svg.appendChild(path);
-
-    tlWrap.style.position = 'relative';
-    tlWrap.appendChild(svg);
-
-    drawPath();
+  /* Офсет элемента относительно ancestor (не зависит от скролла) */
+  function offsetFrom(el, ancestor) {
+    var top = 0, left = 0, cur = el;
+    while (cur && cur !== ancestor) {
+      top  += cur.offsetTop;
+      left += cur.offsetLeft;
+      cur   = cur.offsetParent;
+    }
+    return { top: top, left: left };
   }
 
-  function drawPath() {
-    if (!path) return;
+  function build() {
+    if (svgEl)  { svgEl.remove(); svgEl = null; pathEl = null; }
+    if (animOb) { animOb.disconnect(); animOb = null; }
+    if (window.innerWidth <= 768) return;
 
-    /* Каждая точка — центр .timeline-dot внутри item,
-       координаты относительно #timeline */
-    const tlTop  = tlWrap.getBoundingClientRect().top + window.scrollY;
-    const tlLeft = tlWrap.getBoundingClientRect().left + window.scrollX;
+    svgEl = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svgEl.setAttribute('aria-hidden','true');
+    svgEl.style.cssText = [
+      'position:absolute','top:0','left:0',
+      'width:100%','height:100%',
+      'pointer-events:none','overflow:visible','z-index:0'
+    ].join(';');
 
-    const pts = items.map((item, i) => {
-      const dot  = item.querySelector('.timeline-dot');
-      const dRect = dot.getBoundingClientRect();
+    pathEl = document.createElementNS('http://www.w3.org/2000/svg','path');
+    pathEl.setAttribute('fill','none');
+    pathEl.setAttribute('stroke','#c6a56b');
+    pathEl.setAttribute('stroke-width','3');
+    pathEl.setAttribute('stroke-linecap','round');
+    svgEl.appendChild(pathEl);
+    tlWrap.appendChild(svgEl);
+
+    /* Точки — центр каждого .timeline-dot относительно #timeline */
+    var pts = items.map(function(item) {
+      var dot = item.querySelector('.timeline-dot');
+      var pos = offsetFrom(dot, tlWrap);
       return {
-        x: dRect.left + dRect.width  / 2 - tlLeft,
-        y: dRect.top  + dRect.height / 2 - tlTop + window.scrollY
+        x: pos.left + dot.offsetWidth  / 2,
+        y: pos.top  + dot.offsetHeight / 2
       };
     });
 
-    /* Устанавливаем высоту SVG */
-    const maxY = Math.max(...pts.map(p => p.y)) + 20;
-    svg.setAttribute('height', maxY);
-
-    /* Путь: кривая Безье между каждой парой точек */
-    let d = `M ${pts[0].x},${pts[0].y}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i], b = pts[i + 1];
-      const cy = (a.y + b.y) / 2;
-      /* Контрольные точки уходят к центру по X,
-         чтобы кривая изгибалась красиво */
-      const midX = (a.x + b.x) / 2;
-      d += ` C ${midX},${a.y} ${midX},${b.y} ${b.x},${b.y}`;
+    /* Кривая Безье: от точки к точке, изгиб к центру по X */
+    var d = 'M ' + pts[0].x + ',' + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i+1];
+      var midX = (a.x + b.x) / 2;
+      d += ' C ' + midX + ',' + a.y + ' ' + midX + ',' + b.y + ' ' + b.x + ',' + b.y;
     }
-    path.setAttribute('d', d);
+    pathEl.setAttribute('d', d);
 
-    /* Анимация прорисовки */
-    const len = path.getTotalLength();
-    path.style.strokeDasharray  = len;
-    path.style.strokeDashoffset = len;
-    path.style.transition = 'none';
+    var len = pathEl.getTotalLength();
+    pathEl.style.strokeDasharray  = len;
+    pathEl.style.strokeDashoffset = len;
+    pathEl.style.transition = 'none';
 
-    /* Запускаем анимацию когда таймлайн в viewport */
-    const anim = new IntersectionObserver(entries => {
+    /* Анимация при попадании в viewport */
+    animOb = new IntersectionObserver(function(entries) {
       if (entries[0].isIntersecting) {
-        requestAnimationFrame(() => {
-          path.style.transition = 'stroke-dashoffset 2s ease';
-          path.style.strokeDashoffset = '0';
+        requestAnimationFrame(function() {
+          pathEl.style.transition = 'stroke-dashoffset 2s ease';
+          pathEl.style.strokeDashoffset = '0';
         });
-        anim.disconnect();
+        animOb.disconnect();
       }
     }, { threshold: 0.1 });
-    anim.observe(tlWrap);
+    animOb.observe(tlWrap);
   }
 
-  /* Ждём полной загрузки шрифтов и картинок */
-  window.addEventListener('load', buildSVG);
-  window.addEventListener('resize', buildSVG);
+  window.addEventListener('load',   build);
+  window.addEventListener('resize', build);
 })();
 
-/* ═══════════════════════════════════════
+/* ══════════════════════════════════════════
    ФОРМА
-═══════════════════════════════════════ */
-(function () {
-  const form        = document.getElementById('rsvpForm');
-  const fullname    = document.getElementById('fullnameInput');
-  const submitBtn   = document.getElementById('submitBtn');
-  const radios      = form.querySelectorAll('input[name="attendance"]');
-  const extraFields = document.getElementById('extraFields');
-  const labelYes    = document.getElementById('label-yes');
-  const labelNo     = document.getElementById('label-no');
-  const statusEl    = document.getElementById('formStatus');
-  const guestsInput = document.getElementById('guestsInput');
-  const personLabel = document.getElementById('personLabel');
+══════════════════════════════════════════ */
+(function() {
+  var form        = document.getElementById('rsvpForm');
+  var fullname    = document.getElementById('fullnameInput');
+  var submitBtn   = document.getElementById('submitBtn');
+  var radios      = form.querySelectorAll('input[name="attendance"]');
+  var extraFields = document.getElementById('extraFields');
+  var labelYes    = document.getElementById('label-yes');
+  var labelNo     = document.getElementById('label-no');
+  var statusEl    = document.getElementById('formStatus');
+  var guestsInput = document.getElementById('guestsInput');
+  var personLabel = document.getElementById('personLabel');
 
-  /* Склонение */
   function pluralPerson(n) {
     n = parseInt(n) || 0;
-    const m10 = n % 10, m100 = n % 100;
+    var m10 = n % 10, m100 = n % 100;
     if (m100 >= 11 && m100 <= 14) return 'человек';
     if (m10 === 1) return 'человека';
     if (m10 >= 2 && m10 <= 4) return 'человека';
     return 'человек';
   }
 
-  guestsInput.addEventListener('input', () => {
+  guestsInput.addEventListener('input', function() {
     personLabel.textContent = pluralPerson(guestsInput.value);
   });
 
-  /* Кнопка активна только если ФИО заполнено */
-  function updateBtn() {
+  fullname.addEventListener('input', function() {
     submitBtn.disabled = fullname.value.trim() === '';
-  }
-  fullname.addEventListener('input', updateBtn);
+  });
 
-  /* Переключение посещаемости */
-  radios.forEach(r => {
-    r.addEventListener('change', () => {
-      const isYes = r.value === 'yes';
+  radios.forEach(function(r) {
+    r.addEventListener('change', function() {
+      var isYes = r.value === 'yes';
       labelYes.classList.toggle('active', isYes);
-      labelNo.classList.toggle('active', !isYes);
+      labelNo.classList.toggle('active',  !isYes);
       extraFields.classList.toggle('open', isYes);
     });
   });
 
-  /* Отправка */
-  form.addEventListener('submit', async e => {
+  form.addEventListener('submit', async function(e) {
     e.preventDefault();
+    var name       = fullname.value.trim();
+    var attendance = (form.querySelector('input[name="attendance"]:checked') || {}).value;
+    if (!name || !attendance) return;
 
-    const fd         = new FormData(form);
-    const name       = fd.get('fullname').trim();
-    const attendance = fd.get('attendance');
-
-    if (!name) return;
-    if (!attendance) {
-      statusEl.textContent = 'Пожалуйста, выберите «Приду» или «Не смогу прийти»';
-      return;
-    }
-
-    let data;
-    if (attendance === 'no') {
-      /* Только ФИО + факт отказа */
-      data = { fullname: name, attendance: 'no' };
-    } else {
-      data = {
-        fullname:   name,
-        attendance: 'yes',
-        guests:     fd.get('guests'),
-        drinks:     fd.getAll('drinks'),
-        wishes:     fd.get('wishes')
-      };
-    }
+    var data = attendance === 'no'
+      ? { fullname: name, attendance: 'no' }
+      : {
+          fullname:   name,
+          attendance: 'yes',
+          guests:     guestsInput.value,
+          drinks:     Array.from(form.querySelectorAll('input[name="drinks"]:checked')).map(function(c){ return c.value; }),
+          wishes:     form.querySelector('[name="wishes"]').value
+        };
 
     statusEl.textContent = 'Отправка...';
     submitBtn.disabled = true;
 
     try {
-      const res = await fetch('/send', {
+      var res = await fetch('/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
       if (res.ok) {
         statusEl.textContent = attendance === 'no'
-          ? `${name}, жаль, что не сможете прийти 😢`
+          ? name + ', жаль, что не сможете прийти 😢'
           : 'Спасибо! Ответ отправлен 💍';
         form.reset();
         extraFields.classList.remove('open');
@@ -341,7 +324,7 @@
         statusEl.textContent = 'Ошибка отправки 😔';
         submitBtn.disabled = false;
       }
-    } catch {
+    } catch(err) {
       statusEl.textContent = 'Ошибка отправки 😔';
       submitBtn.disabled = false;
     }

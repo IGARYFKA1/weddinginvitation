@@ -12,7 +12,7 @@ h1, h2 { font-family: 'Playfair Display', serif; text-align: center; }
 h1 { font-size: 52px; margin-bottom: 20px; }
 h2 { font-size: 34px; margin-bottom: 60px; }
 
-/* ══ HERO — полный экран ══ */
+/* ══ HERO ══ */
 .hero {
   min-height: 100vh;
   background: white;
@@ -23,30 +23,18 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   padding: 40px 20px;
   position: relative;
 }
-.hero-text {
-  max-width: 600px;
-  margin: 20px auto;
-  font-size: 18px;
-}
-.hero-date {
-  margin-top: 30px;
-  font-size: 22px;
-  letter-spacing: 3px;
-  color: #c6a56b;
-}
+.hero-text { max-width: 600px; margin: 20px auto; font-size: 18px; }
+.hero-date { margin-top: 30px; font-size: 22px; letter-spacing: 3px; color: #c6a56b; }
 .hero-scroll {
   position: absolute;
-  bottom: 32px;
-  left: 50%;
+  bottom: 32px; left: 50%;
   transform: translateX(-50%);
-  font-size: 24px;
-  color: #c6a56b;
-  animation: bounce 1.8s infinite;
-  cursor: default;
+  font-size: 24px; color: #c6a56b;
+  animation: bounce 1.8s ease-in-out infinite;
   user-select: none;
 }
 @keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
+  0%, 100% { transform: translateX(-50%) translateY(0);  }
   50%       { transform: translateX(-50%) translateY(8px); }
 }
 
@@ -55,9 +43,9 @@ h2 { font-size: 34px; margin-bottom: 60px; }
 .location-address { text-align: center; margin-bottom: 40px; font-size: 18px; }
 .map-wrapper { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
 
-/* ══════════════════════════════
+/* ══════════════════════════════════
    TIMELINE
-══════════════════════════════ */
+══════════════════════════════════ */
 .timeline-section { background: #f9f7f4; padding: 100px 20px; }
 
 .timeline {
@@ -65,7 +53,6 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   padding: 20px 0 40px;
 }
 
-/* Пункты */
 .timeline-item {
   position: relative;
   width: 50%;
@@ -78,9 +65,9 @@ h2 { font-size: 34px; margin-bottom: 60px; }
 .timeline-item.visible { opacity: 1; transform: translateY(0); }
 
 .timeline-item:nth-child(odd)  { left: 0;   text-align: right; }
-.timeline-item:nth-child(even) { left: 50%; text-align: left; }
+.timeline-item:nth-child(even) { left: 50%; text-align: left;  }
 
-/* Реальная DOM-точка — по ней считаем координаты для SVG */
+/* Реальная DOM-точка — по ней JS строит кривую */
 .timeline-dot {
   position: absolute;
   top: 70px;
@@ -94,7 +81,6 @@ h2 { font-size: 34px; margin-bottom: 60px; }
   transition: transform .35s ease .3s;
 }
 .timeline-item.visible .timeline-dot { transform: scale(1); }
-
 .timeline-item:nth-child(odd)  .timeline-dot { right: -9px; }
 .timeline-item:nth-child(even) .timeline-dot { left:  -9px; }
 
@@ -102,8 +88,7 @@ h2 { font-size: 34px; margin-bottom: 60px; }
 .timeline-item:nth-child(odd) .timeline-inner { flex-direction: row-reverse; }
 
 .timeline-circle {
-  width: 100px; height: 100px;
-  border-radius: 50%;
+  width: 100px; height: 100px; border-radius: 50%;
   background: #e5e5e5;
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; color: #777; flex-shrink: 0;
@@ -112,13 +97,13 @@ h2 { font-size: 34px; margin-bottom: 60px; }
 .timeline-text p  { font-size: 15px; color: #666; }
 .timeline-time    { font-weight: 600; color: #c6a56b; display: block; margin-bottom: 8px; }
 
-/* ══════════════════════════════
-   ФОРМА
-══════════════════════════════ */
+/* ══════════════════════════════════
+   ФОРМА — 80% ширины
+══════════════════════════════════ */
 .form-section { background: white; padding: 100px 20px; }
 
 form {
-  max-width: 500px;
+  max-width: 80%;   /* до 80% от .container */
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -139,170 +124,113 @@ textarea {
 textarea { resize: none; }
 input:focus, textarea:focus { outline: none; border-color: #c6a56b; }
 
-/* Кнопка — всегда полная ширина, всегда вне attendance-block */
 button[type="submit"] {
   width: 100%;
   padding: 15px;
   background: #c6a56b;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-family: inherit;
-  font-weight: 500;
+  color: white; border: none; border-radius: 10px;
+  font-size: 16px; font-family: inherit; font-weight: 500;
   cursor: pointer;
   transition: background .25s, opacity .25s;
 }
 button[type="submit"]:hover:not(:disabled) { background: #b39157; }
-button[type="submit"]:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* Блок ФИО + чекбоксы */
+/* Блок ФИО + радио */
 .attendance-block {
   background: #fdf8f0;
   border: 1px solid #e8d9be;
   border-radius: 16px;
   padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: flex; flex-direction: column; gap: 16px;
 }
 .attendance-block > input[type="text"] { border-color: #d9c49a; }
 
-.radio-group {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
+.radio-group { display: flex; justify-content: center; gap: 12px; }
 .radio-group label {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
   padding: 10px 16px;
-  border: 2px solid #e0cca5;
-  border-radius: 40px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 500;
+  border: 2px solid #e0cca5; border-radius: 40px;
+  cursor: pointer; font-size: 15px; font-weight: 500;
   background: white;
   transition: border-color .22s, background .22s, color .22s;
   user-select: none;
 }
 .radio-group label:hover { border-color: #c6a56b; }
 .radio-group input[type="radio"] { display: none; }
-.radio-group label.active {
-  border-color: #c6a56b;
-  background: #c6a56b;
-  color: white;
-}
+.radio-group label.active { border-color: #c6a56b; background: #c6a56b; color: white; }
 
 /* Выезжающий блок */
 .extra-fields {
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
+  overflow: hidden; max-height: 0; opacity: 0;
   transition: max-height .55s cubic-bezier(.4,0,.2,1), opacity .4s ease;
 }
-.extra-fields.open {
-  max-height: 800px;
-  opacity: 1;
-}
-.extra-fields-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding-top: 4px;
-}
+.extra-fields.open { max-height: 800px; opacity: 1; }
+.extra-fields-inner { display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
 
-/* Количество гостей */
+/* «Со мной будет» — по левому краю */
 .guest-count {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
   font-size: 15px;
 }
-.guest-count input[type="number"] {
-  width: 70px !important;
-  text-align: center;
-  padding: 10px;
-}
+.guest-label { white-space: nowrap; }
+.guest-count input[type="number"] { width: 70px !important; text-align: center; padding: 10px; }
 
 /* Напитки */
 .drinks-block {
-  border: 1px solid #e0cca5;
-  border-radius: 12px;
-  padding: 16px 18px;
-  background: white;
+  border: 1px solid #e0cca5; border-radius: 12px;
+  padding: 16px 18px; background: white;
 }
 .drinks-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #999;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  margin-bottom: 14px;
-  text-align: center;
+  font-size: 13px; font-weight: 600; color: #999;
+  text-transform: uppercase; letter-spacing: .06em;
+  margin-bottom: 14px; text-align: left;
 }
+/* Чипы: flex-wrap, выравниваем по правому краю
+   → лишний элемент прижимается вправо, а не центруется */
 .drinks-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  justify-content: center;
+  justify-content: flex-end;
 }
 .drink-chip {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  display: flex; align-items: center; gap: 7px;
   padding: 9px 18px;
-  border: 1.5px solid #e0cca5;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 14px;
+  border: 1.5px solid #e0cca5; border-radius: 30px;
+  cursor: pointer; font-size: 14px;
   background: #fdf8f0;
   transition: border-color .2s, background .2s, color .2s;
   user-select: none;
 }
 .drink-chip:hover { border-color: #c6a56b; }
 .drink-chip input[type="checkbox"] { accent-color: #c6a56b; width: 14px; height: 14px; }
-.drink-chip:has(input:checked) {
-  border-color: #c6a56b;
-  background: #c6a56b;
-  color: white;
-}
+.drink-chip:has(input:checked) { border-color: #c6a56b; background: #c6a56b; color: white; }
 
 #formStatus { text-align: center; min-height: 22px; font-size: 15px; }
 
-/* ══ FOOTER ══ */
-footer { text-align: center; padding: 40px 20px; color: #888; font-size: 14px; }
-
-/* ══════════════════════════════
-   MOBILE
-══════════════════════════════ */
+/* ══ MOBILE ══ */
 @media (max-width: 768px) {
   .location, .timeline-section, .form-section { padding: 70px 15px; }
   h1 { font-size: 36px; }
   h2 { font-size: 26px; }
 
+  form { max-width: 100%; }
+
   .timeline-item {
-    width: 100% !important;
-    left: 0 !important;
+    width: 100% !important; left: 0 !important;
     padding: 30px 20px 30px 50px;
     text-align: left !important;
   }
-  .timeline-item .timeline-dot {
-    left: 10px !important;
-    right: auto !important;
-    top: 38px;
-  }
+  .timeline-item .timeline-dot { left: 10px !important; right: auto !important; top: 38px; }
   .timeline-inner { flex-direction: row !important; }
   .timeline-circle { width: 70px; height: 70px; }
 
   .radio-group { flex-direction: column; }
   .radio-group label { flex: none; justify-content: center; }
-  .drinks-grid { gap: 8px; }
+  .drinks-grid { justify-content: flex-start; }
 }
