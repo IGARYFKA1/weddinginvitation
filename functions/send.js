@@ -2,28 +2,15 @@ export async function onRequestPost(context) {
   const { request, env } = context;
   const data = await request.json();
 
-  const attendanceText =
-    data.attendance === "yes" ? "Приду" : "Не приду";
+  let text;
 
-  const guestsText =
-    data.attendance === "yes"
-      ? (data.guests ? `${data.guests} чел.` : "1 чел.")
-      : "-";
-
-  const drinksText =
-    data.attendance === "yes" && data.drinks?.length
-      ? data.drinks.join(", ")
-      : "-";
-
-  const text = `
-💍 Новая заявка
-
-ФИО: ${data.fullname}
-Статус: ${attendanceText}
-Количество гостей: ${guestsText}
-Напитки: ${drinksText}
-Пожелания: ${data.wishes || "-"}
-`;
+  if (data.attendance === "no") {
+    text = `😢 Не сможет прийти\n\nФИО: ${data.fullname}`;
+  } else {
+    const guestsText = data.guests ? `${data.guests} чел.` : "1 чел.";
+    const drinksText = data.drinks?.length ? data.drinks.join(", ") : "-";
+    text = `💍 Новая заявка\n\nФИО: ${data.fullname}\nГостей со мной: ${guestsText}\nНапитки: ${drinksText}\nПожелания: ${data.wishes || "-"}`;
+  }
 
   const telegramResponse = await fetch(
     `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
