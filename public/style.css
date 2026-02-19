@@ -6,8 +6,7 @@
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
-html, body { height:100%; }
-
+html { scroll-behavior: auto; }
 body {
   font-family: 'Montserrat', sans-serif;
   background: #f4f8f6;
@@ -21,161 +20,172 @@ h1, h2 { font-family: 'Playfair Display', serif; text-align: center; }
 h1 { font-size: 52px; margin-bottom: 20px; }
 h2 { font-size: 34px; margin-bottom: 40px; }
 
-/* ═══════════════════════════════
-   СЕКЦИИ — каждая занимает экран
-═══════════════════════════════ */
+/* ═══════════════════════════════════════
+   СТРАНИЧНАЯ СТРУКТУРА
+   Каждая секция — минимум 100vh,
+   без жёсткого snap — просто обычный скрол
+═══════════════════════════════════════ */
 .page-section {
   min-height: 100vh;
   position: relative;
-  display: flex;
-  flex-direction: column;
 }
 
-/* Скролируемая область внутри секции */
-.section-scroll {
-  flex: 1;
-  overflow-y: auto;
-  padding: 60px 20px 80px;
-  /* скрываем полосу прокрутки, но скрол работает */
-  scrollbar-width: none;
-}
-.section-scroll::-webkit-scrollbar { display: none; }
-
-/* ═══════════════════════════════
-   НАВИГАЦИОННЫЕ СТРЕЛКИ
-═══════════════════════════════ */
+/* ═══════════════════════════════════════
+   КНОПКИ НАВИГАЦИИ (плавающие)
+═══════════════════════════════════════ */
 .nav-arrow {
   position: fixed;
-  right: 28px;
-  z-index: 200;
-  width: 44px; height: 44px;
+  right: 24px;
+  z-index: 500;
+  width: 42px; height: 42px;
   border-radius: 50%;
   border: 2px solid var(--em-b);
-  background: white;
+  background: rgba(255,255,255,.92);
   color: var(--em);
-  font-size: 20px;
+  font-size: 19px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: opacity .3s, background .2s, border-color .2s;
-  box-shadow: 0 2px 12px rgba(0,0,0,.1);
+  box-shadow: 0 2px 14px rgba(0,0,0,.12);
+  transition: opacity .35s ease, background .2s, border-color .2s;
+  backdrop-filter: blur(4px);
 }
 .nav-arrow:hover { background: var(--em); color: white; border-color: var(--em); }
-.nav-up   { bottom: 84px; }
-.nav-down { bottom: 30px; }
+.nav-up   { bottom: 78px; }
+.nav-down { bottom: 26px; }
 .nav-arrow.hidden { opacity: 0; pointer-events: none; }
 
-/* ═══════════════════════════════
-   HERO
-═══════════════════════════════ */
+/* ═══════════════════════════════════════
+   HERO — фоновое изображение
+   Размытие нарастает снизу → к скосу
+═══════════════════════════════════════ */
 .hero-section {
-  background: white;
+  display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
+  /* Фоновое изображение */
   background: url(/img/dogs.jpg) center center / cover no-repeat;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+}
+
+/* Тёмный оверлей для читаемости текста */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 0;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 40px 20px 120px;
+  padding: 40px 20px 80px;
+  color: white;
 }
+.hero-content h1 { color: white; }
+.hero-text { max-width: 560px; margin: 20px auto; font-size: 18px; color: rgba(255,255,255,.88); }
+.hero-date { margin-top: 28px; font-size: 22px; letter-spacing: 3px; color: #a8e8cc; }
 
-.hero-text { max-width: 560px; margin: 20px auto; font-size: 18px; color: #444; }
-.hero-date { margin-top: 28px; font-size: 22px; letter-spacing: 3px; color: var(--em); }
-
-/* Скошенный низ Hero с размытием — SVG clipPath + backdrop-filter */
-.hero-wedge {
+/* Размытый скос внизу hero:
+   слой поверх изображения — blur нарастает снизу,
+   и обрезается по диагонали, «наплывая» на следующую секцию */
+.hero-blur {
   position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 130px;
+  bottom: -1px; left: 0; right: 0;
+  height: 160px;
   z-index: 3;
-  /* Размытый клин: псевдоэлемент с clip-path */
+  /* Сам слой прозрачен — работает через ::before */
+  pointer-events: none;
 }
-.hero-wedge::before {
+/* Размытие изображения hero в зоне скоса */
+.hero-blur::before {
   content: '';
   position: absolute;
   inset: 0;
-  /* background: rgba(244, 248, 246, 0.55);*/
-  
-  /* Скос: левый низ — правый верх */
-  clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+  /* Воспроизводим тот же фон что у hero, чтобы blur работал правильно */
+  background: url(/img/dogs.jpg) center bottom / cover no-repeat;
+  backdrop-filter: blur(16px) brightness(.7);
+  -webkit-backdrop-filter: blur(16px) brightness(.7);
+  /* Скос: верхний правый угол → нижний левый */
+  clip-path: polygon(0 55%, 100% 0%, 100% 100%, 0 100%);
+}
+/* Плавный переход цвета поверх blur → в цвет следующей секции */
+.hero-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, #fff 100%);
+  clip-path: polygon(0 55%, 100% 0%, 100% 100%, 0 100%);
 }
 
-/* ═══════════════════════════════
-   СКОСЫ — у каждой секции свой
-   Реализация: ::before-псевдоэлемент
-   перекрывает верхний край секции
-═══════════════════════════════ */
+/* ═══════════════════════════════════════
+   СКОСЫ МЕЖДУ СЕКЦИЯМИ
+   Каждая секция «перекрывает» предыдущую
+   через ::before с разным углом
+═══════════════════════════════════════ */
 
-/* Секция location: скос сверху слева-вниз, ~50px */
+/* LOCATION — скос сверху (левый верх → правый низ) */
 .location-section {
   background: #fff;
+  padding-top: 80px;
 }
 .location-section::before {
   content: '';
   position: absolute;
-  top: -1px; left: 0; right: 0;
-  height: 70px;
-  background: white; /* цвет предыдущей секции (hero = white) */
-  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
-  z-index: 10;
+  top: -70px; left: 0; right: 0; height: 70px;
+  background: #fff;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  z-index: 4;
 }
 
-/* Секция timeline: скос сверху справа-вниз */
+/* TIMELINE — скос (правый верх → левый низ) */
 .timeline-section {
   background: #f4f8f6;
+  padding-top: 90px;
 }
 .timeline-section::before {
   content: '';
   position: absolute;
-  top: -1px; left: 0; right: 0;
-  height: 80px;
-  background: #fff;
-  clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%);
-  z-index: 10;
+  top: -80px; left: 0; right: 0; height: 80px;
+  background: #f4f8f6;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  z-index: 4;
 }
 
-/* Секция flowers: скос слева-вниз крутой */
+/* FLOWERS — скос крутой слева */
 .flowers-section {
   background: #111d17;
+  padding-top: 100px;
 }
 .flowers-section::before {
   content: '';
   position: absolute;
-  top: -1px; left: 0; right: 0;
-  height: 90px;
-  background: #f4f8f6;
-  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
-  z-index: 10;
+  top: -90px; left: 0; right: 0; height: 90px;
+  background: #111d17;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  z-index: 4;
 }
 
-/* Секция form: скос справа-вниз пологий */
+/* FORM — пологий скос справа */
 .form-section {
   background: white;
+  padding-top: 80px;
 }
 .form-section::before {
   content: '';
   position: absolute;
-  top: -1px; left: 0; right: 0;
-  height: 60px;
-  background: #111d17;
-  clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%);
-  z-index: 10;
+  top: -65px; left: 0; right: 0; height: 65px;
+  background: white;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  z-index: 4;
 }
 
-/* Чтобы контент не залезал под скос */
-.location-section  .section-scroll { padding-top: 90px; }
-.timeline-section  .section-scroll { padding-top: 100px; }
-.flowers-section   .section-scroll { padding-top: 110px; }
-.form-section      .section-scroll { padding-top: 90px; }
-
-/* ═══════════════════════════════
-   LOCATION
-═══════════════════════════════ */
+/* ═══════════════════════════════════════
+   LOCATION CONTENT
+═══════════════════════════════════════ */
+.location-section .container { padding: 0 20px 60px; }
 .location-address { text-align: center; margin-bottom: 28px; font-size: 17px; }
 
 .gallery-wrap {
@@ -243,9 +253,10 @@ h2 { font-size: 34px; margin-bottom: 40px; }
 
 .map-wrapper { border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 
-/* ═══════════════════════════════
+/* ═══════════════════════════════════════
    TIMELINE
-═══════════════════════════════ */
+═══════════════════════════════════════ */
+.timeline-section .container { padding: 0 20px 60px; }
 .timeline { position: relative; padding: 10px 0 30px; }
 
 .timeline-item {
@@ -281,11 +292,12 @@ h2 { font-size: 34px; margin-bottom: 40px; }
 .timeline-text p  { font-size: 14px; color: #555; }
 .timeline-time    { font-weight: 600; color: var(--em); display: block; margin-bottom: 6px; }
 
-/* ═══════════════════════════════
+/* ═══════════════════════════════════════
    НИКАКИХ ЦВЕТОВ
-═══════════════════════════════ */
-.flowers-section .section-scroll {
-  display: flex; align-items: center; justify-content: center;
+═══════════════════════════════════════ */
+.flowers-section .container {
+  padding: 0 20px 80px;
+  display: flex; flex-direction: column; align-items: center;
   text-align: center;
 }
 .no-flowers-big {
@@ -295,34 +307,33 @@ h2 { font-size: 34px; margin-bottom: 40px; }
   letter-spacing: .12em; margin-bottom: 50px; line-height: 1.1;
 }
 .flowers-img-placeholder {
-  width: 100%; max-width: 640px;
-  aspect-ratio: 16/9;
-  border-radius: 14px;
+  width: 100%; max-width: 500px;
+  margin: 0 auto 50px;
   display: flex; align-items: center; justify-content: center;
-  color: #4a7a5e; font-size: 16px; overflow: hidden;
 }
-.flowers-img-placeholder img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
-
-/* SVG в блоке цветов — ограничиваем размер */
-.flowers-img-placeholder svg,
-.flowers-img-placeholder img[src$=".svg"] {
-  max-width: 280px;
-  max-height: 280px;
-  width: auto;
-  height: auto;
+/* SVG видно целиком — не обрезаем, не задаём aspect-ratio */
+.flowers-img-placeholder span {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%;
 }
-
+.flowers-img-placeholder img {
+  width: 100%;
+  height: auto;        /* высота пропорциональна */
+  max-width: 400px;
+  display: block;
+}
 .no-flowers-small {
   font-size: clamp(15px, 2.5vw, 28px);
   font-weight: 300; color: #4a7a5e;
   letter-spacing: .2em; text-transform: uppercase;
 }
 
-/* ═══════════════════════════════
+/* ═══════════════════════════════════════
    ФОРМА
-═══════════════════════════════ */
-.form-section .section-scroll {
-  display: flex; align-items: center; justify-content: center;
+═══════════════════════════════════════ */
+.form-section .container {
+  padding: 0 20px 80px;
+  display: flex; flex-direction: column; align-items: center;
 }
 
 form {
@@ -404,18 +415,15 @@ button[type="submit"]:disabled { opacity: .38; cursor: not-allowed; }
 
 #formStatus { text-align: center; min-height: 20px; font-size: 14px; color: var(--em); }
 
-/* ═══════════════════════════════
+/* ═══════════════════════════════════════
    MOBILE
-═══════════════════════════════ */
+═══════════════════════════════════════ */
 @media (max-width: 768px) {
   h1 { font-size: 34px; }
   h2 { font-size: 24px; }
-
-  .nav-arrow { right: 14px; width: 38px; height: 38px; font-size: 17px; }
-  .nav-up   { bottom: 68px; }
+  .nav-arrow { right: 12px; width: 38px; height: 38px; font-size: 17px; }
+  .nav-up { bottom: 68px; }
   .nav-down { bottom: 18px; }
-
-  .hero-wedge::before { height: 80px; }
 
   .gallery-wrap { width: 100%; }
   .gallery-slide { flex: 0 0 100%; }
@@ -424,22 +432,23 @@ button[type="submit"]:disabled { opacity: .38; cursor: not-allowed; }
 
   .timeline-item {
     width: 100% !important; left: 0 !important;
-    padding: 28px 18px 28px 46px; text-align: left !important;
+    padding: 26px 16px 26px 44px; text-align: left !important;
   }
-  .timeline-item .timeline-dot { left: 8px !important; right: auto !important; top: 36px; }
+  .timeline-item .timeline-dot { left: 8px !important; right: auto !important; top: 34px; }
   .timeline-inner { flex-direction: row !important; }
-  .timeline-circle { width: 66px; height: 66px; }
+  .timeline-circle { width: 62px; height: 62px; }
 
   .radio-group { flex-direction: column; }
   .radio-group label { flex: none; justify-content: center; }
-  .no-flowers-big { font-size: 26px; }
+  .no-flowers-big { font-size: 24px; }
 
-  .location-section::before,
-  .timeline-section::before,
-  .flowers-section::before,
-  .form-section::before { height: 40px; }
-  .location-section  .section-scroll { padding-top: 60px; }
-  .timeline-section  .section-scroll { padding-top: 60px; }
-  .flowers-section   .section-scroll { padding-top: 65px; }
-  .form-section      .section-scroll { padding-top: 65px; }
+  .location-section::before { top: -40px; height: 40px; }
+  .timeline-section::before { top: -45px; height: 45px; }
+  .flowers-section::before  { top: -45px; height: 45px; }
+  .form-section::before     { top: -35px; height: 35px; }
+
+  .location-section { padding-top: 50px; }
+  .timeline-section { padding-top: 55px; }
+  .flowers-section  { padding-top: 55px; }
+  .form-section     { padding-top: 45px; }
 }
