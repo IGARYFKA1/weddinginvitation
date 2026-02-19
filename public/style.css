@@ -73,7 +73,9 @@ h2 { font-size: 34px; margin-bottom: 40px; }
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  background: url('/img/dogs.jpg') center center / cover no-repeat;
+  background: url(/img/dogs.jpg) center center / cover no-repeat;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .hero-content {
@@ -97,9 +99,8 @@ h2 { font-size: 34px; margin-bottom: 40px; }
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(244, 248, 246, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* background: rgba(244, 248, 246, 0.55);*/
+  
   /* Скос: левый низ — правый верх */
   clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
 }
