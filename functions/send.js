@@ -34,3 +34,7 @@ export async function onRequestPost(context) {
     }
   });
 }
+
+window.addEventListener('load', function() {
+    window.scrollTo(0, 0);
+});
