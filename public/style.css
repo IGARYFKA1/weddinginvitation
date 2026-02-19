@@ -10,7 +10,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   font-family: 'Montserrat', sans-serif;
@@ -68,7 +68,6 @@ h2 { font-size: 34px; margin-bottom: 50px; }
 ════════════════════════════════ */
 .hero {
   min-height: 100vh;
-  background: url('/img/dogs.jpg') center center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,34 +75,29 @@ h2 { font-size: 34px; margin-bottom: 50px; }
   padding: 40px 20px 100px;
   position: relative;
   z-index: 5;
-  isolation: isolate;
+  overflow: hidden; /* блокирует выход псевдоэлемента за края */
 }
 
-/* Размытый псевдоэлемент поверх фото, чтобы не размывать текст */
+/* Фоновое фото — отдельный псевдоэлемент с размытием */
 .hero::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: inherit;
-  filter: blur(6px);
-  transform: scale(1.05); /* убирает белые края от blur */
-  z-index: -2;
+  inset: -20px; /* выходит за края, чтобы blur не давал белую кайму */
+  background: url('/img/dogs.jpg') center center / cover no-repeat;
+  filter: blur(8px);
+  z-index: 0;
 }
 
-/* Тёмный оверлей для читаемости текста */
-
+/* Тёмный оверлей поверх размытого фото */
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  filter: blur(6px);
-  transform: scale(1.05); /* убирает белые края от blur */
-  background: rgba(0, 0, 0, 0.35);
-  z-index: -1;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
 }
 
-
-.hero .container { position: relative; z-index: 1; }
+.hero .container { position: relative; z-index: 2; }
 
 .hero h1 { color: white; text-shadow: 0 2px 16px rgba(0,0,0,0.4); }
 .hero-text { max-width: 600px; margin: 20px auto; font-size: 18px; color: rgba(255,255,255,0.9); }
@@ -117,6 +111,7 @@ h2 { font-size: 34px; margin-bottom: 50px; }
   background: none; border: none; cursor: pointer;
   animation: bounce 1.8s ease-in-out infinite;
   padding: 8px 14px; line-height: 1;
+  z-index: 2;
 }
 @keyframes bounce {
   0%,100% { transform: translateX(-50%) translateY(0); }
