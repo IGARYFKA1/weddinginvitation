@@ -73,6 +73,7 @@ h2 { font-size: 34px; margin-bottom: 40px; }
   justify-content: center;
   text-align: center;
   overflow: hidden;
+  background: url('/img/dogs.jpg') center center / cover no-repeat;
 }
 
 .hero-content {
