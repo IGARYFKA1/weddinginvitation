@@ -90,7 +90,6 @@ h2 { font-size: 34px; margin-bottom: 40px; }
   bottom: 0; left: 0; right: 0;
   height: 130px;
   z-index: 3;
-  background: url(/img/dogs.jpg) center center / cover no-repeat;
   /* Размытый клин: псевдоэлемент с clip-path */
 }
 .hero-wedge::before {
