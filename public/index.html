@@ -473,7 +473,7 @@
           wishes: form.querySelector('[name="wishes"]').value };
     status.textContent = 'Отправка...'; btn.disabled = true;
     try {
-      var res = await fetch('/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      var res = await fetch('/.netlify/functions/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       if (res.ok) {
         status.textContent = att === 'no' ? name + ', жаль, что не сможете прийти 😢' : 'Спасибо! Ответ отправлен 💍';
         form.reset(); extra.classList.remove('open');
