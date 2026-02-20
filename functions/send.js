@@ -1,9 +1,7 @@
-export async function onRequestPost(context) {
-  const { request, env } = context;
-  const data = await request.json();
+export async function handler(event) {
+  const data = JSON.parse(event.body || "{}");
 
   let text;
-
   if (data.attendance === "no") {
     text = `😢 Не сможет прийти\n\nФИО: ${data.fullname}`;
   } else {
@@ -12,25 +10,21 @@ export async function onRequestPost(context) {
     text = `💍 Новая заявка\n\nФИО: ${data.fullname}\nГостей со мной: ${guestsText}\nНапитки: ${drinksText}\nПожелания: ${data.wishes || "-"}`;
   }
 
-  const telegramResponse = await fetch(
-    `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: env.CHAT_ID,
-        text: text
-      })
-    }
-  );
+  await fetch(`https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: process.env.CHAT_ID,
+      text
+    })
+  });
 
-  const respText = await telegramResponse.text();
-  console.log("Telegram ответ:", respText);
-
-  return new Response(JSON.stringify({ success: true }), {
+  return {
+    statusCode: 200,
     headers: {
       "Content-Type": "application/json",
       "Access-Control-Allow-Origin": "*"
-    }
-  });
+    },
+    body: JSON.stringify({ success: true })
+  };
 }
