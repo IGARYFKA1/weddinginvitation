@@ -300,56 +300,81 @@
 })();
 
 /* ══════════════════════════════════════════
-   TIMELINE — цепочка + ресайз
-   Граница mobile: < 769px (не <=768 — иначе
-   ровно 768px падает в mobile и теряет кривую)
+   TIMELINE — одна цепочка для мобайла и десктопа.
+   SVG рисует линию строго от центра точки к центру.
+
+   Ключевой момент для мобайла:
+   dot имеет top:50% в CSS → offsetTop = 50% высоты item.
+   После translateY(-50%) визуальный центр = offsetTop (не +height/2).
+   Поэтому dotCenter на мобайле возвращает p.top (без +height/2).
 ══════════════════════════════════════════ */
 (function() {
-  var tlWrap    = document.getElementById('timeline');
-  var items     = Array.from(tlWrap.querySelectorAll('.timeline-item'));
-  var svgEl     = null, segments = [];
+  var tlWrap   = document.getElementById('timeline');
+  var items    = Array.from(tlWrap.querySelectorAll('.timeline-item'));
+  var svgEl    = null, segments = [];
   var triggered = false;
 
-  function isMobile() { return window.innerWidth < 769; }
+  function mob() { return window.innerWidth < 769; }
 
-  // Скрываем точки сразу (JS управляет)
-  items.forEach(function(it) {
-    var d = it.querySelector('.timeline-dot');
-    d.style.transform  = 'scale(0)';
+  /* Скрыть/показать точку.
+     Мобайл: top:50% + translateY(-50%) scale(0/1)
+     Десктоп: top фиксированный + scale(0/1) */
+  function dotHide(d) {
     d.style.transition = 'transform .35s ease';
-  });
+    d.style.transform  = mob() ? 'translateY(-50%) scale(0)' : 'scale(0)';
+  }
+  function dotShow(d) {
+    d.style.transform  = mob() ? 'translateY(-50%) scale(1)' : 'scale(1)';
+  }
+  items.forEach(function(it) { dotHide(it.querySelector('.timeline-dot')); });
 
+  /* Смещение элемента относительно предка */
   function offsetFrom(el, anc) {
     var t = 0, l = 0, c = el;
     while (c && c !== anc) { t += c.offsetTop; l += c.offsetLeft; c = c.offsetParent; }
     return { top: t, left: l };
   }
+
+  /* Центр точки в координатах tlWrap.
+     Мобайл: top:50% → offsetTop уже равен середине item,
+             translateY(-50%) смещает вверх на половину высоты точки,
+             поэтому визуальный центр = offsetTop (НЕ offsetTop + height/2).
+     Десктоп: top фиксированный → центр = offsetTop + height/2. */
   function dotCenter(item) {
-    var d = item.querySelector('.timeline-dot'), p = offsetFrom(d, tlWrap);
-    return { x: p.left + d.offsetWidth / 2, y: p.top + d.offsetHeight / 2 };
+    var d = item.querySelector('.timeline-dot');
+    var p = offsetFrom(d, tlWrap);
+    var y = mob() ? p.top : p.top + d.offsetHeight / 2;
+    return { x: p.left + d.offsetWidth / 2, y: y };
   }
 
   function buildSVG() {
     if (svgEl) { svgEl.remove(); svgEl = null; } segments = [];
-    if (isMobile()) return;
     svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svgEl.setAttribute('aria-hidden', 'true');
-    svgEl.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0;';
+    svgEl.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;';
     tlWrap.appendChild(svgEl);
     for (var i = 0; i < items.length - 1; i++) {
       var seg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       seg.setAttribute('fill', 'none');
       seg.setAttribute('stroke', '#2a7d5a');
-      seg.setAttribute('stroke-width', '3');
+      seg.setAttribute('stroke-width', '4');
       seg.setAttribute('stroke-linecap', 'round');
-      svgEl.appendChild(seg); segments.push(seg);
+      svgEl.appendChild(seg);
+      segments.push(seg);
     }
   }
 
   function setSeg(i, instant) {
     var a = dotCenter(items[i]), b = dotCenter(items[i + 1]);
-    var mx = (a.x + b.x) / 2;
-    var d  = 'M ' + a.x + ',' + a.y + ' C ' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
+    /* Мобайл: вертикальная линия (x одинаковый).
+       Десктоп: S-кривая через midX. */
+    var d;
+    if (mob()) {
+      d = 'M ' + a.x + ',' + a.y + ' L ' + b.x + ',' + b.y;
+    } else {
+      var mx = (a.x + b.x) / 2;
+      d = 'M ' + a.x + ',' + a.y + ' C ' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
+    }
     segments[i].setAttribute('d', d);
     var len = segments[i].getTotalLength();
     if (instant) {
@@ -361,15 +386,16 @@
       segments[i].style.strokeDashoffset = len;
       segments[i].style.transition = 'none';
     }
+    return len;
   }
 
   function redrawAll() {
-    if (isMobile() || !triggered) return;
+    if (!triggered) return;
     buildSVG();
     for (var i = 0; i < items.length - 1; i++) setSeg(i, true);
     items.forEach(function(it) {
       it.classList.add('visible');
-      it.querySelector('.timeline-dot').style.transform = 'scale(1)';
+      dotShow(it.querySelector('.timeline-dot'));
     });
   }
 
@@ -382,56 +408,39 @@
   }
   function showItem(i, cb) {
     items[i].classList.add('visible');
-    items[i].querySelector('.timeline-dot').style.transform = 'scale(1)';
+    dotShow(items[i].querySelector('.timeline-dot'));
     setTimeout(cb || function() {}, 260);
   }
   function runChain() {
-    triggered = true; buildSVG();
+    triggered = true;
+    buildSVG();
     showItem(0, function step(i) {
       if (i >= items.length - 1) return;
       animSeg(i, function() { showItem(i + 1, function() { step(i + 1); }); });
     }.bind(null, 0));
   }
 
-  // На мобильном — появление по скролу без SVG-кривой (линия — через CSS)
-  if (isMobile()) {
-    items.forEach(function(it) {
-      it.querySelector('.timeline-dot').style.transform = 'scale(1)';
-    });
-    var mo = new IntersectionObserver(function(en) {
-      en.forEach(function(e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); mo.unobserve(e.target); }
-      });
-    }, { threshold: 0.15 });
-    items.forEach(function(it) { mo.observe(it); });
-    return;
-  }
-
-  // Десктоп — цепочка при попадании в viewport
+  /* Единый observer — мобайл и десктоп */
   var obs = new IntersectionObserver(function(en) {
     if (en[0].isIntersecting && !triggered) { obs.disconnect(); runChain(); }
-  }, { threshold: 0.1 });
+  }, { threshold: 0.05 });
   obs.observe(tlWrap);
 
-  // Ресайз — перестроить SVG
   var rt;
   window.addEventListener('resize', function() {
     clearTimeout(rt);
     rt = setTimeout(function() {
-      if (isMobile()) {
-        // Переключились на мобильный — убираем SVG, показываем всё
-        if (svgEl) { svgEl.remove(); svgEl = null; } segments = [];
-        items.forEach(function(it) {
-          it.classList.add('visible');
-          it.querySelector('.timeline-dot').style.transform = 'scale(1)';
+      /* Обновляем stroke-width при смене режима */
+      if (svgEl) {
+        Array.from(svgEl.querySelectorAll('path')).forEach(function(p) {
+          p.setAttribute('stroke-width', mob() ? '3' : '3');
         });
-      } else {
-        redrawAll();
       }
+      redrawAll();
     }, 200);
   });
 
-  window.addEventListener('load', function() { if (!isMobile()) buildSVG(); });
+  window.addEventListener('load', function() { buildSVG(); });
 })();
 
 /* ══════════════════════════════════════════
