@@ -207,6 +207,8 @@ h2 { font-size: 34px; margin-bottom: 36px; }
    TIMELINE
 ════════════════════════════════════════ */
 .timeline { position: relative; padding: 10px 0 20px; }
+
+
 .timeline-item {
   position: relative; width: 50%; padding: 40px 60px;
   z-index: 1; opacity: 0; transform: translateY(24px);
@@ -321,10 +323,24 @@ button[type="submit"]:disabled { opacity: .38; cursor: not-allowed; }
   .gallery-slide { flex: 0 0 100%; }
   form { width: 100%; }
   .timeline-item { width: 100% !important; left: 0 !important; padding: 24px 16px 24px 42px; text-align: left !important; }
-  .timeline-item .timeline-dot { left: 6px !important; right: auto !important; top: 32px; }
+  .timeline-item .timeline-dot {
+    left: 14px !important; right: auto !important;
+    top: 50% !important; transform: translateY(-50%) !important;
+  }
   .timeline-inner { flex-direction: row !important; }
   .timeline-circle { width: 60px; height: 60px; font-size: 11px; }
   .radio-group { flex-direction: column; }
   .radio-group label { flex: none; justify-content: center; }
   .no-flowers-big { font-size: 22px; }
+  /* Вертикальная линия таймлайна */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--em);
+    opacity: .45;
+    z-index: 0;
+  }
 }

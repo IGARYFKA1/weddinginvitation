@@ -178,9 +178,14 @@
   function goTo(idx) {
     if (idx < 0 || idx >= sections.length || busy) return;
     busy = true; current = idx;
-    sections[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Скролим чуть дальше верха секции — перекрываем зону скоса
+    // (секции 1+ имеют margin-top:-skew, визуальный старт = DOM-top + skew)
+    var skewVh = window.innerWidth < 769 ? 0.03 : 0.05;
+    var offset = idx > 0 ? window.innerHeight * skewVh : 0;
+    var top = sections[idx].getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
     updateBtns();
-    setTimeout(function() { busy = false; }, 800);
+    setTimeout(function() { busy = false; }, 900);
   }
   function updateBtns() {
     btnUp.classList.toggle('hidden', current === 0);
@@ -371,14 +376,14 @@
   function animSeg(i, cb) {
     setSeg(i, false);
     segments[i].getBoundingClientRect(); // force reflow
-    segments[i].style.transition = 'stroke-dashoffset 650ms ease';
+    segments[i].style.transition = 'stroke-dashoffset 350ms ease';
     segments[i].style.strokeDashoffset = '0';
-    setTimeout(cb, 660);
+    setTimeout(cb, 360);
   }
   function showItem(i, cb) {
     items[i].classList.add('visible');
     items[i].querySelector('.timeline-dot').style.transform = 'scale(1)';
-    setTimeout(cb || function() {}, 550);
+    setTimeout(cb || function() {}, 260);
   }
   function runChain() {
     triggered = true; buildSVG();
@@ -388,16 +393,16 @@
     }.bind(null, 0));
   }
 
-  // На мобильном — просто появление по скролу
+  // На мобильном — появление по скролу без SVG-кривой (линия — через CSS)
   if (isMobile()) {
     items.forEach(function(it) {
-      it.querySelector('.timeline-dot').style.transform = 'scale(1)'; // показываем точки сразу
+      it.querySelector('.timeline-dot').style.transform = 'scale(1)';
     });
     var mo = new IntersectionObserver(function(en) {
       en.forEach(function(e) {
         if (e.isIntersecting) { e.target.classList.add('visible'); mo.unobserve(e.target); }
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
     items.forEach(function(it) { mo.observe(it); });
     return;
   }
