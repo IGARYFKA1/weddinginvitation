@@ -437,13 +437,14 @@
   function setSeg(i, instant) {
     var a = dotCenter(items[i]), b = dotCenter(items[i + 1]);
     /* Мобайл: вертикальная линия (x одинаковый).
-       Десктоп: S-кривая через midX. */
+       Десктоп: вертикальная линия по центру точек (x у обеих точек одинаков — граница 50%). */
     var d;
     if (mob()) {
       d = 'M ' + a.x + ',' + a.y + ' L ' + b.x + ',' + b.y;
     } else {
-      var mx = (a.x + b.x) / 2;
-      d = 'M ' + a.x + ',' + a.y + ' C ' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
+      /* Центральная x — среднее между двумя точками (обе на границе 50%) */
+      var cx = (a.x + b.x) / 2;
+      d = 'M ' + cx + ',' + a.y + ' L ' + cx + ',' + b.y;
     }
     segments[i].setAttribute('d', d);
     var len = segments[i].getTotalLength();
@@ -571,27 +572,33 @@
     path.style.strokeDashoffset = len;
   }
 
+  var built = false;
+  var observed = false;
+
+  function initCircle() {
+    if (!built) { buildCircle(); built = true; }
+  }
+
   /* Инициализируем после рендера */
   window.addEventListener('load', function() {
-    buildCircle();
-    /* Пересчитывать при ресайзе */
+    initCircle();
     var rt;
     window.addEventListener('resize', function() {
       clearTimeout(rt);
-      rt = setTimeout(buildCircle, 150);
+      rt = setTimeout(function() { built = false; initCircle(); }, 150);
     });
   });
 
-  var observed = false;
   var io = new IntersectionObserver(function(entries) {
     if (entries[0].isIntersecting && !observed) {
       observed = true;
       io.disconnect();
+      initCircle();
       setTimeout(function() {
         circle.classList.add('animate');
-      }, 350);
+      }, 400);
     }
-  }, { threshold: 0.4 });
+  }, { threshold: 0.3 });
   io.observe(cell);
 })();
 
