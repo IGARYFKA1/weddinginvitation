@@ -242,11 +242,11 @@
   function goTo(idx) {
     if (idx < 0 || idx >= sections.length || busy) return;
     busy = true; current = idx;
-    // Скролим чуть дальше верха секции — перекрываем зону скоса
-    // (секции 1+ имеют margin-top:-skew, визуальный старт = DOM-top + skew)
-    var skewVh = window.innerWidth < 769 ? 0.03 : 0.05;
-    var offset = idx > 0 ? window.innerHeight * skewVh : 0;
-    var top = sections[idx].getBoundingClientRect().top + window.scrollY + offset;
+    // offsetTop — абсолютная позиция секции в документе, без зависимости от скрола
+    // skew: добавляем полный размер скоса чтобы перепрыгнуть видимый треугольник
+    var skewPx = window.innerHeight * (window.innerWidth < 769 ? 0.03 : 0.05);
+    // Для первой секции скролим в 0, для остальных — за линию скоса
+    var top = idx === 0 ? 0 : sections[idx].offsetTop + skewPx;
     window.scrollTo({ top: top, behavior: 'smooth' });
     updateBtns();
     setTimeout(function() { busy = false; }, 900);
