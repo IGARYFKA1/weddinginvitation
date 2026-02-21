@@ -242,11 +242,16 @@
   function goTo(idx) {
     if (idx < 0 || idx >= sections.length || busy) return;
     busy = true; current = idx;
-    // offsetTop — абсолютная позиция секции в документе, без зависимости от скрола
-    // skew: добавляем полный размер скоса чтобы перепрыгнуть видимый треугольник
-    var skewPx = window.innerHeight * (window.innerWidth < 769 ? 0.03 : 0.05);
-    // Для первой секции скролим в 0, для остальных — за линию скоса
-    var top = idx === 0 ? 0 : sections[idx].offsetTop + skewPx;
+    // Скролим к нижней границе ПРЕДЫДУЩЕЙ секции.
+    // Это гарантирует что треугольник clip-path предыдущей секции
+    // полностью уходит за верх viewport — скос не виден.
+    var top;
+    if (idx === 0) {
+      top = 0;
+    } else {
+      var prev = sections[idx - 1];
+      top = prev.offsetTop + prev.offsetHeight;
+    }
     window.scrollTo({ top: top, behavior: 'smooth' });
     updateBtns();
     setTimeout(function() { busy = false; }, 900);
