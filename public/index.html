@@ -18,7 +18,6 @@
   <div class="hero-content">
     <h1>Максим &amp; Мария</h1>
     <p class="hero-text">С радостью приглашаем вас разделить с нами самый важный день нашей жизни</p>
-    <div class="hero-date">12 июня 2026</div>
   </div>
 </section>
 
@@ -26,7 +25,7 @@
 <section class="page-section calendar-section" id="sec-cal">
   <div class="container">
     <h2>Сохраните дату</h2>
-    <p class="cal-month">Июнь 2026</p>
+    <p class="cal-month">Май 2026</p>
     <div class="cal-grid">
       <div class="cal-head">Пн</div>
       <div class="cal-head">Вт</div>
@@ -35,54 +34,53 @@
       <div class="cal-head">Пт</div>
       <div class="cal-head">Сб</div>
       <div class="cal-head">Вс</div>
-      <!-- Неделя 1 -->
+      <!-- Пустые ячейки пн-чт -->
+      <div class="cal-cell empty">0</div>
+      <div class="cal-cell empty">0</div>
+      <div class="cal-cell empty">0</div>
+      <div class="cal-cell empty">0</div>
+      <!-- Неделя 1: пт-вс -->
       <div class="cal-cell">1</div>
       <div class="cal-cell">2</div>
       <div class="cal-cell">3</div>
+      <!-- Неделя 2 -->
       <div class="cal-cell">4</div>
       <div class="cal-cell">5</div>
-      <div class="cal-cell">6</div>
+      <div class="cal-cell wedding" id="weddingDay">
+        6
+        <svg class="cal-circle" id="calCircle" viewBox="-14 -14 88 88" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 52,28 C 53,14 44,-2 30,-3 C 16,-4 2,6 1,20 C 0,34 9,50 23,52 C 37,54 53,44 54,30 C 55,22 50,12 44,7" />
+        </svg>
+      </div>
       <div class="cal-cell">7</div>
-      <!-- Неделя 2 -->
       <div class="cal-cell">8</div>
       <div class="cal-cell">9</div>
       <div class="cal-cell">10</div>
+      <!-- Неделя 3 -->
       <div class="cal-cell">11</div>
-      <div class="cal-cell wedding" id="weddingDay">
-        12
-        <!-- Рукописный круг — SVG-путь, слегка неровный, незамкнутый -->
-        <svg class="cal-circle" id="calCircle" viewBox="-14 -14 88 88" xmlns="http://www.w3.org/2000/svg">
-          <path d="
-            M 52,28
-            C 53,14  44,-2  30,-3
-            C 16,-4   2, 6   1,20
-            C 0, 34   9,50  23,52
-            C 37,54  53,44  54,30
-            C 55,22  50,12  44, 7
-          " />
-        </svg>
-      </div>
+      <div class="cal-cell">12</div>
       <div class="cal-cell">13</div>
       <div class="cal-cell">14</div>
-      <!-- Неделя 3 -->
       <div class="cal-cell">15</div>
       <div class="cal-cell">16</div>
       <div class="cal-cell">17</div>
+      <!-- Неделя 4 -->
       <div class="cal-cell">18</div>
       <div class="cal-cell">19</div>
       <div class="cal-cell">20</div>
       <div class="cal-cell">21</div>
-      <!-- Неделя 4 -->
       <div class="cal-cell">22</div>
       <div class="cal-cell">23</div>
       <div class="cal-cell">24</div>
+      <!-- Неделя 5 -->
       <div class="cal-cell">25</div>
       <div class="cal-cell">26</div>
       <div class="cal-cell">27</div>
       <div class="cal-cell">28</div>
-      <!-- Неделя 5 -->
       <div class="cal-cell">29</div>
       <div class="cal-cell">30</div>
+      <div class="cal-cell">31</div>
+    </div>
     </div>
   </div>
 </section>
