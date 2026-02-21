@@ -68,7 +68,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 5;
   display: flex; align-items: center; justify-content: center;
-  padding: calc(var(--skew) + 20px) 0 calc(var(--skew) + 20px);
+  padding: 0;
 }
 .calendar-section > .container { width: 100%; text-align: center; }
 
@@ -128,7 +128,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 4;
   display: flex; align-items: center;
-  padding: calc(var(--skew) + 20px) 0 calc(var(--skew) + 20px);
+  padding: 0;
 }
 .location-section > .container { width: 100%; }
 
@@ -140,7 +140,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   clip-path: polygon(0 0, 100% var(--skew), 100% calc(100% - var(--skew)), 0 100%);
   z-index: 3;
   display: flex; align-items: center;
-  padding: calc(var(--skew) + 20px) 0 calc(var(--skew) + 20px);
+  padding: 0;
 }
 .timeline-section > .container { width: 100%; }
 
@@ -152,19 +152,19 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 2;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  padding: calc(var(--skew) + 20px) 20px calc(var(--skew) + 20px);
+  padding: 0 20px;
 }
 .flowers-section > .container { width: 100%; }
 
 /* ── FORM ── */
 .form-section {
-  height: 105vh;
+  height: 120vh;
   margin-top: calc(-1 * var(--skew) - 2px);
   background: #ffffff;
   clip-path: polygon(0 0, 100% var(--skew), 100% 100%, 0 100%);
   z-index: 1;
   display: flex; align-items: center;
-  padding: calc(var(--skew) + 20px) 0 40px;
+  padding: 0;
 }
 .form-section > .container { width: 100%; }
 

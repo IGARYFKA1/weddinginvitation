@@ -203,11 +203,6 @@
         </div>
         <div class="extra-fields" id="extraFields">
           <div class="extra-fields-inner">
-            <div class="guest-count">
-              <span class="guest-label">Гостей со мной:</span>
-              <input type="number" name="guests" id="guestsInput" min="0" value="0">
-              <span id="personLabel">чел.</span>
-            </div>
             <div class="drinks-block">
               <p class="drinks-title">Предпочтения по напиткам</p>
               <div class="drinks-grid">
@@ -545,17 +540,6 @@
   var lYes   = document.getElementById('label-yes');
   var lNo    = document.getElementById('label-no');
   var status = document.getElementById('formStatus');
-  var guests = document.getElementById('guestsInput');
-  var pLbl   = document.getElementById('personLabel');
-
-  function plural(n) {
-    n = parseInt(n) || 0; var m10 = n % 10, m100 = n % 100;
-    if (m100 >= 11 && m100 <= 14) return 'человек';
-    if (m10 === 1) return 'человека';
-    if (m10 >= 2 && m10 <= 4) return 'человека';
-    return 'человек';
-  }
-  guests.addEventListener('input', function() { pLbl.textContent = plural(guests.value); });
   fname.addEventListener('input',  function() { btn.disabled = fname.value.trim() === ''; });
   radios.forEach(function(r) {
     r.addEventListener('change', function() {
@@ -573,7 +557,6 @@
     var data = att === 'no'
       ? { fullname: name, attendance: 'no' }
       : { fullname: name, attendance: 'yes',
-          guests: guests.value,
           drinks: Array.from(form.querySelectorAll('input[name="drinks"]:checked')).map(function(c) { return c.value; }),
           wishes: form.querySelector('[name="wishes"]').value };
     status.textContent = 'Отправка...'; btn.disabled = true;

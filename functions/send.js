@@ -18,9 +18,8 @@ exports.handler = async function(event) {
     if (data.attendance === 'no') {
       text = `😢 Не сможет прийти\n\nФИО: ${data.fullname}`;
     } else {
-      const guestsText = data.guests ? `${data.guests} чел.` : '1 чел.';
       const drinksText = data.drinks?.length ? data.drinks.join(', ') : '-';
-      text = `💍 Новая заявка\n\nФИО: ${data.fullname}\nГостей со мной: ${guestsText}\nНапитки: ${drinksText}\nПожелания: ${data.wishes || '-'}`;
+      text = `💍 Новая заявка\n\nФИО: ${data.fullname}\nНапитки: ${drinksText}\nПожелания: ${data.wishes || '-'}`;
     }
 
     const res = await fetch(
