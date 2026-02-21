@@ -60,15 +60,75 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .hero-content h1 { color: white; }
 .hero-text { max-width: 560px; margin: 20px auto; font-size: 18px; color: rgba(255,255,255,.88); }
 
+/* Внутренняя обёртка — 100vh, flex-центр контента.
+   Секция = 120vh (для скоса), inner = 100vh (видимая часть).
+   Контент всегда по центру видимого окна. */
+.section-inner {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+.flowers-section .section-inner { text-align: center; flex-direction: column; }
+
+
+/* ════════════════════════════════════════
+   HERO — анимация появления имён
+════════════════════════════════════════ */
+.hero-names {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3em;
+  overflow: hidden; /* скрываем имена до анимации */
+}
+.hero-name {
+  display: inline-block;
+  opacity: 0;
+  color: white;
+}
+.hero-name--left {
+  transform: translateX(-60px);
+  animation: heroSlideLeft 1.1s cubic-bezier(.22,1,.36,1) 0.3s forwards;
+}
+.hero-name--right {
+  transform: translateX(60px);
+  animation: heroSlideRight 1.1s cubic-bezier(.22,1,.36,1) 0.3s forwards;
+}
+.hero-amp {
+  display: inline-block;
+  color: #a8e8cc;
+  opacity: 0;
+  transform: scale(0.6);
+  animation: heroAmp 0.8s cubic-bezier(.34,1.56,.64,1) 0.85s forwards;
+}
+.hero-text {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroText 0.9s ease 1.3s forwards;
+}
+@keyframes heroSlideLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes heroSlideRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes heroAmp {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes heroText {
+  to { opacity: 1; transform: translateY(0); }
+}
 /* ── CALENDAR ── */
 .calendar-section {
   height: 120vh;
   margin-top: calc(-1 * var(--skew) - 2px);
   background: #f4f8f6;
-  clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
+  clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 100%);
   z-index: 5;
-  display: flex; align-items: center; justify-content: center;
-  padding: 0;
+  display: block;
 }
 .calendar-section > .container { width: 100%; text-align: center; }
 
@@ -77,47 +137,59 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .cal-grid {
   display: inline-grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  max-width: 420px;
-  width: 100%;
+  gap: clamp(2px, 0.6vw, 8px);
+  /* динамичный размер: мин 300px, идеал 55vh-ширина, макс 640px */
+  width: clamp(300px, 55vh, 640px);
   margin: 0 auto;
 }
 .cal-head {
-  font-size: 12px; font-weight: 600;
+  font-size: clamp(10px, 1.4vh, 16px);
+  font-weight: 600;
   color: var(--em); text-align: center;
-  padding: 6px 0; letter-spacing: .04em;
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: .04em;
 }
 .cal-cell {
   position: relative;
-  font-size: 16px; font-weight: 400;
+  font-size: clamp(13px, 1.8vh, 22px);
+  font-weight: 400;
   color: #333; text-align: center;
-  padding: 10px 0; border-radius: 6px;
+  /* Квадратные ячейки — круг всегда точно вписан */
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
   line-height: 1;
 }
 .cal-cell.empty { color: transparent; }
 .cal-cell.wedding {
   font-weight: 700; color: #cc2a2a;
-  font-size: 18px;
+  font-size: clamp(14px, 2vh, 24px);
 }
 .cal-circle {
   position: absolute;
-  inset: -6px;
+  /* JS задаёт viewBox под реальный размер ячейки + отступ 12%.
+     SVG позиционируем от центра ячейки чтобы симметрично выходил за края. */
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  /* Ширина = ширина ячейки + 24% (по 12% с каждой стороны) */
+  width: 124%; height: 124%;
   pointer-events: none;
   overflow: visible;
 }
 .cal-circle path {
   fill: none;
   stroke: #cc2a2a;
-  stroke-width: 2.2;
+  stroke-width: clamp(1.5px, 0.3vh, 3px);
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
+  /* dasharray/offset задаются JS по реальной длине пути */
   transition: stroke-dashoffset 0s;
 }
 .cal-circle.animate path {
-  stroke-dashoffset: 18;
-  transition: stroke-dashoffset 0.9s cubic-bezier(.4,0,.2,1);
+  /* финальный offset: хвостик ~15% длины пути */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s cubic-bezier(.35,0,.2,1);
 }
 
 /* ── LOCATION ── */
@@ -127,8 +199,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #ffffff;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 4;
-  display: flex; align-items: center;
-  padding: 0;
+  display: block;
 }
 .location-section > .container { width: 100%; }
 
@@ -139,8 +210,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #f4f8f6;
   clip-path: polygon(0 0, 100% var(--skew), 100% calc(100% - var(--skew)), 0 100%);
   z-index: 3;
-  display: flex; align-items: center;
-  padding: 0;
+  display: block;
 }
 .timeline-section > .container { width: 100%; }
 
@@ -151,8 +221,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #111d17;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 2;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  padding: 0 20px;
+  display: block;
 }
 .flowers-section > .container { width: 100%; }
 
@@ -163,8 +232,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #ffffff;
   clip-path: polygon(0 0, 100% var(--skew), 100% 100%, 0 100%);
   z-index: 1;
-  display: flex; align-items: center;
-  padding: 0;
+  display: block;
 }
 .form-section > .container { width: 100%; }
 
@@ -366,9 +434,7 @@ button[type="submit"]:disabled { opacity: .38; cursor: not-allowed; }
   .nav-arrow { right: 12px; width: 38px; height: 38px; font-size: 16px; }
   .nav-up { bottom: 66px; } .nav-down { bottom: 18px; }
   .gallery-slide { flex: 0 0 100%; }
-  .cal-grid { max-width: 100%; gap: 2px; }
-  .cal-cell { font-size: 14px; padding: 8px 0; }
-  .cal-cell.wedding { font-size: 16px; }
+  .cal-grid { width: clamp(260px, 90vw, 380px); }
   form { width: 100%; }
   .timeline-item { width: 100% !important; left: 0 !important; padding: 24px 16px 24px 42px; text-align: left !important; }
   .timeline-item .timeline-dot {

@@ -16,14 +16,18 @@
 <section class="page-section hero-section" id="sec-0">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <h1>Максим &amp; Мария</h1>
+    <h1 class="hero-names">
+      <span class="hero-name hero-name--left">Максим</span>
+      <span class="hero-amp">&amp;</span>
+      <span class="hero-name hero-name--right">Мария</span>
+    </h1>
     <p class="hero-text">С радостью приглашаем вас разделить с нами самый важный день нашей жизни</p>
   </div>
 </section>
 
 <!-- ① CALENDAR -->
 <section class="page-section calendar-section" id="sec-cal">
-  <div class="container">
+  <div class="section-inner"><div class="container">
     <h2>Сохраните дату</h2>
     <p class="cal-month">Май 2026</p>
     <div class="cal-grid">
@@ -48,8 +52,9 @@
       <div class="cal-cell">5</div>
       <div class="cal-cell wedding" id="weddingDay">
         6
-        <svg class="cal-circle" id="calCircle" viewBox="-14 -14 88 88" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 52,28 C 53,14 44,-2 30,-3 C 16,-4 2,6 1,20 C 0,34 9,50 23,52 C 37,54 53,44 54,30 C 55,22 50,12 44,7" />
+        <!-- Путь обводки строится динамически через JS по реальному размеру ячейки -->
+        <svg class="cal-circle" id="calCircle" xmlns="http://www.w3.org/2000/svg">
+          <path id="calCirclePath" />
         </svg>
       </div>
       <div class="cal-cell">7</div>
@@ -81,14 +86,13 @@
       <div class="cal-cell">30</div>
       <div class="cal-cell">31</div>
     </div>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 
 <!-- ③ МЕСТО -->
-<section class="page-section location-section" id="sec-5">
-  <div class="container">
+<section class="page-section location-section" id="sec-2">
+  <div class="section-inner"><div class="container">
     <h2>Место проведения</h2>
     <p class="location-address">Ресторан «Лесной берег»<br>г. Москва, ул. Примерная, 15</p>
 
@@ -118,12 +122,12 @@
       <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&source=constructor"
         width="100%" height="280" frameborder="0"></iframe>
     </div>
-  </div>
+  </div</div></div>
 </section>
 
 <!-- ③ ТАЙМЛАЙН -->
-<section class="page-section timeline-section" id="sec-5">
-  <div class="container">
+<section class="page-section timeline-section" id="sec-3">
+  <div class="section-inner"><div class="container">
     <h2>План свадебного дня</h2>
     <div class="timeline" id="timeline">
 
@@ -176,23 +180,23 @@
       </div>
 
     </div>
-  </div>
+  </div</div></div>
 </section>
 
 <!-- ④ НИКАКИХ ЦВЕТОВ -->
-<section class="page-section flowers-section" id="sec-5">
-  <div class="container">
+<section class="page-section flowers-section" id="sec-4">
+  <div class="section-inner"><div class="container">
     <p class="no-flowers-big">НИКАКИХ ЦВЕТОВ</p>
     <div class="flowers-img-placeholder">
       <span><img src="/img/bouquet.svg" alt=""></span>
     </div>
     <p class="no-flowers-small">ТОЧНО НИКАКИХ ЦВЕТОВ</p>
-  </div>
+  </div></div>
 </section>
 
 <!-- ⑤ АНКЕТА -->
 <section class="page-section form-section" id="sec-5">
-  <div class="container">
+  <div class="section-inner"><div class="container">
     <h2>Анкета гостя</h2>
     <form id="rsvpForm">
       <div class="attendance-block">
@@ -220,7 +224,7 @@
       <button type="submit" id="submitBtn" disabled>Отправить</button>
       <p id="formStatus"></p>
     </form>
-  </div>
+ </div></div>
 </section>
 
 <script>
@@ -237,15 +241,16 @@
   function goTo(idx) {
     if (idx < 0 || idx >= sections.length || busy) return;
     busy = true; current = idx;
-    // Скролим к нижней границе ПРЕДЫДУЩЕЙ секции.
-    // Это гарантирует что треугольник clip-path предыдущей секции
-    // полностью уходит за верх viewport — скос не виден.
     var top;
     if (idx === 0) {
       top = 0;
+    } else if (idx === sections.length - 1) {
+      // Последний блок — скролим до самого конца страницы
+      top = document.documentElement.scrollHeight;
     } else {
-      var prev = sections[idx - 1];
-      top = prev.offsetTop + prev.offsetHeight;
+      // Скролим к нижней границе предыдущей секции —
+      // скос предыдущей уходит за верх viewport
+      top = sections[idx - 1].offsetTop + sections[idx - 1].offsetHeight;
     }
     window.scrollTo({ top: top, behavior: 'smooth' });
     updateBtns();
@@ -509,23 +514,85 @@
 })();
 
 /* ══════════════════════════════════════════
-   КАЛЕНДАРЬ — анимация рукописного круга
+   КАЛЕНДАРЬ — рукописный круг, динамический
+   Путь строится по реальному размеру ячейки,
+   поэтому не выходит за границы на любом экране.
 ══════════════════════════════════════════ */
 (function() {
   var circle = document.getElementById('calCircle');
-  if (!circle) return;
+  var path   = document.getElementById('calCirclePath');
+  var cell   = document.getElementById('weddingDay');
+  if (!circle || !path || !cell) return;
+
+  /* Строим рукописный эллипс по реальным размерам ячейки.
+     cx, cy — центр. rx, ry — полуоси с небольшим выступом за ячейку (8%).
+     Путь — кубическая аппроксимация эллипса с небольшими смещениями
+     для эффекта "нарисованного от руки". Конец не замкнут (~20px до старта). */
+  function buildCircle() {
+    var w = cell.offsetWidth;
+    var h = cell.offsetHeight;
+    /* SVG viewBox = размер ячейки + 8% отступ с каждой стороны */
+    var pad = Math.round(w * 0.12);
+    var vw  = w + pad * 2;
+    var vh  = h + pad * 2;
+    circle.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+    /* Полуоси: чуть больше половины ячейки */
+    var rx  = w / 2 + pad * 0.5;
+    var ry  = h / 2 + pad * 0.5;
+    var cx  = vw / 2;
+    var cy  = vh / 2;
+    /* Аппроксимация эллипса через 4 кубических кривых Безье + рукописные смещения */
+    var k   = 0.5523; /* magic Bezier constant for circle */
+    var kx  = rx * k;
+    var ky  = ry * k;
+    /* Небольшие смещения — имитация руки */
+    var jit = Math.min(w, h) * 0.04;
+    var d = [
+      'M', (cx + rx - jit)             +','+ (cy - jit),
+      'C', (cx + rx + jit)             +','+ (cy - ky - jit),
+           (cx + kx + jit)             +','+ (cy - ry - jit),
+           cx                           +','+ (cy - ry + jit),
+      'C', (cx - kx - jit)             +','+ (cy - ry - jit),
+           (cx - rx - jit)             +','+ (cy - ky + jit),
+           (cx - rx + jit)             +','+ cy,
+      'C', (cx - rx - jit)             +','+ (cy + ky - jit),
+           (cx - kx + jit)             +','+ (cy + ry + jit),
+           cx                           +','+ (cy + ry - jit),
+      'C', (cx + kx - jit)             +','+ (cy + ry + jit),
+           (cx + rx + jit)             +','+ (cy + ky - jit),
+           /* финальная точка НЕ совпадает со стартом — незамкнутый хвостик */
+           (cx + rx - jit * 3)          +','+ (cy - ry * 0.35)
+    ].join(' ');
+    path.setAttribute('d', d);
+    /* Пересчитываем длину для анимации */
+    var len = path.getTotalLength();
+    circle.style.setProperty('--dash', len);
+    path.style.strokeDasharray  = len;
+    path.style.strokeDashoffset = len;
+  }
+
+  /* Инициализируем после рендера */
+  window.addEventListener('load', function() {
+    buildCircle();
+    /* Пересчитывать при ресайзе */
+    var rt;
+    window.addEventListener('resize', function() {
+      clearTimeout(rt);
+      rt = setTimeout(buildCircle, 150);
+    });
+  });
+
   var observed = false;
   var io = new IntersectionObserver(function(entries) {
     if (entries[0].isIntersecting && !observed) {
       observed = true;
       io.disconnect();
-      // Небольшая задержка чтобы секция успела появиться
       setTimeout(function() {
         circle.classList.add('animate');
-      }, 400);
+      }, 350);
     }
-  }, { threshold: 0.5 });
-  io.observe(circle);
+  }, { threshold: 0.4 });
+  io.observe(cell);
 })();
 
 /* ══════════════════════════════════════════
