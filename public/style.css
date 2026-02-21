@@ -46,7 +46,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   position: absolute;
   /* выносим за пределы чтобы blur не давал белые края по краям */
   inset: -40px;
-  background: url(/img/dogs.jpg) center center / cover no-repeat;
+  background: url(/img/main.jpg) center center / cover no-repeat;
   filter: blur(10px) brightness(.68);
   z-index: 0;
 }
