@@ -60,8 +60,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 
 
 /* ── CALENDAR ── */
-.calendar-section {
-  height: 110vh;
+10vh;
   margin-top: calc(-1 * var(--skew));
   background: #f4f8f6;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
@@ -122,8 +121,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 }
 
 /* ── LOCATION ── */
-.location-section {
-  height: 110vh;
+10vh;
   margin-top: calc(-1 * var(--skew));
   background: #ffffff;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
@@ -134,8 +132,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .location-section > .container { width: 100%; }
 
 /* ── TIMELINE ── */
-.timeline-section {
-  height: 110vh;
+10vh;
   margin-top: calc(-1 * var(--skew));
   background: #f4f8f6;
   clip-path: polygon(0 0, 100% var(--skew), 100% calc(100% - var(--skew)), 0 100%);
@@ -146,8 +143,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .timeline-section > .container { width: 100%; }
 
 /* ── FLOWERS ── */
-.flowers-section {
-  height: 110vh;
+10vh;
   margin-top: calc(-1 * var(--skew));
   background: #111d17;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
@@ -158,8 +154,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .flowers-section > .container { width: 100%; }
 
 /* ── FORM ── */
-.form-section {
-  height: 105vh;
+05vh;
   margin-top: calc(-1 * var(--skew));
   background: #ffffff;
   clip-path: polygon(0 0, 100% var(--skew), 100% 100%, 0 100%);

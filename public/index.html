@@ -275,7 +275,8 @@
     if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); goTo(current - 1); }
   });
 
-  window.addEventListener('load', function() { window.scrollTo(0, 0); current = 0; updateBtns(); });
+  // scrollTo removed — не прерываем скролл пользователя при загрузке
+  updateBtns();
   updateBtns();
 })();
 
