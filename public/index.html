@@ -29,69 +29,67 @@
 <section class="page-section calendar-section" id="sec-cal">
   <div class="section-inner"><div class="container">
     <h2>Сохраните дату</h2>
-    <p class="cal-month">Май 2026</p>
     <div class="cal-grid">
-      <div class="cal-head">Пн</div>
-      <div class="cal-head">Вт</div>
-      <div class="cal-head">Ср</div>
-      <div class="cal-head">Чт</div>
-      <div class="cal-head">Пт</div>
-      <div class="cal-head">Сб</div>
-      <div class="cal-head">Вс</div>
-      <!-- Пустые ячейки пн-чт -->
-      <div class="cal-cell empty">0</div>
-      <div class="cal-cell empty">0</div>
-      <div class="cal-cell empty">0</div>
-      <div class="cal-cell empty">0</div>
-      <!-- Неделя 1: пт-вс -->
-      <div class="cal-cell">1</div>
-      <div class="cal-cell">2</div>
-      <div class="cal-cell">3</div>
-      <!-- Неделя 2 -->
-      <div class="cal-cell">4</div>
-      <div class="cal-cell">5</div>
-      <div class="cal-cell wedding" id="weddingDay">
-        6
-        <!-- Путь обводки строится динамически через JS по реальному размеру ячейки -->
-        <svg class="cal-circle" id="calCircle" xmlns="http://www.w3.org/2000/svg">
-          <path id="calCirclePath" />
-        </svg>
+      <div class="cal-month-cell">Май 2026</div>
+        <div class="cal-head">Пн</div>
+        <div class="cal-head">Вт</div>
+        <div class="cal-head">Ср</div>
+        <div class="cal-head">Чт</div>
+        <div class="cal-head">Пт</div>
+        <div class="cal-head">Сб</div>
+        <div class="cal-head">Вс</div>
+        <!-- Пустые ячейки пн-чт -->
+        <div class="cal-cell empty">0</div>
+        <div class="cal-cell empty">0</div>
+        <div class="cal-cell empty">0</div>
+        <div class="cal-cell empty">0</div>
+        <!-- Неделя 1: пт-вс -->
+        <div class="cal-cell">1</div>
+        <div class="cal-cell">2</div>
+        <div class="cal-cell">3</div>
+        <!-- Неделя 2 -->
+        <div class="cal-cell">4</div>
+        <div class="cal-cell">5</div>
+        <div class="cal-cell wedding" id="weddingDay">
+          6
+          <svg class="cal-circle" id="calCircle" xmlns="http://www.w3.org/2000/svg">
+            <path id="calCirclePath" />
+          </svg>
+        </div>
+        <div class="cal-cell">7</div>
+        <div class="cal-cell">8</div>
+        <div class="cal-cell">9</div>
+        <div class="cal-cell">10</div>
+        <!-- Неделя 3 -->
+        <div class="cal-cell">11</div>
+        <div class="cal-cell">12</div>
+        <div class="cal-cell">13</div>
+        <div class="cal-cell">14</div>
+        <div class="cal-cell">15</div>
+        <div class="cal-cell">16</div>
+        <div class="cal-cell">17</div>
+        <!-- Неделя 4 -->
+        <div class="cal-cell">18</div>
+        <div class="cal-cell">19</div>
+        <div class="cal-cell">20</div>
+        <div class="cal-cell">21</div>
+        <div class="cal-cell">22</div>
+        <div class="cal-cell">23</div>
+        <div class="cal-cell">24</div>
+        <!-- Неделя 5 -->
+        <div class="cal-cell">25</div>
+        <div class="cal-cell">26</div>
+        <div class="cal-cell">27</div>
+        <div class="cal-cell">28</div>
+        <div class="cal-cell">29</div>
+        <div class="cal-cell">30</div>
+        <div class="cal-cell">31</div>
       </div>
-      <div class="cal-cell">7</div>
-      <div class="cal-cell">8</div>
-      <div class="cal-cell">9</div>
-      <div class="cal-cell">10</div>
-      <!-- Неделя 3 -->
-      <div class="cal-cell">11</div>
-      <div class="cal-cell">12</div>
-      <div class="cal-cell">13</div>
-      <div class="cal-cell">14</div>
-      <div class="cal-cell">15</div>
-      <div class="cal-cell">16</div>
-      <div class="cal-cell">17</div>
-      <!-- Неделя 4 -->
-      <div class="cal-cell">18</div>
-      <div class="cal-cell">19</div>
-      <div class="cal-cell">20</div>
-      <div class="cal-cell">21</div>
-      <div class="cal-cell">22</div>
-      <div class="cal-cell">23</div>
-      <div class="cal-cell">24</div>
-      <!-- Неделя 5 -->
-      <div class="cal-cell">25</div>
-      <div class="cal-cell">26</div>
-      <div class="cal-cell">27</div>
-      <div class="cal-cell">28</div>
-      <div class="cal-cell">29</div>
-      <div class="cal-cell">30</div>
-      <div class="cal-cell">31</div>
-    </div>
   </div></div>
 </section>
 
-
 <!-- ③ МЕСТО -->
-<section class="page-section location-section" id="sec-2">
+<section class="page-section location-section" id="sec-5">
   <div class="section-inner"><div class="container">
     <h2>Место проведения</h2>
     <p class="location-address">Ресторан «Лесной берег»<br>г. Москва, ул. Примерная, 15</p>
@@ -120,13 +118,13 @@
 
     <div class="map-wrapper">
       <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&source=constructor"
-        width="100%" height="280" frameborder="0"></iframe>
+        width="100%" height="200" frameborder="0"></iframe>
     </div>
-  </div</div></div>
+  </div></div>
 </section>
 
 <!-- ③ ТАЙМЛАЙН -->
-<section class="page-section timeline-section" id="sec-3">
+<section class="page-section timeline-section" id="sec-5">
   <div class="section-inner"><div class="container">
     <h2>План свадебного дня</h2>
     <div class="timeline" id="timeline">
@@ -180,11 +178,11 @@
       </div>
 
     </div>
-  </div</div></div>
+  </div></div>
 </section>
 
 <!-- ④ НИКАКИХ ЦВЕТОВ -->
-<section class="page-section flowers-section" id="sec-4">
+<section class="page-section flowers-section" id="sec-5">
   <div class="section-inner"><div class="container">
     <p class="no-flowers-big">НИКАКИХ ЦВЕТОВ</p>
     <div class="flowers-img-placeholder">
@@ -224,7 +222,7 @@
       <button type="submit" id="submitBtn" disabled>Отправить</button>
       <p id="formStatus"></p>
     </form>
- </div></div>
+  </div></div>
 </section>
 
 <script>
@@ -245,12 +243,10 @@
     if (idx === 0) {
       top = 0;
     } else if (idx === sections.length - 1) {
-      // Последний блок — скролим до самого конца страницы
-      top = document.documentElement.scrollHeight;
+      top = document.documentElement.scrollHeight - window.innerHeight;
     } else {
-      // Скролим к нижней границе предыдущей секции —
-      // скос предыдущей уходит за верх viewport
-      top = sections[idx - 1].offsetTop + sections[idx - 1].offsetHeight;
+      var prev = sections[idx - 1];
+      top = prev.offsetTop + prev.offsetHeight;
     }
     window.scrollTo({ top: top, behavior: 'smooth' });
     updateBtns();
@@ -436,15 +432,14 @@
 
   function setSeg(i, instant) {
     var a = dotCenter(items[i]), b = dotCenter(items[i + 1]);
-    /* Мобайл: вертикальная линия.
-       Десктоп: вертикальная линия строго по центру (x обеих точек совпадает на границе 50%). */
+    /* Мобайл: вертикальная линия (x одинаковый).
+       Десктоп: S-кривая через midX. */
     var d;
     if (mob()) {
       d = 'M ' + a.x + ',' + a.y + ' L ' + b.x + ',' + b.y;
     } else {
-      /* Центральный x = среднее между x нечётной (right:-9) и чётной (left:-9) точек */
-      var cx = (a.x + b.x) / 2;
-      d = 'M ' + cx + ',' + a.y + ' L ' + cx + ',' + b.y;
+      var mx = (a.x + b.x) / 2;
+      d = 'M ' + a.x + ',' + a.y + ' C ' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
     }
     segments[i].setAttribute('d', d);
     var len = segments[i].getTotalLength();
@@ -514,10 +509,10 @@
   window.addEventListener('load', function() { buildSVG(); });
 })();
 
+
+
 /* ══════════════════════════════════════════
-   КАЛЕНДАРЬ — рукописный круг, динамический
-   Путь строится по реальному размеру ячейки,
-   поэтому не выходит за границы на любом экране.
+   КАЛЕНДАРЬ — рукописный круг по размеру ячейки
 ══════════════════════════════════════════ */
 (function() {
   var circle = document.getElementById('calCircle');
@@ -525,57 +520,49 @@
   var cell   = document.getElementById('weddingDay');
   if (!circle || !path || !cell) return;
 
-  /* Строим рукописный эллипс по реальным размерам ячейки.
-     cx, cy — центр. rx, ry — полуоси с небольшим выступом за ячейку (8%).
-     Путь — кубическая аппроксимация эллипса с небольшими смещениями
-     для эффекта "нарисованного от руки". Конец не замкнут (~20px до старта). */
+  var animated = false;
+
   function buildCircle() {
     var w = cell.offsetWidth;
     var h = cell.offsetHeight;
-    /* SVG viewBox = размер ячейки + 8% отступ с каждой стороны */
-    var pad = Math.round(w * 0.12);
+    if (!w || !h) return;
+    var pad = Math.round(Math.min(w, h) * 0.20);
     var vw  = w + pad * 2;
     var vh  = h + pad * 2;
     circle.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
-    /* Полуоси: чуть больше половины ячейки */
-    var rx  = w / 2 + pad * 0.5;
-    var ry  = h / 2 + pad * 0.5;
-    var cx  = vw / 2;
-    var cy  = vh / 2;
-    /* Аппроксимация эллипса через 4 кубических кривых Безье + рукописные смещения */
-    var k   = 0.5523; /* magic Bezier constant for circle */
-    var kx  = rx * k;
-    var ky  = ry * k;
-    /* Небольшие смещения — имитация руки */
-    var jit = Math.min(w, h) * 0.04;
+    /* Овал: rx чуть шире ry, центр смещён чуть вправо-вниз для живости */
+    var cx = vw / 2 + w * 0.04;
+    var cy = vh / 2 + h * 0.03;
+    var rx = vw / 2 * 1.05;
+    var ry = vh / 2 * 0.90;
+    var k  = 0.5523;
+    var kx = rx * k, ky = ry * k;
     var d = [
-      'M', (cx + rx - jit)             +','+ (cy - jit),
-      'C', (cx + rx + jit)             +','+ (cy - ky - jit),
-           (cx + kx + jit)             +','+ (cy - ry - jit),
-           cx                           +','+ (cy - ry + jit),
-      'C', (cx - kx - jit)             +','+ (cy - ry - jit),
-           (cx - rx - jit)             +','+ (cy - ky + jit),
-           (cx - rx + jit)             +','+ cy,
-      'C', (cx - rx - jit)             +','+ (cy + ky - jit),
-           (cx - kx + jit)             +','+ (cy + ry + jit),
-           cx                           +','+ (cy + ry - jit),
-      'C', (cx + kx - jit)             +','+ (cy + ry + jit),
-           (cx + rx + jit)             +','+ (cy + ky - jit),
-           /* финальная точка НЕ совпадает со стартом — незамкнутый хвостик */
-           (cx + rx - jit * 3)          +','+ (cy - ry * 0.35)
+      'M', (cx + rx) + ',' + cy,
+      'C', (cx + rx) + ',' + (cy - ky),
+           (cx + kx) + ',' + (cy - ry),
+           cx         + ',' + (cy - ry),
+      'C', (cx - kx) + ',' + (cy - ry),
+           (cx - rx) + ',' + (cy - ky),
+           (cx - rx) + ',' + cy,
+      'C', (cx - rx) + ',' + (cy + ky),
+           (cx - kx) + ',' + (cy + ry),
+           cx         + ',' + (cy + ry),
+      'C', (cx + kx) + ',' + (cy + ry),
+           (cx + rx) + ',' + (cy + ky),
+           (cx + rx) + ',' + (cy - ry * 0.22)
     ].join(' ');
     path.setAttribute('d', d);
-    /* Пересчитываем длину для анимации */
     var len = path.getTotalLength();
-    circle.style.setProperty('--dash', len);
-    path.style.strokeDasharray  = len;
-    path.style.strokeDashoffset = len;
+    /* Без transition чтобы перестройка была мгновенной */
+    path.style.transition = 'none';
+    path.style.strokeDasharray = len;
+    /* Если анимация уже проиграла — оставляем овал видимым (offset=0) */
+    path.style.strokeDashoffset = animated ? '0' : len;
   }
 
-  /* Инициализируем после рендера */
   window.addEventListener('load', function() {
     buildCircle();
-    /* Пересчитывать при ресайзе */
     var rt;
     window.addEventListener('resize', function() {
       clearTimeout(rt);
@@ -583,18 +570,18 @@
     });
   });
 
-  var observed = false;
+  var fired = false;
   var io = new IntersectionObserver(function(entries) {
-    if (entries[0].isIntersecting && !observed) {
-      observed = true;
+    if (entries[0].isIntersecting && !fired) {
+      fired = true;
       io.disconnect();
-      /* buildCircle вызываем здесь тоже — на случай если load ещё не отработал */
-      buildCircle();
       setTimeout(function() {
-        circle.classList.add('animate');
-      }, 350);
+        animated = true;
+        path.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.35,0,.2,1)';
+        path.style.strokeDashoffset = '0';
+      }, 400);
     }
-  }, { threshold: 0.4 });
+  }, { threshold: 0.3 });
   io.observe(cell);
 })();
 
@@ -611,12 +598,32 @@
   var lNo    = document.getElementById('label-no');
   var status = document.getElementById('formStatus');
   fname.addEventListener('input',  function() { btn.disabled = fname.value.trim() === ''; });
+  function recenterForm() {
+    // Контейнер position:absolute внутри overflow:hidden section-inner.
+    // Двигаем top контейнера так чтобы форма была по центру видимой области.
+    var container = form.parentElement;
+    var inner     = container.parentElement;
+    setTimeout(function() {
+      var contH = container.scrollHeight;  // полная высота container
+      var visH  = inner.clientHeight;      // 100vh
+      // Если контент влезает — держим по центру (top=50%, translateY(-50%))
+      // Если не влезает — двигаем top вверх так чтобы форма была максимально по центру
+      if (contH <= visH) {
+        container.style.top = '50%';
+      } else {
+        // Центрируем: top = (visH - contH) / 2 + 50%
+        var offset = (visH - contH) / 2;
+        container.style.top = 'calc(50% + ' + offset + 'px)';
+      }
+    }, 60);
+  }
   radios.forEach(function(r) {
     r.addEventListener('change', function() {
       var y = r.value === 'yes';
       lYes.classList.toggle('active', y);
       lNo.classList.toggle('active', !y);
       extra.classList.toggle('open', y);
+      recenterForm();
     });
   });
   form.addEventListener('submit', async function(e) {
@@ -636,7 +643,7 @@
         status.textContent = att === 'no' ? name + ', жаль, что не сможете прийти 😢' : 'Спасибо! Ответ отправлен 💍';
         form.reset(); extra.classList.remove('open');
         lYes.classList.remove('active'); lNo.classList.remove('active');
-        pLbl.textContent = 'человек'; btn.disabled = true;
+        btn.disabled = true;
       } else { status.textContent = 'Ошибка отправки 😔'; btn.disabled = false; }
     } catch(err) { status.textContent = 'Ошибка отправки 😔'; btn.disabled = false; }
   });

@@ -60,19 +60,25 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .hero-content h1 { color: white; }
 .hero-text { max-width: 560px; margin: 20px auto; font-size: 18px; color: rgba(255,255,255,.88); }
 
-/* Внутренняя обёртка — 100vh, flex-центр контента.
-   Секция = 120vh (для скоса), inner = 100vh (видимая часть).
-   Контент всегда по центру видимого окна. */
+/* Внутренняя обёртка — ровно 100vh, flex-центр.
+   Секция = 120vh (нужна для скосов clip-path).
+   section-inner всегда виден целиком в viewport → контент всегда по центру экрана. */
 .section-inner {
   width: 100%;
+  /* Высота = видимая часть секции (между двумя скосами = 120vh - 2*skew). */
+  /* Но section-inner должна занимать только видимое пространство — 100vh. */
+  /* Padding компенсирует скосы так чтобы контент был в визуальном центре. */
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 0;
+  /* Компенсация: верхний скос «ест» var(--skew), нижний тоже. */
+  /* Смещаем центр вниз на половину разницы: (skew_top - skew_bottom)/2. */
+  /* Для симметричных секций (скос и сверху и снизу) компенсация нулевая. */
+  /* Для несимметричных (только сверху или только снизу) — half skew. */
+  box-sizing: border-box;
 }
-.flowers-section .section-inner { text-align: center; flex-direction: column; }
-
+.flowers-section .section-inner { flex-direction: column; text-align: center; }
 
 /* ════════════════════════════════════════
    HERO — анимация появления имён
@@ -121,6 +127,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 @keyframes heroText {
   to { opacity: 1; transform: translateY(0); }
 }
+
 /* ── CALENDAR ── */
 .calendar-section {
   height: 120vh;
@@ -128,19 +135,23 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #f4f8f6;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 100%);
   z-index: 5;
-  display: block;
 }
-.calendar-section > .container { width: 100%; text-align: center; }
-
-.cal-month { font-size: 15px; font-weight: 500; color: #888; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 18px; }
+.calendar-section > .container { width: 100%; }
 
 .cal-grid {
-  display: inline-grid;
+  display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: clamp(2px, 0.6vw, 8px);
-  /* динамичный размер: мин 300px, идеал 55vh-ширина, макс 640px */
   width: clamp(300px, 55vh, 640px);
   margin: 0 auto;
+}
+/* Месяц растянут на всю ширину грида — точно над «Пн» */
+.cal-month-cell {
+  grid-column: 1 / -1;
+  font-size: 15px; font-weight: 500; color: #888;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding-bottom: 14px;
+  text-align: center;
 }
 .cal-head {
   font-size: clamp(10px, 1.4vh, 16px);
@@ -166,30 +177,23 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   font-weight: 700; color: #cc2a2a;
   font-size: clamp(14px, 2vh, 24px);
 }
+
+/* ── CALENDAR CIRCLE ── */
 .cal-circle {
   position: absolute;
-  /* JS задаёт viewBox под реальный размер ячейки + отступ 12%.
-     SVG позиционируем от центра ячейки чтобы симметрично выходил за края. */
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  /* Ширина = ширина ячейки + 24% (по 12% с каждой стороны) */
-  width: 124%; height: 124%;
+  width: 130%; height: 130%;
   pointer-events: none;
   overflow: visible;
 }
 .cal-circle path {
   fill: none;
   stroke: #cc2a2a;
-  stroke-width: clamp(1.5px, 0.3vh, 3px);
+  stroke-width: clamp(1.5px, 0.28vh, 2.8px);
   stroke-linecap: round;
   stroke-linejoin: round;
-  /* dasharray/offset задаются JS по реальной длине пути */
   transition: stroke-dashoffset 0s;
-}
-.cal-circle.animate path {
-  /* финальный offset: хвостик ~15% длины пути */
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s cubic-bezier(.35,0,.2,1);
 }
 
 /* ── LOCATION ── */
@@ -199,14 +203,10 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #ffffff;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 4;
-  display: block;
 }
-.location-section > .container { width: 100%; }
-.location-section .section-inner { padding: 20px 0; }
-.location-section h2 { margin-bottom: 12px; }
-.location-address { margin-bottom: 10px; }
-.gallery-wrap { margin-bottom: 10px; }
-.map-wrapper iframe { display: block; height: 240px; }
+.location-section > .container { width: 100%; max-width: 900px; }
+.location-section .section-inner { padding: 0; }
+.location-section .section-inner > .container { width: 80%; max-width: 960px; }
 
 /* ── TIMELINE ── */
 .timeline-section {
@@ -215,9 +215,9 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #f4f8f6;
   clip-path: polygon(0 0, 100% var(--skew), 100% calc(100% - var(--skew)), 0 100%);
   z-index: 3;
-  display: block;
 }
 .timeline-section > .container { width: 100%; }
+.timeline-section .section-inner { padding: calc(var(--skew) + 10px) 0; }
 
 /* ── FLOWERS ── */
 .flowers-section {
@@ -226,7 +226,6 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   background: #111d17;
   clip-path: polygon(0 var(--skew), 100% 0, 100% 100%, 0 calc(100% - var(--skew)));
   z-index: 2;
-  display: block;
 }
 .flowers-section > .container { width: 100%; }
 
@@ -238,9 +237,26 @@ h2 { font-size: 34px; margin-bottom: 36px; }
   clip-path: polygon(0 0, 100% var(--skew), 100% 100%, 0 100%);
   z-index: 1;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end; /* section-inner прижат к низу секции */
 }
 .form-section > .container { width: 100%; }
+.form-section .section-inner {
+  height: 100vh;
+  overflow: hidden;       /* страница не растягивается */
+  position: relative;
+}
+/* Контейнер абсолютный — движется через translateY,
+   overflow:hidden на section-inner прячет всё что вышло за 100vh */
+.form-section .section-inner > .container {
+  position: absolute;
+  width: 80%;
+  max-width: 680px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  top: 50%;
+  transition: top 0.55s cubic-bezier(.4,0,.2,1);
+}
 
 
 /* ════════════════════════════════════════
@@ -301,7 +317,7 @@ h2 { font-size: 34px; margin-bottom: 36px; }
 .gallery-slide { flex: 0 0 calc(100% / 3); padding: 0 4px; cursor: pointer; }
 .gallery-slide img,
 .gallery-placeholder {
-  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  width: 100%; aspect-ratio: 3/2; object-fit: cover;
   border-radius: 10px; display: block;
   transition: transform .25s, box-shadow .25s;
 }
@@ -336,49 +352,74 @@ h2 { font-size: 34px; margin-bottom: 36px; }
    TIMELINE
 ════════════════════════════════════════ */
 .timeline { position: relative; padding: 10px 0 20px; }
+
+/* Каждый item — полная ширина контейнера.
+   Dot висит по абсолютному центру контейнера (left:50%).
+   timeline-inner растягивается на 100% и делится пополам вокруг точки:
+   нечётные:  [текст────────────circle] · dot ·
+   чётные:               · dot · [circle────────────текст]          */
 .timeline-item {
-  position: relative; width: 50%; padding: 40px 60px;
+  position: relative; width: 100%;
+  padding: 28px 0;
   z-index: 1; opacity: 0; transform: translateY(24px);
   transition: opacity .5s ease, transform .5s ease;
 }
 .timeline-item.visible { opacity: 1; transform: translateY(0); }
-.timeline-item:nth-child(odd)  { left: 0;   text-align: right; }
-.timeline-item:nth-child(even) { left: 50%; text-align: left; }
+
 .timeline-dot {
-  position: absolute; top: 60px;
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
   width: 18px; height: 18px;
   background: var(--em); border: 3px solid #f4f8f6;
   box-shadow: 0 0 0 3px var(--em);
   border-radius: 50%; z-index: 5;
 }
-.timeline-item:nth-child(odd)  .timeline-dot { right: -9px; }
-.timeline-item:nth-child(even) .timeline-dot { left:  -9px; }
-.timeline-inner { display: flex; align-items: center; gap: 20px; }
-.timeline-item:nth-child(odd) .timeline-inner { flex-direction: row-reverse; }
+
+/* inner: занимает половину ширины, прижат к центральной линии */
+.timeline-inner {
+  display: flex; align-items: center; gap: 16px;
+  width: 50%;
+  padding-right: 28px; /* отступ от точки */
+  /* нечётные: контент справа → circle у точки, текст слева */
+  flex-direction: row-reverse;
+  margin-left: 0;
+}
+.timeline-item:nth-child(even) .timeline-inner {
+  flex-direction: row; /* circle у точки, текст справа */
+  margin-left: 50%;    /* сдвигаем в правую половину */
+  padding-right: 0;
+  padding-left: 28px;
+}
+
 .timeline-circle {
-  width: 120px; height: 120px; border-radius: 50%;
+  width: 90px; height: 90px; border-radius: 50%;
   background: var(--em-l); border: 2px solid var(--em-b);
   display: flex; align-items: center; justify-content: center;
-  font-size: 13px; color: var(--em); flex-shrink: 0;
+  font-size: 12px; color: var(--em); flex-shrink: 0;
 }
-.timeline-text { flex: 1 1 0; min-width: 0; }
+
+/* Текст занимает всё оставшееся место в своей половине */
+.timeline-text { flex: 1; min-width: 0; }
 .timeline-text h3 { margin-bottom: 5px; }
 .timeline-text p  { font-size: 14px; color: #555; }
 .timeline-time    { font-weight: 600; color: var(--em); display: block; margin-bottom: 6px; }
+.timeline-item:nth-child(odd)  .timeline-text { text-align: right; }
+.timeline-item:nth-child(even) .timeline-text { text-align: left; }
 
 /* ════════════════════════════════════════
    НИКАКИХ ЦВЕТОВ
 ════════════════════════════════════════ */
 .no-flowers-big {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(24px, 4.5vw, 72px);
+  font-size: clamp(30px, 5vw, 72px);
   font-weight: 600; color: var(--em);
-  letter-spacing: .12em; margin-bottom: 24px; line-height: 1.1;
+  letter-spacing: .12em; margin-bottom: 44px; line-height: 1.1;
 }
-.flowers-img-placeholder { width: 100%; max-width: 460px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; }
+.flowers-img-placeholder { width: 100%; max-width: 460px; margin: 0 auto 44px; display: flex; align-items: center; justify-content: center; }
 .flowers-img-placeholder span { display: flex; align-items: center; justify-content: center; width: 100%; }
 .flowers-img-placeholder img  { width: 100%; height: auto; max-width: 380px; display: block; }
-.no-flowers-small { font-size: clamp(11px, 2vw, 26px); font-weight: 300; color: #4a7a5e; letter-spacing: .2em; text-transform: uppercase; }
+.no-flowers-small { font-size: clamp(14px, 2.5vw, 26px); font-weight: 300; color: #4a7a5e; letter-spacing: .2em; text-transform: uppercase; }
 
 /* ════════════════════════════════════════
    ФОРМА
@@ -435,20 +476,25 @@ button[type="submit"]:disabled { opacity: .38; cursor: not-allowed; }
 ════════════════════════════════════════ */
 @media (max-width: 768px) {
   :root { --skew: 3vh; }
-  h1 { font-size: 32px; } h2 { font-size: 22px; }
+  h1:not(.hero-names) { font-size: 32px; } h2 { font-size: 22px; }
   .container { padding: 0 16px; }
   .hero-content { padding: 0 20px 12vh; }
   .nav-arrow { right: 12px; width: 38px; height: 38px; font-size: 16px; }
   .nav-up { bottom: 66px; } .nav-down { bottom: 18px; }
   .gallery-slide { flex: 0 0 100%; }
-  .cal-grid { width: clamp(260px, 90vw, 380px); }
+  .cal-grid { width: clamp(260px, 90vw, 380px); gap: 2px; }  .cal-cell { font-size: 14px; padding: 8px 0; }
+  .cal-cell.wedding { font-size: 16px; }
   form { width: 100%; }
-  .timeline-item { width: 100% !important; left: 0 !important; padding: 24px 16px 24px 42px; text-align: left !important; }
+  .timeline-item { width: 100% !important; left: 0 !important; padding: 28px 0; }
   .timeline-item .timeline-dot {
-    left: 14px !important; right: auto !important;
-    top: 50% !important;
+    left: -9px !important; right: auto !important;
+    top: 50% !important; transform: translateY(-50%) !important;
   }
-  .timeline-inner { flex-direction: row !important; }
+  .timeline-inner { flex-direction: row !important; padding-left: 20px !important; padding-right: 0 !important; justify-content: flex-start !important; }
+  .timeline-item:nth-child(even) .timeline-inner { flex-direction: row !important; padding-left: 20px !important; padding-right: 0 !important; margin-left: 0%; }
+
+  .timeline-text { max-width: none !important; text-align: left !important; flex: 1; }
+  .timeline-item:nth-child(odd) .timeline-text { text-align: left !important; }
   .timeline-circle { width: 60px; height: 60px; font-size: 11px; }
   .radio-group { flex-direction: column; }
   .radio-group label { flex: none; justify-content: center; }
