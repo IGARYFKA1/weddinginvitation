@@ -21,12 +21,21 @@
       <span class="hero-amp">&amp;</span>
       <span class="hero-name hero-name--right">Мария</span>
     </h1>
-    <p class="hero-text">С радостью приглашаем вас разделить с нами самый важный день нашей жизни</p>
+    <p class="hero-text">05.06.26</p>
   </div>
 </section>
 
-<!-- ① CALENDAR -->
-<section class="page-section calendar-section" id="sec-cal">
+<!-- ② ПРИГЛАШЕНИЕ -->
+<section class="page-section invite-section" id="sec-1">
+  <div class="section-inner"><div class="container invite-container">
+    <p class="invite-heading">ДОРОГИЕ РОДНЫЕ И БЛИЗКИЕ!</p>
+    <p class="invite-body">Приглашаем Вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!</p>
+    <p class="invite-body">Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без Вас, близких и дорогих нам людей.</p>
+  </div></div>
+</section>
+
+<!-- ③ CALENDAR -->
+<section class="page-section calendar-section" id="sec-2">
   <div class="section-inner"><div class="container">
     <h2>Сохраните дату</h2>
     <div class="cal-grid">
@@ -38,16 +47,13 @@
         <div class="cal-head">Пт</div>
         <div class="cal-head">Сб</div>
         <div class="cal-head">Вс</div>
-        <!-- Пустые ячейки пн-чт -->
         <div class="cal-cell empty">0</div>
         <div class="cal-cell empty">0</div>
         <div class="cal-cell empty">0</div>
         <div class="cal-cell empty">0</div>
-        <!-- Неделя 1: пт-вс -->
         <div class="cal-cell">1</div>
         <div class="cal-cell">2</div>
         <div class="cal-cell">3</div>
-        <!-- Неделя 2 -->
         <div class="cal-cell">4</div>
         <div class="cal-cell">5</div>
         <div class="cal-cell wedding" id="weddingDay">
@@ -60,7 +66,6 @@
         <div class="cal-cell">8</div>
         <div class="cal-cell">9</div>
         <div class="cal-cell">10</div>
-        <!-- Неделя 3 -->
         <div class="cal-cell">11</div>
         <div class="cal-cell">12</div>
         <div class="cal-cell">13</div>
@@ -68,7 +73,6 @@
         <div class="cal-cell">15</div>
         <div class="cal-cell">16</div>
         <div class="cal-cell">17</div>
-        <!-- Неделя 4 -->
         <div class="cal-cell">18</div>
         <div class="cal-cell">19</div>
         <div class="cal-cell">20</div>
@@ -76,7 +80,6 @@
         <div class="cal-cell">22</div>
         <div class="cal-cell">23</div>
         <div class="cal-cell">24</div>
-        <!-- Неделя 5 -->
         <div class="cal-cell">25</div>
         <div class="cal-cell">26</div>
         <div class="cal-cell">27</div>
@@ -88,43 +91,79 @@
   </div></div>
 </section>
 
-<!-- ③ МЕСТО -->
-<section class="page-section location-section" id="sec-5">
+<!-- ④ МЕСТО -->
+<section class="page-section location-section" id="sec-3">
   <div class="section-inner"><div class="container">
-    <h2>Место проведения</h2>
-    <p class="location-address">Ресторан «Лесной берег»<br>г. Москва, ул. Примерная, 15</p>
+    <h2>Места проведения</h2>
 
-    <div class="gallery-wrap">
-      <button class="gallery-btn gallery-btn--prev" id="galleryPrev">&#8592;</button>
-      <div class="gallery-viewport">
-        <div class="gallery-track" id="galleryTrack">
-          <div class="gallery-slide"><div class="gallery-placeholder">Фото 1</div></div>
-          <div class="gallery-slide"><div class="gallery-placeholder">Фото 2</div></div>
-          <div class="gallery-slide"><div class="gallery-placeholder">Фото 3</div></div>
-          <div class="gallery-slide"><div class="gallery-placeholder">Фото 4</div></div>
-          <div class="gallery-slide"><div class="gallery-placeholder">Фото 5</div></div>
+    <div class="venues-grid">
+      <div class="venue-card" data-map="0">
+        <div class="venue-icon">💍</div>
+        <h3 class="venue-name">ЗАГС</h3>
+        <p class="venue-addr">Интернациональная 27А<br>г. Тамбов</p>
+        <a class="venue-link" href="https://yandex.com/maps/13/tambov/?indoorLevel=1&ll=41.449049%2C52.721372&mode=routes&rtext=~52.721652%2C41.448863&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D1118512592&z=17" target="_blank">Маршрут →</a>
+      </div>
+      <div class="venue-card" data-map="1">
+        <div class="venue-icon">⛪</div>
+        <h3 class="venue-name">ЦЕРКОВЬ</h3>
+        <p class="venue-addr">Школьная ул. 1А<br>с. Донское, Тамбовская обл.</p>
+        <a class="venue-link" href="https://yandex.com/maps/10802/tambov-oblast/?ll=41.492635%2C52.773676&mode=routes&rtext=~52.773681%2C41.492588&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D1303808835&z=17" target="_blank">Маршрут →</a>
+      </div>
+      <div class="venue-card" data-map="2">
+        <div class="venue-icon">🥂</div>
+        <h3 class="venue-name">БАНКЕТНЫЙ ЗАЛ</h3>
+        <p class="venue-addr">Тулиновское Лесничество, к246<br>пос. Заречье, Тамбовская обл.</p>
+        <a class="venue-link" href="https://yandex.com/maps/?ll=41.502621%2C52.823429&mode=routes&rtext=~52.823642%2C41.500506&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D201355573132&z=18.03" target="_blank">Маршрут →</a>
+      </div>
+    </div>
+
+    <div class="venue-details">
+      <!-- ЗАГС -->
+      <div class="venue-tab active" id="vtab-0">
+        <div class="venue-gallery" data-folder="m1">
+          <button class="vg-btn vg-prev" aria-label="Назад">&#8249;</button>
+          <div class="vg-track-wrap">
+            <div class="vg-track"></div>
+          </div>
+          <button class="vg-btn vg-next" aria-label="Вперёд">&#8250;</button>
+        </div>
+        <div class="map-wrapper">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=41.449049%2C52.721372&z=17&pt=41.448863%2C52.721652" width="100%" height="180" frameborder="0" loading="lazy"></iframe>
         </div>
       </div>
-      <button class="gallery-btn gallery-btn--next" id="galleryNext">&#8594;</button>
+      <!-- ЦЕРКОВЬ -->
+      <div class="venue-tab" id="vtab-1">
+        <div class="venue-gallery" data-folder="m2">
+          <button class="vg-btn vg-prev" aria-label="Назад">&#8249;</button>
+          <div class="vg-track-wrap">
+            <div class="vg-track"></div>
+          </div>
+          <button class="vg-btn vg-next" aria-label="Вперёд">&#8250;</button>
+        </div>
+        <div class="map-wrapper">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=41.492635%2C52.773676&z=17&pt=41.492588%2C52.773681" width="100%" height="180" frameborder="0" loading="lazy"></iframe>
+        </div>
+      </div>
+      <!-- БАНКЕТ -->
+      <div class="venue-tab" id="vtab-2">
+        <div class="venue-gallery" data-folder="m3">
+          <button class="vg-btn vg-prev" aria-label="Назад">&#8249;</button>
+          <div class="vg-track-wrap">
+            <div class="vg-track"></div>
+          </div>
+          <button class="vg-btn vg-next" aria-label="Вперёд">&#8250;</button>
+        </div>
+        <div class="map-wrapper">
+          <iframe src="https://yandex.ru/map-widget/v1/?ll=41.502621%2C52.823429&z=18&pt=41.500506%2C52.823642" width="100%" height="180" frameborder="0" loading="lazy"></iframe>
+        </div>
+      </div>
     </div>
 
-    <div class="lightbox" id="lightbox">
-      <div class="lightbox-bg"></div>
-      <button class="lightbox-close">✕</button>
-      <button class="lightbox-nav lightbox-prev">&#8592;</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="">
-      <button class="lightbox-nav lightbox-next">&#8594;</button>
-    </div>
-
-    <div class="map-wrapper">
-      <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A4f8bb3c08f50a5f2a27c8c6b1a1b1b1b1b1b1b1b1b1b1b1b&source=constructor"
-        width="100%" height="200" frameborder="0"></iframe>
-    </div>
   </div></div>
 </section>
 
-<!-- ③ ТАЙМЛАЙН -->
-<section class="page-section timeline-section" id="sec-5">
+<!-- ⑤ ТАЙМЛАЙН -->
+<section class="page-section timeline-section" id="sec-4">
   <div class="section-inner"><div class="container">
     <h2>План свадебного дня</h2>
     <div class="timeline" id="timeline">
@@ -134,9 +173,8 @@
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
-            <span class="timeline-time">14:30</span>
-            <h3>Сбор гостей</h3>
-            <p>Встреча гостей и приветственный фуршет</p>
+            <span class="timeline-time">10:00</span>
+            <h3>Бракосочетание</h3>
           </div>
         </div>
       </div>
@@ -146,9 +184,19 @@
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
-            <span class="timeline-time">15:00</span>
-            <h3>Церемония</h3>
-            <p>Торжественная регистрация брака</p>
+            <span class="timeline-time">00:00</span>
+            <h3>Венчание</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-inner">
+          <div class="timeline-circle">Фото</div>
+          <div class="timeline-text">
+            <span class="timeline-time">16:30</span>
+            <h3>Сбор гостей</h3>
           </div>
         </div>
       </div>
@@ -159,8 +207,7 @@
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
             <span class="timeline-time">17:00</span>
-            <h3>Банкет</h3>
-            <p>Ужин и поздравления</p>
+            <h3>Начало банкета</h3>
           </div>
         </div>
       </div>
@@ -170,9 +217,19 @@
         <div class="timeline-inner">
           <div class="timeline-circle">Фото</div>
           <div class="timeline-text">
-            <span class="timeline-time">20:00</span>
-            <h3>Танцы</h3>
-            <p>Музыка и вечерняя программа</p>
+            <span class="timeline-time">21:30</span>
+            <h3>Торт</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-inner">
+          <div class="timeline-circle">Фото</div>
+          <div class="timeline-text">
+            <span class="timeline-time">23:00</span>
+            <h3>Завершение вечера</h3>
           </div>
         </div>
       </div>
@@ -181,19 +238,61 @@
   </div></div>
 </section>
 
-<!-- ④ НИКАКИХ ЦВЕТОВ -->
-<section class="page-section flowers-section" id="sec-5">
+<!-- ⑥ ДРЕСС-КОД -->
+<section class="page-section dresscode-section" id="sec-5">
   <div class="section-inner"><div class="container">
-    <p class="no-flowers-big">НИКАКИХ ЦВЕТОВ</p>
-    <div class="flowers-img-placeholder">
-      <span><img src="/img/bouquet.svg" alt=""></span>
+    <h2>Дресс-код</h2>
+    <div class="dc-palette">
+      <div class="dc-swatch" style="background:#103f35"><span class="dc-tip">#103f35</span></div>
+      <div class="dc-swatch" style="background:#5a1822"><span class="dc-tip">#5a1822</span></div>
+      <div class="dc-swatch" style="background:#552b19"><span class="dc-tip">#552b19</span></div>
+      <div class="dc-swatch" style="background:#be9479"><span class="dc-tip">#be9479</span></div>
+      <div class="dc-swatch" style="background:#e1d9d6; border:1px solid #ccc"><span class="dc-tip" style="color:#555">#e1d9d6</span></div>
     </div>
-    <p class="no-flowers-small">ТОЧНО НИКАКИХ ЦВЕТОВ</p>
+    <div class="dc-photos">
+      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+    </div>
   </div></div>
 </section>
 
-<!-- ⑤ АНКЕТА -->
-<section class="page-section form-section" id="sec-5">
+<!-- ⑦ ДЕТАЛИ -->
+<section class="page-section flowers-section" id="sec-6">
+  <div class="section-inner"><div class="container">
+    <p class="no-flowers-big">ВНИМАНИЕ</p>
+    <p class="flowers-body">Ваше <b>внимание</b> и <b>присутствие</b> для нас — <b>самый ценный подарок!</b></p>
+    <div class="flowers-img-placeholder">
+      <span class="bouquet-wrap" id="bouquetWrap">
+        <svg class="bouquet-anim-svg" id="bouquetSvg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse class="bouquet-border" cx="130" cy="130" rx="120" ry="120"/>
+          <line class="bouquet-cross-1" x1="45" y1="45" x2="215" y2="215"/>
+          <line class="bouquet-cross-2" x1="215" y1="45" x2="45" y2="215"/>
+        </svg>
+        <img src="/img/bouquet.svg" alt="">
+      </span>
+    </div>
+    <p class="no-flowers-small"><b>Но мы также будем рады, если вместо цветов вы выберете вклад в бюджет нашей молодой семьи.</p>
+  </div></div>
+</section>
+
+<!-- ⑧ ФОТО И ВИДЕО -->
+<section class="page-section photos-section" id="sec-7">
+  <div class="section-inner"><div class="container photos-container">
+    <h2>Фото и видео</h2>
+    <p class="photos-text">Мы создали закрытую группу ВКонтакте, где будут собраны все фотографии и видео с нашей свадьбы. Здесь вы сможете найти снимки с торжества, поделиться своими воспоминаниями и сохранить эти особенные моменты.</p>
+    <a class="photos-btn" href="https://vk.me/join/AZQ1d1F9KxzLm3ymhu5PnKQM" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.131-.427.131-.427s-.019-1.304.584-1.496c.595-.189 1.36 1.26 2.17 1.818.613.421 1.08.329 1.08.329l2.17-.03s1.135-.071.597-..969c-.044-.073-.314-.666-1.617-1.882-1.365-1.271-1.182-1.065.462-3.267.999-1.334 1.398-2.148 1.273-2.495-.119-.332-.854-.244-.854-.244l-2.44.015s-.181-.025-.315.056c-.132.079-.217.265-.217.265s-.386 1.028-.902 1.902c-1.086 1.86-1.52 1.96-1.698 1.845-.413-.269-.31-1.077-.31-1.652 0-1.797.272-2.546-.528-2.74-.267-.065-.463-.107-1.146-.115-.875-.009-1.615.003-2.033.21-.279.138-.494.445-.363.463.162.022.53.1.725.367.252.345.243 1.12.243 1.12s.145 2.116-.337 2.378c-.331.18-.785-.187-1.759-1.865-.499-.862-.876-1.815-.876-1.815s-.072-.18-.202-.277c-.157-.118-.376-.155-.376-.155l-2.322.015s-.348.01-.476.163c-.114.136-.009.418-.009.418s1.817 4.27 3.872 6.423c1.885 1.977 4.027 1.848 4.027 1.848h.97z"/></svg>
+      Открыть фотоальбом
+    </a>
+  </div></div>
+</section>
+
+<!-- ⑨ АНКЕТА -->
+<section class="page-section form-section" id="sec-8">
   <div class="section-inner"><div class="container">
     <h2>Анкета гостя</h2>
     <form id="rsvpForm">
@@ -210,7 +309,7 @@
               <div class="drinks-grid">
                 <label class="drink-chip"><input type="checkbox" name="drinks" value="Вино"> Вино</label>
                 <label class="drink-chip"><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
-                <label class="drink-chip"><input type="checkbox" name="drinks" value="Вино"> Водка</label>
+                <label class="drink-chip"><input type="checkbox" name="drinks" value="Водка"> Водка</label>
                 <label class="drink-chip"><input type="checkbox" name="drinks" value="Виски"> Виски</label>
                 <label class="drink-chip"><input type="checkbox" name="drinks" value="Без алкоголя"> Без алкоголя</label>
               </div>
@@ -224,6 +323,15 @@
     </form>
   </div></div>
 </section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-bg" id="lightboxBg"></div>
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#8249;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">&#8250;</button>
+</div>
 
 <script>
 /* ══════════════════════════════════════════
@@ -273,106 +381,163 @@
     if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
     if (e.key === 'ArrowUp'   || e.key === 'PageUp')   { e.preventDefault(); goTo(current - 1); }
   });
-
-  // scrollTo removed — не прерываем скролл пользователя при загрузке
-  updateBtns();
   updateBtns();
 })();
 
 /* ══════════════════════════════════════════
-   ГАЛЕРЕЯ
-   visible() — сколько слайдов видно сейчас
-   (3 на десктопе, 1 на мобайле, по ширине слайда).
-   Слайд занимает 100%/visible viewport.
-   translateX = -cur * (100 / visible)%
-   Шаг = 1 слайд = полное смещение одного слайда.
+   VENUE CARDS — переключение карт + галерея
 ══════════════════════════════════════════ */
 (function() {
-  var track   = document.getElementById('galleryTrack');
-  var slides  = Array.from(track.querySelectorAll('.gallery-slide'));
-  var btnPrev = document.getElementById('galleryPrev');
-  var btnNext = document.getElementById('galleryNext');
-  var lb      = document.getElementById('lightbox');
+  var cards = Array.from(document.querySelectorAll('.venue-card'));
+  var tabs  = Array.from(document.querySelectorAll('.venue-tab'));
+
+  var isMobile = function() { return window.innerWidth <= 768; };
+
+  // Lightbox
+  var lbEl    = document.getElementById('lightbox');
   var lbImg   = document.getElementById('lightboxImg');
-  var cur = 0, lbCur = 0;
+  var lbClose = document.getElementById('lightboxClose');
+  var lbBg    = document.getElementById('lightboxBg');
+  var lbPrev  = document.getElementById('lightboxPrev');
+  var lbNext  = document.getElementById('lightboxNext');
+  var lbImages = [], lbIndex = 0;
 
-  // Сколько слайдов видно — читаем из реального размера слайда
-  function visibleCount() {
-    if (!slides.length) return 1;
-    var slideW    = slides[0].offsetWidth;
-    var viewportW = track.parentElement.offsetWidth;
-    // округляем: если слайд == viewport → 1, если ~1/3 → 3
-    var v = Math.round(viewportW / slideW);
-    return Math.max(1, Math.min(v, slides.length));
+  function openLightbox(imgs, idx) {
+    lbImages = imgs; lbIndex = idx;
+    lbImg.src = lbImages[lbIndex];
+    lbEl.classList.add('open');
   }
-
-  function updateTrack() {
-    var v = visibleCount();
-    // Сдвиг в пикселях — один слайд = его реальная ширина
-    var slideW = slides[0].offsetWidth;
-    track.style.transform = 'translateX(' + (-cur * slideW) + 'px)';
-    btnPrev.disabled = cur === 0;
-    btnNext.disabled = cur >= slides.length - v;
-    var hide = slides.length <= v;
-    btnPrev.style.visibility = hide ? 'hidden' : '';
-    btnNext.style.visibility = hide ? 'hidden' : '';
-  }
-
-  btnPrev.addEventListener('click', function() {
-    if (cur > 0) { cur--; updateTrack(); }
-  });
-  btnNext.addEventListener('click', function() {
-    var v = visibleCount();
-    if (cur < slides.length - v) { cur++; updateTrack(); }
-  });
-
-  // При ресайзе — пересчитываем (cur может выйти за границу)
-  window.addEventListener('resize', function() {
-    var v = visibleCount();
-    var maxCur = Math.max(0, slides.length - v);
-    if (cur > maxCur) cur = maxCur;
-    updateTrack();
-  });
-
-  // Лайтбокс
-  function getSrc(s) { var i = s.querySelector('img'); return i ? i.src : null; }
-  slides.forEach(function(s, i) {
-    s.addEventListener('click', function() {
-      var src = getSrc(s); if (!src) return;
-      lbCur = i; lbImg.src = src;
-      lb.classList.add('open'); document.body.style.overflow = 'hidden';
-    });
-  });
-  function lbShow(i) {
-    var src = getSrc(slides[i]); if (!src) return;
-    lbCur = i; lbImg.style.opacity = '0';
-    setTimeout(function() { lbImg.src = src; lbImg.style.opacity = '1'; }, 150);
-  }
-  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-  lb.querySelector('.lightbox-close').addEventListener('click', closeLb);
-  lb.querySelector('.lightbox-bg').addEventListener('click', closeLb);
-  lb.querySelector('.lightbox-prev').addEventListener('click', function() { lbShow((lbCur - 1 + slides.length) % slides.length); });
-  lb.querySelector('.lightbox-next').addEventListener('click', function() { lbShow((lbCur + 1) % slides.length); });
+  function closeLightbox() { lbEl.classList.remove('open'); }
+  function lbMove(d) { lbIndex = (lbIndex + d + lbImages.length) % lbImages.length; lbImg.src = lbImages[lbIndex]; }
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbBg)    lbBg.addEventListener('click', closeLightbox);
+  if (lbPrev)  lbPrev.addEventListener('click', function() { lbMove(-1); });
+  if (lbNext)  lbNext.addEventListener('click', function() { lbMove(1); });
   document.addEventListener('keydown', function(e) {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape')      closeLb();
-    if (e.key === 'ArrowLeft')   lb.querySelector('.lightbox-prev').click();
-    if (e.key === 'ArrowRight')  lb.querySelector('.lightbox-next').click();
+    if (!lbEl || !lbEl.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lbMove(-1);
+    if (e.key === 'ArrowRight') lbMove(1);
   });
 
-  // Инициализация после рендера
-  window.addEventListener('load', updateTrack);
-  updateTrack();
+  // Gallery state: folder -> { validSrcs, validLarge, idx, ready }
+  var galState = {};
+
+  function initGallery(gallery, onReady) {
+    var folder = gallery.dataset.folder;
+    if (galState[folder] && galState[folder].ready) { onReady(galState[folder]); return; }
+    if (!galState[folder]) galState[folder] = { validSrcs: [], validLarge: [], idx: 0, ready: false, pending: true };
+    var st = galState[folder];
+    if (st.pending && !st.ready) {
+      // probe images 1..20, try webp first then jpg
+      var exts = ['webp', 'jpg', 'jpeg', 'png'];
+      var candidates = [];
+      for (var n = 1; n <= 20; n++) candidates.push(n);
+      var done = 0, total = candidates.length;
+      var results = [];
+
+      candidates.forEach(function(n) {
+        // Try each extension in order, use first that loads
+        var extIdx = 0;
+        function tryNext() {
+          if (extIdx >= exts.length) { finish(); return; }
+          var ext = exts[extIdx++];
+          var src = 'img/' + folder + '/' + n + '.' + ext;
+          var lrg = 'img/' + folder + '/large/' + n + '.' + ext;
+          var probe = new window.Image();
+          probe.onload  = function() { results.push({ n: n, src: src, lrg: lrg }); finish(); };
+          probe.onerror = function() { tryNext(); };
+          probe.src = src;
+        }
+        function finish() {
+          done++;
+          if (done === total) {
+            results.sort(function(a, b) { return a.n - b.n; });
+            st.validSrcs  = results.map(function(r) { return r.src; });
+            st.validLarge = results.map(function(r) { return r.lrg; });
+            st.ready = true;
+            onReady(st);
+          }
+        }
+        tryNext();
+      });
+    }
+  }
+
+  function renderGallery(gallery, st) {
+    var track   = gallery.querySelector('.vg-track');
+    var prevBtn = gallery.querySelector('.vg-prev');
+    var nextBtn = gallery.querySelector('.vg-next');
+    var vc      = isMobile() ? 1 : 3;
+    var total   = st.validSrcs.length;
+
+    track.innerHTML = '';
+
+    if (total === 0) {
+      // Show placeholder
+      var ph = document.createElement('div');
+      ph.className = 'vg-slot vg-placeholder';
+      track.appendChild(ph);
+      prevBtn.style.visibility = nextBtn.style.visibility = 'hidden';
+      return;
+    }
+
+    st.idx = Math.max(0, Math.min(st.idx, total - vc));
+    prevBtn.style.visibility = st.idx <= 0 ? 'hidden' : 'visible';
+    nextBtn.style.visibility = st.idx >= total - vc ? 'hidden' : 'visible';
+
+    var end = Math.min(st.idx + vc, total);
+    for (var i = st.idx; i < end; i++) {
+      (function(imgIdx) {
+        var slot = document.createElement('div');
+        slot.className = 'vg-slot';
+        var img = document.createElement('img');
+        img.src = st.validSrcs[imgIdx];
+        img.alt = '';
+        img.addEventListener('click', function() {
+          openLightbox(st.validLarge.length ? st.validLarge : st.validSrcs, imgIdx);
+        });
+        slot.appendChild(img);
+        track.appendChild(slot);
+      })(i);
+    }
+
+    prevBtn.onclick = function() { st.idx = Math.max(0, st.idx - 1); renderGallery(gallery, st); };
+    nextBtn.onclick = function() { st.idx = Math.min(total - vc, st.idx + 1); renderGallery(gallery, st); };
+  }
+
+  function activateGallery(gallery) {
+    initGallery(gallery, function(st) { renderGallery(gallery, st); });
+  }
+
+  function showVenue(idx) {
+    cards.forEach(function(c, i) { c.classList.toggle('active', i === idx); });
+    tabs.forEach(function(t, i) {
+      t.classList.toggle('active', i === idx);
+      if (i === idx) {
+        var g = t.querySelector('.venue-gallery');
+        if (g) activateGallery(g);
+      }
+    });
+  }
+
+  cards.forEach(function(c, i) { c.addEventListener('click', function() { showVenue(i); }); });
+  showVenue(0);
+
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      document.querySelectorAll('.venue-tab.active .venue-gallery').forEach(function(g) {
+        var folder = g.dataset.folder;
+        if (galState[folder] && galState[folder].ready) renderGallery(g, galState[folder]);
+      });
+    }, 200);
+  });
 })();
 
 /* ══════════════════════════════════════════
-   TIMELINE — одна цепочка для мобайла и десктопа.
-   SVG рисует линию строго от центра точки к центру.
-
-   Ключевой момент для мобайла:
-   dot имеет top:50% в CSS → offsetTop = 50% высоты item.
-   После translateY(-50%) визуальный центр = offsetTop (не +height/2).
-   Поэтому dotCenter на мобайле возвращает p.top (без +height/2).
+   TIMELINE
 ══════════════════════════════════════════ */
 (function() {
   var tlWrap   = document.getElementById('timeline');
@@ -380,37 +545,27 @@
   var svgEl    = null, segments = [];
   var triggered = false;
 
-  function mob() { return window.innerWidth < 769; }
-
-  /* Скрыть/показать точку.
-     Мобайл: top:50% + translateY(-50%) scale(0/1)
-     Десктоп: top фиксированный + scale(0/1) */
-  function dotHide(d) {
-    d.style.transition = 'transform .35s ease';
-    d.style.transform  = mob() ? 'translateY(-50%) scale(0)' : 'scale(0)';
-  }
-  function dotShow(d) {
-    d.style.transform  = mob() ? 'translateY(-50%) scale(1)' : 'scale(1)';
-  }
+  function dotHide(d) { d.style.transition = 'transform .35s ease'; d.style.transform = 'translate(-50%,-50%) scale(0)'; }
+  function dotShow(d) { d.style.transform = 'translate(-50%,-50%) scale(1)'; }
   items.forEach(function(it) { dotHide(it.querySelector('.timeline-dot')); });
 
-  /* Смещение элемента относительно предка */
   function offsetFrom(el, anc) {
     var t = 0, l = 0, c = el;
     while (c && c !== anc) { t += c.offsetTop; l += c.offsetLeft; c = c.offsetParent; }
     return { top: t, left: l };
   }
 
-  /* Центр точки в координатах tlWrap.
-     Мобайл: top:50% → offsetTop уже равен середине item,
-             translateY(-50%) смещает вверх на половину высоты точки,
-             поэтому визуальный центр = offsetTop (НЕ offsetTop + height/2).
-     Десктоп: top фиксированный → центр = offsetTop + height/2. */
   function dotCenter(item) {
     var d = item.querySelector('.timeline-dot');
     var p = offsetFrom(d, tlWrap);
-    var y = mob() ? p.top : p.top + d.offsetHeight / 2;
-    return { x: p.left + d.offsetWidth / 2, y: y };
+    // left:50% + transform:translate(-50%,-50%) → visual center = p.left (no +width/2)
+    // because offsetLeft = parent.clientWidth*0.5 already (layout before transform)
+    // but the visual dot center after translate is at p.left - width/2 + width/2 = p.left... 
+    // Actually: offsetLeft = parent.clientWidth * 0.5 (from left:50%)
+    // visual x = offsetLeft (because transform moves it left by half its own width, 
+    //            but the center is back at offsetLeft)
+    // For y: offsetTop = 50% of parent height; visual center = offsetTop as well
+    return { x: p.left, y: p.top };
   }
 
   function buildSVG() {
@@ -423,7 +578,7 @@
       var seg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       seg.setAttribute('fill', 'none');
       seg.setAttribute('stroke', '#2a7d5a');
-      seg.setAttribute('stroke-width', '4');
+      seg.setAttribute('stroke-width', '3');
       seg.setAttribute('stroke-linecap', 'round');
       svgEl.appendChild(seg);
       segments.push(seg);
@@ -432,15 +587,8 @@
 
   function setSeg(i, instant) {
     var a = dotCenter(items[i]), b = dotCenter(items[i + 1]);
-    /* Мобайл: вертикальная линия (x одинаковый).
-       Десктоп: S-кривая через midX. */
-    var d;
-    if (mob()) {
-      d = 'M ' + a.x + ',' + a.y + ' L ' + b.x + ',' + b.y;
-    } else {
-      var mx = (a.x + b.x) / 2;
-      d = 'M ' + a.x + ',' + a.y + ' C ' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
-    }
+    var mx = (a.x + b.x) / 2;
+    var d = 'M ' + a.x + ',' + a.y + ' C ' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
     segments[i].setAttribute('d', d);
     var len = segments[i].getTotalLength();
     if (instant) {
@@ -459,15 +607,12 @@
     if (!triggered) return;
     buildSVG();
     for (var i = 0; i < items.length - 1; i++) setSeg(i, true);
-    items.forEach(function(it) {
-      it.classList.add('visible');
-      dotShow(it.querySelector('.timeline-dot'));
-    });
+    items.forEach(function(it) { it.classList.add('visible'); dotShow(it.querySelector('.timeline-dot')); });
   }
 
   function animSeg(i, cb) {
     setSeg(i, false);
-    segments[i].getBoundingClientRect(); // force reflow
+    segments[i].getBoundingClientRect();
     segments[i].style.transition = 'stroke-dashoffset 350ms ease';
     segments[i].style.strokeDashoffset = '0';
     setTimeout(cb, 360);
@@ -486,7 +631,6 @@
     }.bind(null, 0));
   }
 
-  /* Единый observer — мобайл и десктоп */
   var obs = new IntersectionObserver(function(en) {
     if (en[0].isIntersecting && !triggered) { obs.disconnect(); runChain(); }
   }, { threshold: 0.05 });
@@ -495,24 +639,13 @@
   var rt;
   window.addEventListener('resize', function() {
     clearTimeout(rt);
-    rt = setTimeout(function() {
-      /* Обновляем stroke-width при смене режима */
-      if (svgEl) {
-        Array.from(svgEl.querySelectorAll('path')).forEach(function(p) {
-          p.setAttribute('stroke-width', mob() ? '3' : '3');
-        });
-      }
-      redrawAll();
-    }, 200);
+    rt = setTimeout(redrawAll, 200);
   });
-
   window.addEventListener('load', function() { buildSVG(); });
 })();
 
-
-
 /* ══════════════════════════════════════════
-   КАЛЕНДАРЬ — рукописный круг по размеру ячейки
+   КАЛЕНДАРЬ
 ══════════════════════════════════════════ */
 (function() {
   var circle = document.getElementById('calCircle');
@@ -523,58 +656,37 @@
   var animated = false;
 
   function buildCircle() {
-    var w = cell.offsetWidth;
-    var h = cell.offsetHeight;
+    var w = cell.offsetWidth, h = cell.offsetHeight;
     if (!w || !h) return;
     var pad = Math.round(Math.min(w, h) * 0.20);
-    var vw  = w + pad * 2;
-    var vh  = h + pad * 2;
+    var vw = w + pad * 2, vh = h + pad * 2;
     circle.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
-    /* Овал: rx чуть шире ry, центр смещён чуть вправо-вниз для живости */
-    var cx = vw / 2 + w * 0.04;
-    var cy = vh / 2 + h * 0.03;
-    var rx = vw / 2 * 1.05;
-    var ry = vh / 2 * 0.90;
-    var k  = 0.5523;
-    var kx = rx * k, ky = ry * k;
-    var d = [
-      'M', (cx + rx) + ',' + cy,
-      'C', (cx + rx) + ',' + (cy - ky),
-           (cx + kx) + ',' + (cy - ry),
-           cx         + ',' + (cy - ry),
-      'C', (cx - kx) + ',' + (cy - ry),
-           (cx - rx) + ',' + (cy - ky),
-           (cx - rx) + ',' + cy,
-      'C', (cx - rx) + ',' + (cy + ky),
-           (cx - kx) + ',' + (cy + ry),
-           cx         + ',' + (cy + ry),
-      'C', (cx + kx) + ',' + (cy + ry),
-           (cx + rx) + ',' + (cy + ky),
-           (cx + rx) + ',' + (cy - ry * 0.22)
+    var cx = vw / 2 + w * 0.04, cy = vh / 2 + h * 0.03;
+    var rx = vw / 2 * 1.05, ry = vh / 2 * 0.90;
+    var k = 0.5523, kx = rx * k, ky = ry * k;
+    var d = ['M',(cx+rx)+','+cy,
+      'C',(cx+rx)+','+(cy-ky),(cx+kx)+','+(cy-ry),cx+','+(cy-ry),
+      'C',(cx-kx)+','+(cy-ry),(cx-rx)+','+(cy-ky),(cx-rx)+','+cy,
+      'C',(cx-rx)+','+(cy+ky),(cx-kx)+','+(cy+ry),cx+','+(cy+ry),
+      'C',(cx+kx)+','+(cy+ry),(cx+rx)+','+(cy+ky),(cx+rx)+','+(cy-ry*0.22)
     ].join(' ');
     path.setAttribute('d', d);
     var len = path.getTotalLength();
-    /* Без transition чтобы перестройка была мгновенной */
     path.style.transition = 'none';
     path.style.strokeDasharray = len;
-    /* Если анимация уже проиграла — оставляем овал видимым (offset=0) */
     path.style.strokeDashoffset = animated ? '0' : len;
   }
 
   window.addEventListener('load', function() {
     buildCircle();
     var rt;
-    window.addEventListener('resize', function() {
-      clearTimeout(rt);
-      rt = setTimeout(buildCircle, 150);
-    });
+    window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(buildCircle, 150); });
   });
 
   var fired = false;
   var io = new IntersectionObserver(function(entries) {
     if (entries[0].isIntersecting && !fired) {
-      fired = true;
-      io.disconnect();
+      fired = true; io.disconnect();
       setTimeout(function() {
         animated = true;
         path.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.35,0,.2,1)';
@@ -586,8 +698,24 @@
 })();
 
 /* ══════════════════════════════════════════
-   ФОРМА
+   BOUQUET АНИМАЦИЯ
 ══════════════════════════════════════════ */
+(function() {
+  var svgEl = document.querySelector('.bouquet-anim-svg');
+  var wrap  = document.querySelector('.bouquet-wrap');
+  if (!svgEl || !wrap) return;
+  var fired = false;
+  var io = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting && !fired) {
+      fired = true; io.disconnect();
+      svgEl.style.visibility = 'visible';
+      // Force reflow so dashoffset is read before animation starts
+      svgEl.getBoundingClientRect();
+      svgEl.classList.add('playing');
+    }
+  }, { threshold: 0.3 });
+  io.observe(wrap);
+})();
 (function() {
   var form   = document.getElementById('rsvpForm');
   var fname  = document.getElementById('fullnameInput');
@@ -597,35 +725,30 @@
   var lYes   = document.getElementById('label-yes');
   var lNo    = document.getElementById('label-no');
   var status = document.getElementById('formStatus');
-  fname.addEventListener('input',  function() { btn.disabled = fname.value.trim() === ''; });
-  function recenterForm() {
-    // Контейнер position:absolute внутри overflow:hidden section-inner.
-    // Двигаем top контейнера так чтобы форма была по центру видимой области.
-    var container = form.parentElement;
-    var inner     = container.parentElement;
-    setTimeout(function() {
-      var contH = container.scrollHeight;  // полная высота container
-      var visH  = inner.clientHeight;      // 100vh
-      // Если контент влезает — держим по центру (top=50%, translateY(-50%))
-      // Если не влезает — двигаем top вверх так чтобы форма была максимально по центру
-      if (contH <= visH) {
-        container.style.top = '50%';
-      } else {
-        // Центрируем: top = (visH - contH) / 2 + 50%
-        var offset = (visH - contH) / 2;
-        container.style.top = 'calc(50% + ' + offset + 'px)';
-      }
-    }, 60);
+
+  fname.addEventListener('input', function() { btn.disabled = fname.value.trim() === ''; });
+
+  var container = form.parentElement;
+  var inner     = container.parentElement;
+
+  function recenterForm(open) {
+    // Reset to CSS default centering first
+    container.style.transition = open ? 'top 0.45s cubic-bezier(.4,0,.2,1)' : 'none';
+    container.style.top = '50%';
+    container.style.transform = 'translateX(-50%) translateY(-50%)';
   }
+  recenterForm(false);
+
   radios.forEach(function(r) {
     r.addEventListener('change', function() {
       var y = r.value === 'yes';
       lYes.classList.toggle('active', y);
       lNo.classList.toggle('active', !y);
       extra.classList.toggle('open', y);
-      recenterForm();
+      recenterForm(y);
     });
   });
+
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
     var name = fname.value.trim();
