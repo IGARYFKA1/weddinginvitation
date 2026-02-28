@@ -912,15 +912,46 @@ window.LightBox = (function() {
           drinks: Array.from(form.querySelectorAll('input[name="drinks"]:checked')).map(function(c) { return c.value; }),
           wishes: form.querySelector('[name="wishes"]').value };
     status.textContent = 'Отправка...'; btn.disabled = true;
+  try {
+    let res;
+
+    // 1️⃣ Пробуем Vercel API
     try {
-      var res = await fetch('/.netlify/functions/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (res.ok) {
-        status.textContent = att === 'no' ? name + ', жаль, что не сможете прийти 😢' : 'Спасибо! Ответ отправлен 💍';
-        form.reset(); extra.classList.remove('open');
-        lYes.classList.remove('active'); lNo.classList.remove('active');
-        btn.disabled = true;
-      } else { status.textContent = 'Ошибка отправки 😔'; btn.disabled = false; }
-    } catch(err) { status.textContent = 'Ошибка отправки 😔'; btn.disabled = false; }
+      res = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (e) {}
+
+    // 2️⃣ Если не сработало — пробуем Netlify
+    if (!res || !res.ok) {
+      res = await fetch('/.netlify/functions/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    }
+
+    if (res.ok) {
+      status.textContent = att === 'no'
+        ? name + ', жаль, что не сможете прийти 😢'
+        : 'Спасибо! Ответ отправлен 💍';
+
+      form.reset();
+      extra.classList.remove('open');
+      lYes.classList.remove('active');
+      lNo.classList.remove('active');
+      btn.disabled = true;
+    } else {
+      status.textContent = 'Ошибка отправки 😔';
+      btn.disabled = false;
+    }
+
+  } catch (err) {
+    status.textContent = 'Ошибка отправки 😔';
+    btn.disabled = false;
+  }
   });
 })();
 </script>
