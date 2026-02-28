@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Максим & Мария — Свадьба</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Nunito:wght@400;500;600;700&display=block" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -21,7 +23,22 @@
       <span class="hero-amp">&amp;</span>
       <span class="hero-name hero-name--right">Мария</span>
     </h1>
-    <p class="hero-text">05.06.26</p>
+    <div class="hero-date" id="heroDate">
+      <div class="drum-group" id="drumDay">
+        <div class="drum-cell"><div class="drum-col"></div></div>
+        <div class="drum-cell"><div class="drum-col"></div></div>
+      </div>
+      <span class="date-sep">.</span>
+      <div class="drum-group" id="drumMonth">
+        <div class="drum-cell"><div class="drum-col"></div></div>
+        <div class="drum-cell"><div class="drum-col"></div></div>
+      </div>
+      <span class="date-sep">.</span>
+      <div class="drum-group" id="drumYear">
+        <div class="drum-cell"><div class="drum-col"></div></div>
+        <div class="drum-cell"><div class="drum-col"></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -171,7 +188,7 @@
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
-          <div class="timeline-circle">Фото</div>
+          <div class="timeline-circle"><img src="/img/P1.webp" alt="Бракосочетание"></div>
           <div class="timeline-text">
             <span class="timeline-time">10:00</span>
             <h3>Бракосочетание</h3>
@@ -182,7 +199,7 @@
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
-          <div class="timeline-circle">Фото</div>
+          <div class="timeline-circle"><img src="/img/P2.webp" alt="Венчание"></div>
           <div class="timeline-text">
             <span class="timeline-time">00:00</span>
             <h3>Венчание</h3>
@@ -193,7 +210,7 @@
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
-          <div class="timeline-circle">Фото</div>
+          <div class="timeline-circle"><img src="/img/P3.webp" alt="Сбор гостей"></div>
           <div class="timeline-text">
             <span class="timeline-time">16:30</span>
             <h3>Сбор гостей</h3>
@@ -204,7 +221,7 @@
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
-          <div class="timeline-circle">Фото</div>
+          <div class="timeline-circle"><img src="/img/P4.webp" alt="Начало банкета"></div>
           <div class="timeline-text">
             <span class="timeline-time">17:00</span>
             <h3>Начало банкета</h3>
@@ -215,7 +232,7 @@
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
-          <div class="timeline-circle">Фото</div>
+          <div class="timeline-circle"><img src="/img/P5.webp" alt="Торт"></div>
           <div class="timeline-text">
             <span class="timeline-time">21:30</span>
             <h3>Торт</h3>
@@ -226,7 +243,7 @@
       <div class="timeline-item">
         <div class="timeline-dot"></div>
         <div class="timeline-inner">
-          <div class="timeline-circle">Фото</div>
+          <div class="timeline-circle"><img src="/img/P6.webp" alt="Завершение вечера"></div>
           <div class="timeline-text">
             <span class="timeline-time">23:00</span>
             <h3>Завершение вечера</h3>
@@ -250,12 +267,12 @@
       <div class="dc-swatch" style="background:#e1d9d6; border:1px solid #ccc"><span class="dc-tip" style="color:#555">#e1d9d6</span></div>
     </div>
     <div class="dc-photos">
-      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
-      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
-      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
-      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
-      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
-      <div class="dc-photo-slot"><div class="dc-photo-placeholder"></div></div>
+      <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D1.webp" alt="Дресс-код 1"></div>
+      <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D2.webp" alt="Дресс-код 2"></div>
+      <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D3.webp" alt="Дресс-код 3"></div>
+      <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D4.webp" alt="Дресс-код 4"></div>
+      <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D5.webp" alt="Дресс-код 5"></div>
+      <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D6.webp" alt="Дресс-код 6"></div>
     </div>
   </div></div>
 </section>
@@ -283,10 +300,13 @@
 <section class="page-section photos-section" id="sec-7">
   <div class="section-inner"><div class="container photos-container">
     <h2>Фото и видео</h2>
-    <p class="photos-text">Мы создали закрытую группу ВКонтакте, где будут собраны все фотографии и видео с нашей свадьбы. Здесь вы сможете найти снимки с торжества, поделиться своими воспоминаниями и сохранить эти особенные моменты.</p>
+    <p class="photos-text">Мы создали закрытый чат в ВКонтакте, где будут собраны все фотографии и видео с нашей свадьбы. Здесь вы сможете найти снимки с торжества, поделиться своими воспоминаниями и сохранить эти особенные моменты.</p>
     <a class="photos-btn" href="https://vk.me/join/AZQ1d1F9KxzLm3ymhu5PnKQM" target="_blank">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.131-.427.131-.427s-.019-1.304.584-1.496c.595-.189 1.36 1.26 2.17 1.818.613.421 1.08.329 1.08.329l2.17-.03s1.135-.071.597-..969c-.044-.073-.314-.666-1.617-1.882-1.365-1.271-1.182-1.065.462-3.267.999-1.334 1.398-2.148 1.273-2.495-.119-.332-.854-.244-.854-.244l-2.44.015s-.181-.025-.315.056c-.132.079-.217.265-.217.265s-.386 1.028-.902 1.902c-1.086 1.86-1.52 1.96-1.698 1.845-.413-.269-.31-1.077-.31-1.652 0-1.797.272-2.546-.528-2.74-.267-.065-.463-.107-1.146-.115-.875-.009-1.615.003-2.033.21-.279.138-.494.445-.363.463.162.022.53.1.725.367.252.345.243 1.12.243 1.12s.145 2.116-.337 2.378c-.331.18-.785-.187-1.759-1.865-.499-.862-.876-1.815-.876-1.815s-.072-.18-.202-.277c-.157-.118-.376-.155-.376-.155l-2.322.015s-.348.01-.476.163c-.114.136-.009.418-.009.418s1.817 4.27 3.872 6.423c1.885 1.977 4.027 1.848 4.027 1.848h.97z"/></svg>
-      Открыть фотоальбом
+      <svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 23.04C0 12.1788 0 6.74826 3.37413 3.37413C6.74826 0 12.1788 0 23.04 0H24.96C35.8212 0 41.2517 0 44.6259 3.37413C48 6.74826 48 12.1788 48 23.04V24.96C48 35.8212 48 41.2517 44.6259 44.6259C41.2517 48 35.8212 48 24.96 48H23.04C12.1788 48 6.74826 48 3.37413 44.6259C0 41.2517 0 35.8212 0 24.96V23.04Z" fill="#2a7d5a"/>
+        <path d="M25.54 34.5801C14.6 34.5801 8.3601 27.0801 8.1001 14.6001H13.5801C13.7601 23.7601 17.8 27.6401 21 28.4401V14.6001H26.1602V22.5001C29.3202 22.1601 32.6398 18.5601 33.7598 14.6001H38.9199C38.0599 19.4801 34.4599 23.0801 31.8999 24.5601C34.4599 25.7601 38.5601 28.9001 40.1201 34.5801H34.4399C33.2199 30.7801 30.1802 27.8401 26.1602 27.4401V34.5801H25.54Z" fill="white"/>
+      </svg>
+      Открыть чат
     </a>
   </div></div>
 </section>
@@ -385,40 +405,50 @@
 })();
 
 /* ══════════════════════════════════════════
-   VENUE CARDS — переключение карт + галерея
+   ГЛОБАЛЬНЫЙ ЛАЙТБОКС
 ══════════════════════════════════════════ */
-(function() {
-  var cards = Array.from(document.querySelectorAll('.venue-card'));
-  var tabs  = Array.from(document.querySelectorAll('.venue-tab'));
-
-  var isMobile = function() { return window.innerWidth <= 768; };
-
-  // Lightbox
+window.LightBox = (function() {
   var lbEl    = document.getElementById('lightbox');
   var lbImg   = document.getElementById('lightboxImg');
   var lbClose = document.getElementById('lightboxClose');
   var lbBg    = document.getElementById('lightboxBg');
   var lbPrev  = document.getElementById('lightboxPrev');
   var lbNext  = document.getElementById('lightboxNext');
-  var lbImages = [], lbIndex = 0;
+  var images  = [];
+  var idx     = 0;
 
-  function openLightbox(imgs, idx) {
-    lbImages = imgs; lbIndex = idx;
-    lbImg.src = lbImages[lbIndex];
+  function open(imgs, i) {
+    images = imgs; idx = i;
+    lbImg.src = images[idx];
     lbEl.classList.add('open');
   }
-  function closeLightbox() { lbEl.classList.remove('open'); }
-  function lbMove(d) { lbIndex = (lbIndex + d + lbImages.length) % lbImages.length; lbImg.src = lbImages[lbIndex]; }
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lbBg)    lbBg.addEventListener('click', closeLightbox);
-  if (lbPrev)  lbPrev.addEventListener('click', function() { lbMove(-1); });
-  if (lbNext)  lbNext.addEventListener('click', function() { lbMove(1); });
+  function close() { lbEl.classList.remove('open'); }
+  function move(d) {
+    idx = (idx + d + images.length) % images.length;
+    lbImg.src = images[idx];
+  }
+
+  if (lbClose) lbClose.addEventListener('click', close);
+  if (lbBg)    lbBg.addEventListener('click', close);
+  if (lbPrev)  lbPrev.addEventListener('click', function() { move(-1); });
+  if (lbNext)  lbNext.addEventListener('click', function() { move(1); });
   document.addEventListener('keydown', function(e) {
-    if (!lbEl || !lbEl.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') lbMove(-1);
-    if (e.key === 'ArrowRight') lbMove(1);
+    if (!lbEl.classList.contains('open')) return;
+    if (e.key === 'Escape')      close();
+    if (e.key === 'ArrowLeft')   move(-1);
+    if (e.key === 'ArrowRight')  move(1);
   });
+
+  return { open: open, close: close };
+})();
+
+/* ══════════════════════════════════════════
+   VENUE CARDS — переключение карт + галерея
+══════════════════════════════════════════ */
+(function() {
+  var cards = Array.from(document.querySelectorAll('.venue-card'));
+  var tabs  = Array.from(document.querySelectorAll('.venue-tab'));
+  var isMobile = function() { return window.innerWidth <= 768; };
 
   // Gallery state: folder -> { validSrcs, validLarge, idx, ready }
   var galState = {};
@@ -426,55 +456,54 @@
   function initGallery(gallery, onReady) {
     var folder = gallery.dataset.folder;
     if (galState[folder] && galState[folder].ready) { onReady(galState[folder]); return; }
-    if (!galState[folder]) galState[folder] = { validSrcs: [], validLarge: [], idx: 0, ready: false, pending: true };
+    if (!galState[folder]) galState[folder] = { validSrcs: [], validLarge: [], idx: 0, ready: false, pending: false, callbacks: [] };
     var st = galState[folder];
-    if (st.pending && !st.ready) {
-      // probe images 1..20, try webp first then jpg
-      var exts = ['webp', 'jpg', 'jpeg', 'png'];
-      var candidates = [];
-      for (var n = 1; n <= 20; n++) candidates.push(n);
-      var done = 0, total = candidates.length;
-      var results = [];
+    st.callbacks.push(onReady);
+    if (st.pending) return;
+    st.pending = true;
+    var exts = ['webp', 'jpg', 'jpeg', 'png'];
+    var candidates = [];
+    for (var n = 1; n <= 20; n++) candidates.push(n);
+    var done = 0, total = candidates.length;
+    var results = [];
 
-      candidates.forEach(function(n) {
-        // Try each extension in order, use first that loads
-        var extIdx = 0;
-        function tryNext() {
-          if (extIdx >= exts.length) { finish(); return; }
-          var ext = exts[extIdx++];
-          var src = 'img/' + folder + '/' + n + '.' + ext;
-          var lrg = 'img/' + folder + '/large/' + n + '.' + ext;
-          var probe = new window.Image();
-          probe.onload  = function() { results.push({ n: n, src: src, lrg: lrg }); finish(); };
-          probe.onerror = function() { tryNext(); };
-          probe.src = src;
+    candidates.forEach(function(n) {
+      var extIdx = 0;
+      function tryNext() {
+        if (extIdx >= exts.length) { finish(); return; }
+        var ext = exts[extIdx++];
+        var src = 'img/' + folder + '/' + n + '.' + ext;
+        var lrg = 'img/' + folder + '/large/' + n + '.' + ext;
+        var probe = new window.Image();
+        probe.onload  = function() { results.push({ n: n, src: src, lrg: lrg }); finish(); };
+        probe.onerror = function() { tryNext(); };
+        probe.src = src;
+      }
+      function finish() {
+        done++;
+        if (done === total) {
+          results.sort(function(a, b) { return a.n - b.n; });
+          st.validSrcs  = results.map(function(r) { return r.src; });
+          st.validLarge = results.map(function(r) { return r.lrg; });
+          st.ready = true;
+          var cbs = st.callbacks.slice(); st.callbacks = [];
+          cbs.forEach(function(cb) { cb(st); });
         }
-        function finish() {
-          done++;
-          if (done === total) {
-            results.sort(function(a, b) { return a.n - b.n; });
-            st.validSrcs  = results.map(function(r) { return r.src; });
-            st.validLarge = results.map(function(r) { return r.lrg; });
-            st.ready = true;
-            onReady(st);
-          }
-        }
-        tryNext();
-      });
-    }
+      }
+      tryNext();
+    });
   }
 
   function renderGallery(gallery, st) {
     var track   = gallery.querySelector('.vg-track');
     var prevBtn = gallery.querySelector('.vg-prev');
     var nextBtn = gallery.querySelector('.vg-next');
-    var vc      = isMobile() ? 1 : 3;
-    var total   = st.validSrcs.length;
+    var vc    = isMobile() ? 1 : 3;
+    var total = st.validSrcs.length;
 
     track.innerHTML = '';
 
     if (total === 0) {
-      // Show placeholder
       var ph = document.createElement('div');
       ph.className = 'vg-slot vg-placeholder';
       track.appendChild(ph);
@@ -495,7 +524,7 @@
         img.src = st.validSrcs[imgIdx];
         img.alt = '';
         img.addEventListener('click', function() {
-          openLightbox(st.validLarge.length ? st.validLarge : st.validSrcs, imgIdx);
+          window.LightBox.open(st.validLarge.length ? st.validLarge : st.validSrcs, imgIdx);
         });
         slot.appendChild(img);
         track.appendChild(slot);
@@ -508,6 +537,18 @@
 
   function activateGallery(gallery) {
     initGallery(gallery, function(st) { renderGallery(gallery, st); });
+  }
+
+  function preloadAllGalleries() {
+    var allGalleries = Array.from(document.querySelectorAll('.venue-gallery'));
+    allGalleries.forEach(function(g, i) {
+      setTimeout(function() {
+        var folder = g.dataset.folder;
+        if (!galState[folder] || !galState[folder].ready) {
+          initGallery(g, function() { });
+        }
+      }, i * 300);
+    });
   }
 
   function showVenue(idx) {
@@ -523,6 +564,7 @@
 
   cards.forEach(function(c, i) { c.addEventListener('click', function() { showVenue(i); }); });
   showVenue(0);
+  setTimeout(preloadAllGalleries, 800);
 
   var resizeTimer;
   window.addEventListener('resize', function() {
@@ -533,6 +575,20 @@
         if (galState[folder] && galState[folder].ready) renderGallery(g, galState[folder]);
       });
     }, 200);
+  });
+})();
+
+/* ══════════════════════════════════════════
+   ДРЕСС-КОД — лайтбокс по клику
+══════════════════════════════════════════ */
+(function() {
+  var dcImgs = Array.from(document.querySelectorAll('.dc-photo-img'));
+  if (!dcImgs.length) return;
+  var srcs = dcImgs.map(function(img) { return img.src; });
+  dcImgs.forEach(function(img, i) {
+    img.addEventListener('click', function() {
+      window.LightBox.open(srcs, i);
+    });
   });
 })();
 
@@ -558,13 +614,6 @@
   function dotCenter(item) {
     var d = item.querySelector('.timeline-dot');
     var p = offsetFrom(d, tlWrap);
-    // left:50% + transform:translate(-50%,-50%) → visual center = p.left (no +width/2)
-    // because offsetLeft = parent.clientWidth*0.5 already (layout before transform)
-    // but the visual dot center after translate is at p.left - width/2 + width/2 = p.left... 
-    // Actually: offsetLeft = parent.clientWidth * 0.5 (from left:50%)
-    // visual x = offsetLeft (because transform moves it left by half its own width, 
-    //            but the center is back at offsetLeft)
-    // For y: offsetTop = 50% of parent height; visual center = offsetTop as well
     return { x: p.left, y: p.top };
   }
 
@@ -709,13 +758,106 @@
     if (entries[0].isIntersecting && !fired) {
       fired = true; io.disconnect();
       svgEl.style.visibility = 'visible';
-      // Force reflow so dashoffset is read before animation starts
       svgEl.getBoundingClientRect();
       svgEl.classList.add('playing');
     }
   }, { threshold: 0.3 });
   io.observe(wrap);
 })();
+
+/* ══════════════════════════════════════════
+   ДАТА — БАРАБАННАЯ АНИМАЦИЯ (слот-машина)
+   slotH = fontSize * 1.2 чтобы учесть
+   выход глифов за пределы em-квадрата
+   (особенно у italic Cormorant Garamond)
+══════════════════════════════════════════ */
+(function() {
+  var heroDate  = document.getElementById('heroDate');
+  var drumDay   = document.getElementById('drumDay');
+  var drumMonth = document.getElementById('drumMonth');
+  var drumYear  = document.getElementById('drumYear');
+  if (!heroDate || !drumDay) return;
+
+  function buildCol(cell, targetDigit, slotH) {
+    var col = cell.querySelector('.drum-col');
+    col.innerHTML = '';
+    col.style.transition = 'none';
+    col.style.transform  = 'translateY(0)';
+
+    cell.style.height     = slotH + 'px';
+    cell.style.lineHeight = slotH + 'px';
+
+    for (var d = 0; d <= targetDigit; d++) {
+      var span = document.createElement('span');
+      span.className   = 'drum-digit';
+      span.textContent = d;
+      span.style.height     = slotH + 'px';
+      span.style.lineHeight = slotH + 'px';
+      col.appendChild(span);
+    }
+    return col;
+  }
+
+  function spinGroup(groupEl, targetStr, slotH) {
+    var cells  = groupEl.querySelectorAll('.drum-cell');
+    var digits = targetStr.split('').map(Number);
+    var cols   = [];
+    digits.forEach(function(d, i) { cols.push(buildCol(cells[i], d, slotH)); });
+    return function(dur, cb) {
+      heroDate.getBoundingClientRect();
+      var done = 0;
+      digits.forEach(function(d, i) {
+        cols[i].style.transition = 'transform ' + dur + 'ms cubic-bezier(0.10, 0.0, 0.06, 1.0)';
+        cols[i].style.transform  = 'translateY(' + (-(d * slotH)) + 'px)';
+        cols[i].addEventListener('transitionend', function onEnd() {
+          cols[i].removeEventListener('transitionend', onEnd);
+          done++;
+          if (done === digits.length && cb) cb();
+        });
+      });
+    };
+  }
+
+  function run() {
+    /* Умножаем на 1.2: italic-глифы Cormorant Garamond выходят
+       за пределы em-квадрата сверху и снизу примерно на 10-15%.
+       Без этого clip-path:inset(0) обрезает верх/низ цифры. */
+    var slotH = Math.round(parseFloat(window.getComputedStyle(heroDate).fontSize) * 1.2);
+
+    var spinDay   = spinGroup(drumDay,   '05', slotH);
+    var spinMonth = spinGroup(drumMonth, '06', slotH);
+    var spinYear  = spinGroup(drumYear,  '26', slotH);
+
+    heroDate.style.opacity   = '1';
+    heroDate.style.transform = 'translateY(0)';
+
+    heroDate.getBoundingClientRect();
+
+    var finished = 0;
+    function onAllDone() {
+      finished++;
+      if (finished < 3) return;
+      heroDate.innerHTML =
+        '<span class="hero-date-static">05.06.26</span>';
+    }
+
+    spinDay(900, onAllDone);
+    spinMonth(850, onAllDone);
+    spinYear(780, onAllDone);
+  }
+
+  setTimeout(function() {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run);
+    } else {
+      run();
+    }
+  }, 1350);
+})();
+
+/* ══════════════════════════════════════════
+   ФОРМА
+══════════════════════════════════════════ */
 (function() {
   var form   = document.getElementById('rsvpForm');
   var fname  = document.getElementById('fullnameInput');
@@ -732,10 +874,20 @@
   var inner     = container.parentElement;
 
   function recenterForm(open) {
-    // Reset to CSS default centering first
-    container.style.transition = open ? 'top 0.45s cubic-bezier(.4,0,.2,1)' : 'none';
-    container.style.top = '50%';
-    container.style.transform = 'translateX(-50%) translateY(-50%)';
+    if (!open) {
+      container.style.transition = 'top 0.5s cubic-bezier(.4,0,.2,1), transform 0.5s cubic-bezier(.4,0,.2,1)';
+      container.style.top       = '50%';
+      container.style.transform = 'translateX(-50%) translateY(-50%)';
+      return;
+    }
+    var closedH  = container.offsetHeight;
+    var extraH   = extra.scrollHeight;
+    var totalH   = closedH + extraH;
+    var sectionH = inner.offsetHeight;
+    var topPx    = Math.max(16, (sectionH - totalH) / 2);
+    container.style.transition = 'top 0.5s cubic-bezier(.4,0,.2,1), transform 0.5s cubic-bezier(.4,0,.2,1)';
+    container.style.top       = topPx + 'px';
+    container.style.transform = 'translateX(-50%)';
   }
   recenterForm(false);
 
