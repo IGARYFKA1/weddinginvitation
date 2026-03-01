@@ -56,7 +56,7 @@
   <div class="section-inner"><div class="container">
     <h2>Сохраните дату</h2>
     <div class="cal-grid">
-      <div class="cal-month-cell">Май 2026</div>
+      <div class="cal-month-cell">Июнь 2026</div>
         <div class="cal-head">Пн</div>
         <div class="cal-head">Вт</div>
         <div class="cal-head">Ср</div>
@@ -64,21 +64,17 @@
         <div class="cal-head">Пт</div>
         <div class="cal-head">Сб</div>
         <div class="cal-head">Вс</div>
-        <div class="cal-cell empty">0</div>
-        <div class="cal-cell empty">0</div>
-        <div class="cal-cell empty">0</div>
-        <div class="cal-cell empty">0</div>
         <div class="cal-cell">1</div>
         <div class="cal-cell">2</div>
         <div class="cal-cell">3</div>
         <div class="cal-cell">4</div>
-        <div class="cal-cell">5</div>
         <div class="cal-cell wedding" id="weddingDay">
-          6
+          5
           <svg class="cal-circle" id="calCircle" xmlns="http://www.w3.org/2000/svg">
             <path id="calCirclePath" />
           </svg>
         </div>
+        <div class="cal-cell">6</div>
         <div class="cal-cell">7</div>
         <div class="cal-cell">8</div>
         <div class="cal-cell">9</div>
@@ -103,7 +99,7 @@
         <div class="cal-cell">28</div>
         <div class="cal-cell">29</div>
         <div class="cal-cell">30</div>
-        <div class="cal-cell">31</div>
+        <div class="cal-cell empty">0</div>
       </div>
   </div></div>
 </section>
@@ -260,11 +256,10 @@
   <div class="section-inner"><div class="container">
     <h2>Дресс-код</h2>
     <div class="dc-palette">
-      <div class="dc-swatch" style="background:#103f35"><span class="dc-tip">#103f35</span></div>
-      <div class="dc-swatch" style="background:#5a1822"><span class="dc-tip">#5a1822</span></div>
-      <div class="dc-swatch" style="background:#552b19"><span class="dc-tip">#552b19</span></div>
-      <div class="dc-swatch" style="background:#be9479"><span class="dc-tip">#be9479</span></div>
-      <div class="dc-swatch" style="background:#e1d9d6; border:1px solid #ccc"><span class="dc-tip" style="color:#555">#e1d9d6</span></div>
+      <div class="dc-swatch" style="background:#41141b"><span class="dc-tip">#41141b</span></div>
+      <div class="dc-swatch" style="background:#03201b"><span class="dc-tip">#03201b</span></div>
+      <div class="dc-swatch" style="background:#134842"><span class="dc-tip">#134842</span></div>
+      <div class="dc-swatch" style="background:#e9c5a5"><span class="dc-tip">#e9c5a5</span></div>
     </div>
     <div class="dc-photos">
       <div class="dc-photo-slot"><img class="dc-photo-img" src="/img/D1.webp" alt="Дресс-код 1"></div>
@@ -354,6 +349,57 @@
 </div>
 
 <script>
+/* ══════════════════════════════════════════
+   UNIVERSAL SECTION FIT
+══════════════════════════════════════════ */
+function fitSection(section) {
+  if (!section) return;
+  var inner     = section.querySelector('.section-inner');
+  var container = inner && inner.querySelector('.container');
+  if (!inner || !container) return;
+
+  // Reset zoom to measure natural size
+  container.style.setProperty('--sec-zoom', '1');
+
+  // Budget: section-inner height minus vertical padding
+  var innerCS = window.getComputedStyle(inner);
+  var budget  = inner.clientHeight
+              - parseFloat(innerCS.paddingTop)
+              - parseFloat(innerCS.paddingBottom);
+
+  // Natural content height from scrollHeight
+  var naturalH = container.scrollHeight;
+
+  // For timeline: also measure absolutely-positioned .timeline-text elements
+  // which fall outside normal flow and are not counted in scrollHeight
+  var tlWrapEl = container.querySelector('#timeline');
+  if (tlWrapEl) {
+    var tlItems = tlWrapEl.querySelectorAll('.timeline-item');
+    tlItems.forEach(function(item) {
+      var text = item.querySelector('.timeline-text');
+      if (!text) return;
+      if (window.getComputedStyle(text).position === 'absolute') {
+        var bottom = tlWrapEl.offsetTop + item.offsetTop + text.offsetTop + text.offsetHeight + 20;
+        naturalH = Math.max(naturalH, bottom);
+      }
+    });
+  }
+
+  if (naturalH > budget && budget > 0) {
+    var zoom = Math.max(0.35, budget / naturalH);
+    container.style.setProperty('--sec-zoom', zoom.toFixed(4));
+  }
+}
+
+function fitAllSections() {
+  document.querySelectorAll('.page-section:not(.hero-section)').forEach(fitSection);
+}
+
+window.addEventListener('load', fitAllSections);
+window.addEventListener('resize', (function() {
+  var t; return function() { clearTimeout(t); t = setTimeout(fitAllSections, 200); };
+})());
+
 /* ══════════════════════════════════════════
    НАВИГАЦИЯ
 ══════════════════════════════════════════ */
@@ -655,6 +701,7 @@ window.LightBox = (function() {
   function redrawAll() {
     if (!triggered) return;
     buildSVG();
+    fitSection(tlWrap.closest('.timeline-section'));
     for (var i = 0; i < items.length - 1; i++) setSeg(i, true);
     items.forEach(function(it) { it.classList.add('visible'); dotShow(it.querySelector('.timeline-dot')); });
   }
@@ -674,6 +721,7 @@ window.LightBox = (function() {
   function runChain() {
     triggered = true;
     buildSVG();
+    fitSection(tlWrap.closest('.timeline-section'));
     showItem(0, function step(i) {
       if (i >= items.length - 1) return;
       animSeg(i, function() { showItem(i + 1, function() { step(i + 1); }); });
@@ -690,7 +738,7 @@ window.LightBox = (function() {
     clearTimeout(rt);
     rt = setTimeout(redrawAll, 200);
   });
-  window.addEventListener('load', function() { buildSVG(); });
+  window.addEventListener('load', function() { buildSVG(); fitSection(tlWrap.closest('.timeline-section')); });
 })();
 
 /* ══════════════════════════════════════════
@@ -829,7 +877,6 @@ window.LightBox = (function() {
     var spinYear  = spinGroup(drumYear,  '26', slotH);
 
     heroDate.style.opacity   = '1';
-    heroDate.style.transform = 'translateY(0)';
 
     heroDate.getBoundingClientRect();
 
@@ -854,10 +901,6 @@ window.LightBox = (function() {
     }
   }, 1350);
 })();
-
-/* ══════════════════════════════════════════
-   ФОРМА
-══════════════════════════════════════════ */
 (function() {
   var form   = document.getElementById('rsvpForm');
   var fname  = document.getElementById('fullnameInput');
